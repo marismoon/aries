@@ -572,6 +572,33 @@ export const workspacePages = {
       }
     },
   },
+  "analytics-system-infra-inspection": {
+    id: "analytics-system-infra-inspection",
+    moduleId: "analytics",
+    path: "/analytics/system-infra-inspection",
+    titleKey: "analytics.systemInfraInspectionTitle",
+    breadcrumbs: [{ label: "数据分析" }, { label: "系统数据" }],
+    load: async () => {
+      const { InfraInspectionPage } =
+        await import("@/features/analytics/InfraInspectionPage")
+      return { Content: InfraInspectionPage }
+    },
+  },
+  "analytics-system-infra-workbench": {
+    id: "analytics-system-infra-workbench",
+    moduleId: "analytics",
+    path: "/analytics/system-infra-workbench",
+    titleKey: "analytics.systemInfraWorkbenchTitle",
+    breadcrumbs: [{ label: "数据分析" }, { label: "系统数据" }],
+    load: async () => {
+      const { InfraWorkbenchPage, InfraWorkbenchSummary } =
+        await import("@/features/analytics/InfraWorkbenchPage")
+      return {
+        Content: InfraWorkbenchPage,
+        Summary: InfraWorkbenchSummary,
+      }
+    },
+  },
   "analytics-system-sla": {
     id: "analytics-system-sla",
     moduleId: "analytics",

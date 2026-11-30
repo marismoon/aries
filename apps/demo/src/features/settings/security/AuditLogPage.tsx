@@ -174,6 +174,31 @@ export function AuditLogPage() {
   const [statusFilter, setStatusFilter] = useState("all")
   const [selectedId, setSelectedId] = useState<string | null>(null)
 
+  const logs = useMemo(() => {
+    const translateParams = (params: AuditLog["detailParams"]) =>
+      Object.fromEntries(
+        Object.entries(params ?? {}).map(([key, value]) => {
+          if (Array.isArray(value)) {
+            return [
+              key,
+              value
+                .map(({ name, email }) => `${tl(name)} (${email})`)
+                .join(", "),
+            ]
+          }
+          return [key, typeof value === "string" ? tl(value) : value]
+        })
+      )
+    return store.auditLogs.map((log) => ({
+      ...log,
+      target: tl(log.target, translateParams(log.targetParams)),
+      detail: tl(
+        log.detailKey ?? log.detail,
+        translateParams(log.detailParams)
+      ),
+    }))
+  }, [store.auditLogs, tl])
+
   const modules = useMemo(
     () => Array.from(new Set(store.auditLogs.map((log) => log.module))),
     [store.auditLogs]
@@ -181,24 +206,23 @@ export function AuditLogPage() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return store.auditLogs.filter((log) => {
+    return logs.filter((log) => {
       if (moduleFilter !== "all" && log.module !== moduleFilter) return false
       if (statusFilter !== "all" && log.status !== statusFilter) return false
       if (!q) return true
       return (
-        log.actor.toLowerCase().includes(q) ||
-        log.action.toLowerCase().includes(q) ||
+        tl(log.actor).toLowerCase().includes(q) ||
+        tl(log.action).toLowerCase().includes(q) ||
         log.target.toLowerCase().includes(q) ||
         log.detail.toLowerCase().includes(q)
       )
     })
-  }, [moduleFilter, query, statusFilter, store.auditLogs])
+  }, [moduleFilter, query, statusFilter, logs, tl])
 
   const hasFilters =
     query.trim() !== "" || moduleFilter !== "all" || statusFilter !== "all"
 
-  const selectedLog =
-    store.auditLogs.find((log) => log.id === selectedId) ?? null
+  const selectedLog = logs.find((log) => log.id === selectedId) ?? null
 
   const columns = useMemo(
     () =>

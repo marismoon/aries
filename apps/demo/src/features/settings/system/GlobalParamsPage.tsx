@@ -54,7 +54,7 @@ export function GlobalParamsPage() {
         collectionRetries: Number(retries) || 3,
         collectionTimeoutSec: Number(timeoutSec) || 45,
       },
-      tl("采集任务调度")
+      "采集任务调度"
     )
     toast.success(tl("已保存采集调度参数"))
   }
@@ -66,7 +66,7 @@ export function GlobalParamsPage() {
         exportRowLimit: Number(exportLimit) || 50000,
         exportWatermark: watermark,
       },
-      tl("导出与合规")
+      "导出与合规"
     )
     toast.success(tl("已保存导出与合规参数"))
   }
@@ -79,7 +79,7 @@ export function GlobalParamsPage() {
         webhookTimeoutSec: Number(webhookTimeout) || 10,
         strictSchemaCheck: strictSchema,
       },
-      tl("API 与运行阈值")
+      "API 与运行阈值"
     )
     toast.success(tl("已保存 API 与运行阈值"))
   }

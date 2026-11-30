@@ -61,7 +61,7 @@ export function SecurityPolicyPage() {
         requireComplexity,
         passwordRotateDays: Number(rotateDays) || 90,
       },
-      tl("密码与轮换策略")
+      "密码与轮换策略"
     )
     toast.success(tl("已保存密码策略"))
   }
@@ -74,7 +74,7 @@ export function SecurityPolicyPage() {
         sessionTimeoutHours: Number(sessionTimeout) || 12,
         singleSessionOnly: singleSession,
       },
-      tl("二次验证与会话控制")
+      "二次验证与会话控制"
     )
     toast.success(tl("已保存二次验证与会话策略"))
   }
@@ -89,7 +89,7 @@ export function SecurityPolicyPage() {
     }
     workspaceActions.saveSecurityPolicy(
       { ipAllowlist: [...securityPolicy.ipAllowlist, cidr] },
-      tl("IP 白名单")
+      "IP 白名单"
     )
     setNewCidr("")
     toast.success(tl("已新增办公网白名单"))
@@ -100,7 +100,7 @@ export function SecurityPolicyPage() {
       {
         ipAllowlist: securityPolicy.ipAllowlist.filter((item) => item !== cidr),
       },
-      tl("IP 白名单")
+      "IP 白名单"
     )
     toast(tl("已移除白名单网段"))
   }

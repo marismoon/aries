@@ -34,6 +34,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@marismoon/ui/ui/tooltip"
+import { isDemoPassword } from "@/shared/mocks/demo-password"
 import { useUiText } from "@/lib/i18n/use-ui-text"
 import {
   getCurrentMember,
@@ -87,6 +88,10 @@ function ScreenLockOverlay() {
 
   function handleUnlock(event: FormEvent) {
     event.preventDefault()
+    if (!isDemoPassword(passcode)) {
+      toast.error(passcode.trim() ? tl("演示密码不正确") : tl("请输入解锁密码"))
+      return
+    }
     setPasscode("")
     setScreenLocked(false)
     toast(tl("已解锁工作台"))
@@ -157,6 +162,7 @@ function ScreenLockOverlay() {
                 placeholder={tl("输入密码解锁当前工作台")}
                 aria-label={tl("输入密码解锁当前工作台")}
                 ref={unlockInput}
+                autoComplete="current-password"
               />
               <div className="user-lock-actions">
                 <Button type="submit" size="default" className="flex-1">

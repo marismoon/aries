@@ -204,11 +204,9 @@ test("输入框聚焦边的渐变首尾同色，左右两条边和四角颜色�
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/settings/components/form")
 
-  for (const selector of [
-    "input[data-slot=input]:not([data-embedded])",
-    "textarea:not([data-embedded])",
-  ]) {
-    const field = page.locator(selector).first()
+  // Independently lazy-loaded examples can change the first field in DOM order.
+  for (const selector of ["#input-demo-email", "#textarea-demo-message"]) {
+    const field = page.locator(selector)
     await field.scrollIntoViewIfNeeded()
     await field.focus()
     // The edge is the second background layer; a horizontal gradient paints

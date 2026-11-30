@@ -127,6 +127,22 @@ const pages: readonly CommandItem[] = [
   },
   {
     group: "数据分析",
+    title: "资源与节点性能（巡检版）",
+    description: "查看资源水位分布与预警集群",
+    keywords: "system infra inspection resource cluster gpu",
+    path: workspacePages["analytics-system-infra-inspection"].path,
+    icon: SolarCog,
+  },
+  {
+    group: "数据分析",
+    title: "资源与节点性能（工作台版）",
+    description: "按区域联动筛选集群负载并侧滑巡检节点水位",
+    keywords: "system infra workbench cluster region gpu drawer",
+    path: workspacePages["analytics-system-infra-workbench"].path,
+    icon: SolarCog,
+  },
+  {
+    group: "数据分析",
     title: "稳定性与 SLA",
     description: "追踪核心服务可用性、错误预算与 MTTR",
     keywords: "sla reliability uptime mttr error budget",

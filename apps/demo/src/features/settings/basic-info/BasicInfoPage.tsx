@@ -58,7 +58,7 @@ const DirtyContext = createContext<() => void>(() => undefined)
 
 function SettingCard({
   icon,
-  title,
+  title: titleKey,
   description,
   children,
 }: {
@@ -68,6 +68,7 @@ function SettingCard({
   children: ReactNode
 }) {
   const tl = useUiText()
+  const title = tl(titleKey)
   const formRef = useRef<HTMLFormElement>(null)
   const [dirty, setDirty] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -86,7 +87,7 @@ function SettingCard({
             event.preventDefault()
             setDirty(false)
             setSaved(true)
-            workspaceActions.recordBasicInfoSave(title)
+            workspaceActions.recordBasicInfoSave(titleKey)
             toast.success(tl("已保存「{{title}}」配置", { title }))
           }}
           onReset={() => {
@@ -323,7 +324,7 @@ export function BasicInfoPage() {
 
       <SettingCard
         icon={SolarBuildings2}
-        title={tl("组织资料")}
+        title="组织资料"
         description={tl("显示在账单、报表与通知中的组织信息")}
       >
         <div className="basic-identity">
@@ -402,7 +403,7 @@ export function BasicInfoPage() {
         </SettingRow>
       </SettingCard>
 
-      <SettingCard icon={SolarWallet} title={tl("账期与币种")}>
+      <SettingCard icon={SolarWallet} title="账期与币种">
         <SettingRow
           id="basic-currency"
           label={tl("默认币种")}
@@ -475,7 +476,7 @@ export function BasicInfoPage() {
 
       <SettingCard
         icon={SolarGlobal}
-        title={tl("区域与显示")}
+        title="区域与显示"
         description={tl("影响当前组织内所有成员的默认显示方式")}
       >
         <SettingRow id="basic-language" label={tl("默认语言")} width="sm">
@@ -516,7 +517,7 @@ export function BasicInfoPage() {
         </SettingRow>
       </SettingCard>
 
-      <SettingCard icon={SolarArchive} title={tl("数据保留与提醒")}>
+      <SettingCard icon={SolarArchive} title="数据保留与提醒">
         <SettingRow
           id="basic-bill-retention"
           label={tl("账单保留年限")}

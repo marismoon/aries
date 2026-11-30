@@ -399,6 +399,10 @@ export function MembersPage() {
       departmentId: inviteDept,
       roleId: inviteRole,
     })
+    if (added === "duplicate-email") {
+      toast.error(tl("该邮箱已属于工作区成员"))
+      return
+    }
     if (!added) {
       toast.error(tl("请选择可用的部门和角色"))
       return

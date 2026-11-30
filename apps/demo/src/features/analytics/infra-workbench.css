@@ -1,0 +1,258 @@
+/* Infra Workbench — token-only Aries layout & component styles */
+
+.infra-wb-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+@container workspace (max-width: 56rem) {
+  .infra-wb-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.infra-wb-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--card-inset);
+  min-width: 0;
+}
+
+.infra-wb-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.infra-wb-hero-figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.infra-wb-hero-number {
+  font-size: var(--metric-value-size);
+  font-weight: 720;
+  letter-spacing: -0.042em;
+  line-height: 1.1;
+  color: var(--foreground);
+}
+
+.infra-wb-hero-unit {
+  font-size: var(--text-label);
+  color: var(--label-foreground);
+  font-weight: 560;
+}
+
+.infra-wb-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.infra-wb-telemetry-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+@container workspace (max-width: 34rem) {
+  .infra-wb-telemetry-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+}
+
+.infra-wb-telemetry-cell {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.infra-wb-telemetry-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-label);
+  color: var(--label-foreground);
+}
+
+.infra-wb-telemetry-val {
+  font-size: 0.9375rem;
+  font-weight: 660;
+  color: var(--foreground);
+}
+
+.infra-wb-telemetry-sub {
+  font-size: var(--metric-note-size);
+  color: var(--muted-foreground);
+}
+
+/* Asymmetric 7:5 analytics band */
+.infra-wb-analytics {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: stretch;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+@container workspace (max-width: 58rem) {
+  .infra-wb-analytics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Regional saturation matrix inside FrostCard.chart-card */
+.infra-wb-region-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.infra-wb-region-btn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px auto;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-feedback) var(--ease-feedback),
+    color var(--duration-feedback) var(--ease-feedback);
+}
+
+.infra-wb-region-btn:hover {
+  background: var(--item-hover);
+}
+
+.infra-wb-region-btn[aria-pressed="true"] {
+  background: var(--item-selected);
+}
+
+.infra-wb-region-meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.infra-wb-region-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infra-wb-region-sub {
+  font-size: var(--metric-note-size);
+  color: var(--muted-foreground);
+}
+
+.infra-wb-region-peak {
+  font-size: 0.78125rem;
+  font-weight: 620;
+  color: var(--foreground);
+  text-align: end;
+  min-width: 36px;
+}
+
+/* Cluster inspection drawer gauges */
+.infra-wb-drawer-gauges {
+  display: grid;
+  gap: var(--space-3);
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  background: var(--recess);
+}
+
+.infra-wb-drawer-gauge-row {
+  display: grid;
+  gap: 6px;
+}
+
+.infra-wb-drawer-gauge-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-label);
+}
+
+.infra-wb-drawer-gauge-head strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.infra-wb-drawer-gauge-head span {
+  color: var(--muted-foreground);
+}
+
+.infra-wb-drawer-advice {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  background: var(--recess);
+  border: 1px solid var(--border-subtle);
+}
+
+.infra-wb-drawer-advice-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 620;
+  color: var(--foreground);
+}
+
+.infra-wb-drawer-advice p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+/* Explicit DataTable column fractions per AGENTS.md §4.5 (sum = 1.00) */
+.infra-wb-table .data-table [data-column="cluster"] {
+  --column-fraction: 0.24;
+}
+.infra-wb-table .data-table [data-column="cpuPct"] {
+  --column-fraction: 0.14;
+}
+.infra-wb-table .data-table [data-column="memoryPct"] {
+  --column-fraction: 0.14;
+}
+.infra-wb-table .data-table [data-column="gpuPct"] {
+  --column-fraction: 0.14;
+}
+.infra-wb-table .data-table [data-column="podCount"] {
+  --column-fraction: 0.1;
+}
+.infra-wb-table .data-table [data-column="status"] {
+  --column-fraction: 0.14;
+}
+.infra-wb-table .data-table [data-column="actions"] {
+  --column-fraction: 0.1;
+}

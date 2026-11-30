@@ -695,12 +695,19 @@ export function getCurrentMember(
   )
 }
 
+type AuditEntry = Pick<
+  AuditLog,
+  "module" | "action" | "target" | "targetParams"
+> & {
+  detail:
+    string | { key: string; params: NonNullable<AuditLog["detailParams"]> }
+  status?: AuditLog["status"]
+  actorOverride?: { name: string; email: string }
+}
+
 function buildAuditLog(
   state: WorkspaceStoreState,
-  entry: Pick<AuditLog, "module" | "action" | "target" | "detail"> & {
-    status?: AuditLog["status"]
-    actorOverride?: { name: string; email: string }
-  }
+  entry: AuditEntry
 ): AuditLog {
   const member = getCurrentMember(state)
   return {
@@ -712,6 +719,7 @@ function buildAuditLog(
     module: entry.module,
     action: entry.action,
     target: entry.target,
+    targetParams: entry.targetParams,
     status: entry.status ?? "success",
     ip: state.session?.ip ?? "10.24.18.92",
     userAgent:
@@ -719,16 +727,17 @@ function buildAuditLog(
         ? navigator.userAgent.slice(0, 48)
         : "Browser",
     requestId: `req_${Math.random().toString(16).slice(2, 10)}`,
-    detail: entry.detail,
+    detail: typeof entry.detail === "string" ? entry.detail : entry.detail.key,
+    detailKey:
+      typeof entry.detail === "string" ? entry.detail : entry.detail.key,
+    detailParams:
+      typeof entry.detail === "string" ? undefined : entry.detail.params,
   }
 }
 
 function update(
   mutator: (draft: WorkspaceStoreState) => WorkspaceStoreState,
-  audit?: Pick<AuditLog, "module" | "action" | "target" | "detail"> & {
-    status?: AuditLog["status"]
-    actorOverride?: { name: string; email: string }
-  }
+  audit?: AuditEntry
 ) {
   const current = loadState()
   const next = mutator(current)
@@ -755,7 +764,8 @@ export const workspaceActions = {
       : params.email
         ? current.members.find(
             (member) =>
-              member.email.toLowerCase() === params.email?.trim().toLowerCase()
+              member.email.trim().toLowerCase() ===
+              params.email?.trim().toLowerCase()
           )
         : current.members[0]
     if (!matched) return "missing"
@@ -783,7 +793,10 @@ export const workspaceActions = {
         module: "认证会话",
         action: "登录工作区",
         target: sessionId,
-        detail: `账号 ${matched.email} 通过 ${authMethod} 完成登录`,
+        detail: {
+          key: "账号 {{email}} 通过 {{method}} 完成登录",
+          params: { email: matched.email, method: authMethod },
+        },
         actorOverride: { name: matched.name, email: matched.email },
       }
     )
@@ -810,8 +823,12 @@ export const workspaceActions = {
       {
         module: "认证会话",
         action: "切换演示账号",
-        target: `${matched.name} (${matched.email})`,
-        detail: `切换当前演示身份为 ${matched.name}`,
+        target: "{{name}} ({{email}})",
+        targetParams: { name: matched.name, email: matched.email },
+        detail: {
+          key: "切换当前演示身份为 {{name}}",
+          params: { name: matched.name },
+        },
         actorOverride: { name: matched.name, email: matched.email },
       }
     )
@@ -830,7 +847,10 @@ export const workspaceActions = {
         module: "认证会话",
         action: "退出登录",
         target: sessionId,
-        detail: `账号 ${member?.email ?? "unknown"} 主动结束当前会话`,
+        detail: {
+          key: "账号 {{email}} 主动结束当前会话",
+          params: { email: member?.email ?? "unknown" },
+        },
         actorOverride: member
           ? { name: member.name, email: member.email }
           : undefined,
@@ -852,7 +872,10 @@ export const workspaceActions = {
         module: "系统配置",
         action: "更新基础信息",
         target: sectionTitle,
-        detail: `保存了「${sectionTitle}」卡片配置`,
+        detail: {
+          key: "保存了「{{section}}」卡片配置",
+          params: { section: sectionTitle },
+        },
       }
     )
   },
@@ -861,6 +884,13 @@ export const workspaceActions = {
     input: Pick<DemoMember, "name" | "email" | "departmentId" | "roleId">
   ) {
     const current = loadState()
+    const email = input.email.trim().toLowerCase()
+    if (
+      current.members.some(
+        (member) => member.email.trim().toLowerCase() === email
+      )
+    )
+      return "duplicate-email"
     if (
       !current.departments.some(
         (department) =>
@@ -874,7 +904,7 @@ export const workspaceActions = {
       id,
       name: input.name,
       initials: input.name.slice(-2),
-      email: input.email,
+      email,
       departmentId: input.departmentId,
       roleId: input.roleId,
       status: "invited",
@@ -891,7 +921,8 @@ export const workspaceActions = {
       {
         module: "组织权限",
         action: "邀请成员",
-        target: `${member.name} (${member.email})`,
+        target: "{{name}} ({{email}})",
+        targetParams: { name: member.name, email: member.email },
         detail: "已保存本地邀请记录",
       }
     )
@@ -940,8 +971,12 @@ export const workspaceActions = {
       {
         module: "组织权限",
         action: "更新成员属性",
-        target: `${target.name} (${target.email})`,
-        detail: `更新字段：${Object.keys(patch).join(", ")}`,
+        target: "{{name}} ({{email}})",
+        targetParams: { name: target.name, email: target.email },
+        detail: {
+          key: "更新字段：{{fields}}",
+          params: { fields: Object.keys(patch).join(", ") },
+        },
       }
     )
     return true
@@ -970,7 +1005,8 @@ export const workspaceActions = {
       {
         module: "组织权限",
         action: "删除成员",
-        target: `${target.name} (${target.email})`,
+        target: "{{name}} ({{email}})",
+        targetParams: { name: target.name, email: target.email },
         detail: "已删除成员",
       }
     )
@@ -1002,9 +1038,12 @@ export const workspaceActions = {
         module: "组织权限",
         action: "分配成员角色",
         target: role.name,
-        detail: members
-          .map((member) => `${member.name} (${member.email})`)
-          .join(", "),
+        detail: {
+          key: "{{members}}",
+          params: {
+            members: members.map(({ name, email }) => ({ name, email })),
+          },
+        },
       }
     )
     return members.length
@@ -1038,8 +1077,14 @@ export const workspaceActions = {
       action: parent ? "新建子角色" : "新建角色",
       target: role.name,
       detail: parent
-        ? `挂靠在「${parent.name}」下，默认继承 ${role.permissions.length} 项权限`
-        : `授予 ${role.permissions.length} 项权限`,
+        ? {
+            key: "挂靠在「{{parent}}」下，默认继承 {{count}} 项权限",
+            params: { parent: parent.name, count: role.permissions.length },
+          }
+        : {
+            key: "授予 {{count}} 项权限",
+            params: { count: role.permissions.length },
+          },
     })
     return role.id
   },
@@ -1059,7 +1104,10 @@ export const workspaceActions = {
         module: "组织权限",
         action: "调整角色权限",
         target: target.name,
-        detail: `当前权限数量：${permissions.length}`,
+        detail: {
+          key: "当前权限数量：{{count}}",
+          params: { count: permissions.length },
+        },
       }
     )
   },
@@ -1086,7 +1134,10 @@ export const workspaceActions = {
         module: "组织权限",
         action: "编辑角色信息",
         target: trimmedName,
-        detail: `更新角色「${target.name}」的名称或职责说明`,
+        detail: {
+          key: "更新角色「{{name}}」的名称或职责说明",
+          params: { name: target.name },
+        },
       }
     )
   },
@@ -1107,7 +1158,10 @@ export const workspaceActions = {
       module: "组织权限",
       action: "复制角色",
       target: role.name,
-      detail: `基于「${source.name}」复制，继承 ${role.permissions.length} 项权限`,
+      detail: {
+        key: "基于「{{source}}」复制，继承 {{count}} 项权限",
+        params: { source: source.name, count: role.permissions.length },
+      },
     })
     return role.id
   },
@@ -1129,7 +1183,10 @@ export const workspaceActions = {
         module: "组织权限",
         action: "删除角色",
         target: target.name,
-        detail: `删除自定义角色「${target.name}」`,
+        detail: {
+          key: "删除自定义角色「{{name}}」",
+          params: { name: target.name },
+        },
       }
     )
     return true
@@ -1179,8 +1236,12 @@ export const workspaceActions = {
       {
         module: "组织权限",
         action: "新增部门",
-        target: `${dept.name} (${dept.costCenter})`,
-        detail: `负责人：${dept.leader}，月度预算 ¥${dept.monthlyBudgetWan} 万`,
+        target: "{{name}} ({{code}})",
+        targetParams: { name: dept.name, code: dept.costCenter },
+        detail: {
+          key: "负责人：{{leader}}，月度预算 ¥{{budget}} 万",
+          params: { leader: dept.leader, budget: dept.monthlyBudgetWan },
+        },
       }
     )
     return dept.id
@@ -1280,8 +1341,12 @@ export const workspaceActions = {
       {
         module: "组织权限",
         action: "修改部门名称",
-        target: `${target.name} → ${trimmed}`,
-        detail: `将部门名称由「${target.name}」修改为「${trimmed}」`,
+        target: "{{from}} → {{to}}",
+        targetParams: { from: target.name, to: trimmed },
+        detail: {
+          key: "将部门名称由「{{name}}」修改为「{{newName}}」",
+          params: { name: target.name, newName: trimmed },
+        },
       }
     )
   },
@@ -1345,8 +1410,12 @@ export const workspaceActions = {
       {
         module: "组织权限",
         action: "调整部门归属",
-        target: `${target.name} → ${nextParent.name}`,
-        detail: `将「${target.name}」移至「${nextParent.name}」下级`,
+        target: "{{from}} → {{to}}",
+        targetParams: { from: target.name, to: nextParent.name },
+        detail: {
+          key: "将「{{name}}」移至「{{parent}}」下级",
+          params: { name: target.name, parent: nextParent.name },
+        },
       }
     )
     return true
@@ -1362,7 +1431,10 @@ export const workspaceActions = {
         module: "系统配置",
         action: "修改全局参数",
         target: section,
-        detail: `更新参数：${Object.keys(patch).join(", ")}`,
+        detail: {
+          key: "更新参数：{{fields}}",
+          params: { fields: Object.keys(patch).join(", ") },
+        },
       }
     )
   },
@@ -1391,8 +1463,11 @@ export const workspaceActions = {
         action: "更新应用集成",
         target: target.name,
         detail: patch.status
-          ? `连接状态更新为 ${patch.status}`
-          : `已保存 ${target.name} 集成配置`,
+          ? {
+              key: "连接状态更新为 {{status}}",
+              params: { status: patch.status },
+            }
+          : { key: "已保存 {{name}} 集成配置", params: { name: target.name } },
       }
     )
   },
@@ -1411,7 +1486,7 @@ export const workspaceActions = {
       module: "集成通知",
       action: "新增群机器人",
       target: bot.name,
-      detail: `渠道：${bot.channel}`,
+      detail: { key: "渠道：{{channel}}", params: { channel: bot.channel } },
     })
   },
 
@@ -1428,7 +1503,10 @@ export const workspaceActions = {
         module: "集成通知",
         action: enabled ? "启用群机器人" : "停用群机器人",
         target: target.name,
-        detail: `${target.name} 状态变更为 ${enabled ? "启用" : "停用"}`,
+        detail: {
+          key: "{{name}} 状态变更为 {{status}}",
+          params: { name: target.name, status: enabled ? "启用" : "停用" },
+        },
       }
     )
   },
@@ -1503,7 +1581,7 @@ export const workspaceActions = {
         module: "安全审计",
         action: "更新安全策略",
         target: section,
-        detail: `已更新「${section}」配置`,
+        detail: { key: "已更新「{{section}}」配置", params: { section } },
       }
     )
   },
@@ -1528,7 +1606,10 @@ export const workspaceActions = {
         module: "技术支持",
         action: "保存演示工单",
         target: ticket.id,
-        detail: `[${ticket.category}] ${ticket.subject}`,
+        detail: {
+          key: "[{{category}}] {{subject}}",
+          params: { category: ticket.category, subject: ticket.subject },
+        },
       }
     )
     return ticket

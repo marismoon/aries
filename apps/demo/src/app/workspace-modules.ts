@@ -238,6 +238,14 @@ export const workspaceModules = {
             to: workspacePages["analytics-system-infra"].path,
           },
           {
+            label: "资源与节点性能（巡检版）",
+            to: workspacePages["analytics-system-infra-inspection"].path,
+          },
+          {
+            label: "资源与节点性能（工作台版）",
+            to: workspacePages["analytics-system-infra-workbench"].path,
+          },
+          {
             label: "稳定性与 SLA",
             to: workspacePages["analytics-system-sla"].path,
           },

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import {
   TrendPlot,
   RankingPlot,
@@ -13,12 +14,14 @@ import "../overview/components/overview-charts.css"
 export function AnalyticsTrendCard({
   title,
   description,
+  action,
   labels,
   series,
   unit = "",
 }: {
   title: string
   description: string
+  action?: ReactNode
   labels: readonly string[]
   series: readonly { id: string; label: string; values: readonly number[] }[]
   unit?: string
@@ -30,7 +33,10 @@ export function AnalyticsTrendCard({
   return (
     <FrostCard className="chart-card" role="group" aria-label={title}>
       <header className="chart-card-header">
-        <h2>{title}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2>{title}</h2>
+          {action}
+        </div>
         <p>{description}</p>
       </header>
       <div className="chart-plot" role="img" aria-label={title}>
