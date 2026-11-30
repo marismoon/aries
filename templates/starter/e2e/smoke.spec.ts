@@ -90,3 +90,19 @@ test("Starter 桌面和手机目录只显示可用入口", async ({ page }) => {
   await expect(mobile.getByRole("tab")).toHaveCount(0)
   await expect(mobile.getByRole("button", { name: "技术支持" })).toHaveCount(0)
 })
+
+for (const width of [1440, 390]) {
+  test(`备用头像可打开账号菜单并进入设置（${width}px）`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto("/home")
+    const avatar = page.getByRole("button", { name: "账号菜单" })
+    await avatar.click()
+    const settings = page.getByRole("menuitem", { name: "设置" })
+    await expect(settings).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(avatar).toBeFocused()
+    await avatar.press("Enter")
+    await settings.click()
+    await expect(page).toHaveURL(/\/settings$/)
+  })
+}

@@ -184,6 +184,7 @@ export function PermissionMatrixTable({
       }
     >
       <DataTable
+        exportable
         table={table}
         caption={tl("权限矩阵")}
         columnAlign={{ ...columnAlign, label: "start", sensitive: "center" }}

@@ -59,7 +59,7 @@ export function SecurityPolicyPage() {
       {
         minPasswordLength: Number(minLength) || 10,
         requireComplexity,
-        passwordRotateDays: Number(rotateDays) || 90,
+        passwordRotateDays: rotateDays === "" ? 90 : Number(rotateDays),
       },
       "密码与轮换策略"
     )

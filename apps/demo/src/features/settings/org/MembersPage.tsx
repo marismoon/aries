@@ -62,6 +62,8 @@ import {
 } from "@marismoon/ui/ui/tooltip"
 import { useUiText } from "@/lib/i18n/use-ui-text"
 import {
+  canInviteWithRole,
+  hasWorkspacePermission,
   useWorkspaceStore,
   workspaceActions,
 } from "@/shared/mocks/workspace-store"
@@ -235,7 +237,15 @@ export function MembersPage() {
   const [inviteDept, setInviteDept] = useState(
     store.departments[1]?.id ?? store.departments[0]?.id ?? "dept-finops"
   )
-  const [inviteRole, setInviteRole] = useState("role-analyst")
+  const availableInviteRoles = store.roles.filter((role) =>
+    canInviteWithRole(role, store)
+  )
+  const [inviteRole, setInviteRole] = useState(
+    (
+      availableInviteRoles.find(({ id }) => id === "role-analyst") ??
+      availableInviteRoles[0]
+    )?.id ?? ""
+  )
 
   const roleMap = useMemo(
     () => new Map(store.roles.map((r) => [r.id, r.name])),
@@ -484,108 +494,111 @@ export function MembersPage() {
         />
 
         <FrostCard className="settings-register settings-members-table">
-          <div className="bills-toolbar">
-            <div className="bills-toolbar-head">
-              <span className="bills-toolbar-title">
-                {selectedDept ? tl(selectedDept.name) : tl("成员列表")}
-              </span>
-            </div>
-            <div className="bills-toolbar-fields" role="search">
-              <div
-                className="bills-search data-table-search field-surface"
-                data-field-focus="quiet"
-              >
-                <label className="sr-only" htmlFor={searchId}>
-                  {tl("搜索姓名、邮箱或部门")}
-                </label>
-                <AppIcon icon={SolarSearch} size={16} />
-                <Input
-                  embedded
-                  className="bills-search-input"
-                  controlSize="dense"
-                  id={searchId}
-                  type="search"
-                  value={query}
-                  onChange={(e) => {
-                    table.firstPage()
-                    setQuery(e.target.value)
-                  }}
-                  placeholder={tl("搜索姓名、邮箱或部门")}
-                />
-              </div>
-
-              <div className="bills-selects">
-                <Select
-                  value={roleFilter}
-                  onValueChange={(value) => {
-                    table.firstPage()
-                    setRoleFilter(value)
-                  }}
-                >
-                  <SelectTrigger
-                    size="dense"
-                    aria-label={tl("按角色筛选")}
-                    className="data-table-filter"
-                    data-active={roleFilter !== "all" || undefined}
-                  >
-                    <span className="bill-filter-label" aria-hidden="true">
-                      {tl("角色")}：
-                    </span>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent position="popper" align="start">
-                    <SelectItem value="all">{tl("全部")}</SelectItem>
-                    {store.roles.map((role) => (
-                      <SelectItem key={role.id} value={role.id}>
-                        {tl(role.name)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-
-                <Select
-                  value={statusFilter}
-                  onValueChange={(value) => {
-                    table.firstPage()
-                    setStatusFilter(value)
-                  }}
-                >
-                  <SelectTrigger
-                    size="dense"
-                    aria-label={tl("按状态筛选")}
-                    className="data-table-filter"
-                    data-active={statusFilter !== "all" || undefined}
-                  >
-                    <span className="bill-filter-label" aria-hidden="true">
-                      {tl("状态：")}
-                    </span>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent position="popper" align="start">
-                    <SelectItem value="all">{tl("全部")}</SelectItem>
-                    <SelectItem value="active">{tl("正常")}</SelectItem>
-                    <SelectItem value="invited">{tl("待激活")}</SelectItem>
-                    <SelectItem value="disabled">{tl("已禁用")}</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {hasFilters && (
-                <Button
-                  className="bills-reset"
-                  type="button"
-                  variant="outline"
-                  size="dense"
-                  shape="workspace"
-                  onClick={handleReset}
-                >
-                  {tl("清除筛选")}
-                </Button>
-              )}
-            </div>
-          </div>
-
           <DataTable
+            renderToolbar={(exportButton) => (
+              <div className="bills-toolbar">
+                <div className="bills-toolbar-head">
+                  <span className="bills-toolbar-title">
+                    {selectedDept ? tl(selectedDept.name) : tl("成员列表")}
+                  </span>
+                </div>
+                <div className="bills-toolbar-fields" role="search">
+                  <div
+                    className="bills-search data-table-search field-surface"
+                    data-field-focus="quiet"
+                  >
+                    <label className="sr-only" htmlFor={searchId}>
+                      {tl("搜索姓名、邮箱或部门")}
+                    </label>
+                    <AppIcon icon={SolarSearch} size={16} />
+                    <Input
+                      embedded
+                      className="bills-search-input"
+                      controlSize="dense"
+                      id={searchId}
+                      type="search"
+                      value={query}
+                      onChange={(e) => {
+                        table.firstPage()
+                        setQuery(e.target.value)
+                      }}
+                      placeholder={tl("搜索姓名、邮箱或部门")}
+                    />
+                  </div>
+
+                  <div className="bills-selects">
+                    <Select
+                      value={roleFilter}
+                      onValueChange={(value) => {
+                        table.firstPage()
+                        setRoleFilter(value)
+                      }}
+                    >
+                      <SelectTrigger
+                        size="dense"
+                        aria-label={tl("按角色筛选")}
+                        className="data-table-filter"
+                        data-active={roleFilter !== "all" || undefined}
+                      >
+                        <span className="bill-filter-label" aria-hidden="true">
+                          {tl("角色")}：
+                        </span>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent position="popper" align="start">
+                        <SelectItem value="all">{tl("全部")}</SelectItem>
+                        {store.roles.map((role) => (
+                          <SelectItem key={role.id} value={role.id}>
+                            {tl(role.name)}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+
+                    <Select
+                      value={statusFilter}
+                      onValueChange={(value) => {
+                        table.firstPage()
+                        setStatusFilter(value)
+                      }}
+                    >
+                      <SelectTrigger
+                        size="dense"
+                        aria-label={tl("按状态筛选")}
+                        className="data-table-filter"
+                        data-active={statusFilter !== "all" || undefined}
+                      >
+                        <span className="bill-filter-label" aria-hidden="true">
+                          {tl("状态：")}
+                        </span>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent position="popper" align="start">
+                        <SelectItem value="all">{tl("全部")}</SelectItem>
+                        <SelectItem value="active">{tl("正常")}</SelectItem>
+                        <SelectItem value="invited">{tl("待激活")}</SelectItem>
+                        <SelectItem value="disabled">{tl("已禁用")}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {hasFilters && (
+                    <Button
+                      className="bills-reset"
+                      type="button"
+                      variant="outline"
+                      size="dense"
+                      shape="workspace"
+                      onClick={handleReset}
+                    >
+                      {tl("清除筛选")}
+                    </Button>
+                  )}
+                  {exportButton}
+                </div>
+              </div>
+            )}
+            exportable
             table={table}
             caption={tl("成员列表")}
             columnAlign={columnAlign}
@@ -652,7 +665,7 @@ export function MembersPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent position="popper">
-                {store.roles.map((r) => (
+                {availableInviteRoles.map((r) => (
                   <SelectItem key={r.id} value={r.id} disabled={r.disabled}>
                     {tl(r.name)}
                   </SelectItem>
@@ -762,6 +775,7 @@ export function MembersPage() {
                     {tl("角色")}
                   </FieldLabel>
                   <Select
+                    disabled={!hasWorkspacePermission("org:roles", store)}
                     value={editingMember.roleId}
                     onValueChange={(value) => {
                       workspaceActions.updateMember(editingMember.id, {

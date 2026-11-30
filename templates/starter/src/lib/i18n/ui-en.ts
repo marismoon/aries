@@ -1,5 +1,16 @@
 /** English translations for the shared UI and shell. Chinese uses the source text. */
 export const uiEn: Record<string, string> = {
+  导出: "Export",
+  表格导出配置: "Table export settings",
+  文件名: "File name",
+  导出格式: "Export format",
+  导出字段: "Columns to export",
+  "已选 {{count}} / {{total}} 个字段":
+    "{{count}} of {{total}} columns selected",
+  包含表头: "Include column headers",
+  下载文件: "Download file",
+  "导出当前页的 {{count}} 条记录":
+    "Exporting {{count}} rows from the current page",
   关闭: "Close",
   正在加载: "Loading",
   每页条数: "Rows per page",

@@ -41,6 +41,7 @@ export type DemoDepartment = z.infer<typeof demoDepartmentSchema>
 
 export const demoSessionSchema = z.object({
   sessionId: z.string(),
+  locked: z.boolean().optional(),
   memberId: z.string(),
   signedInAt: z.string(),
   authMethod: z.enum(["password", "password+2fa", "sso"]),

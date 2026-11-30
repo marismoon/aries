@@ -231,18 +231,6 @@
   color: var(--danger);
 }
 
-/* Lock-screen frosted overlay */
-.user-lock-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: grid;
-  place-items: center;
-  padding: var(--space-4);
-  background: var(--overlay);
-  backdrop-filter: blur(18px) saturate(140%);
-}
-
 .user-lock-card {
   display: flex;
   flex-direction: column;

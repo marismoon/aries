@@ -51,7 +51,7 @@ export function GlobalParamsPage() {
     workspaceActions.saveGlobalParams(
       {
         collectionConcurrency: Number(concurrency) || 8,
-        collectionRetries: Number(retries) || 3,
+        collectionRetries: retries === "" ? 3 : Number(retries),
         collectionTimeoutSec: Number(timeoutSec) || 45,
       },
       "采集任务调度"

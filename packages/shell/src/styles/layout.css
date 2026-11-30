@@ -1203,6 +1203,16 @@
     gap: var(--space-4);
   }
 
+  .page-header-title-row {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+  }
+
+  .page-header-actions {
+    max-inline-size: 100%;
+    margin-inline-start: auto;
+  }
+
   .page-header-actions > :is(button, a),
   .workspace-tools > .workspace-mode-control {
     height: var(--control-size-touch);

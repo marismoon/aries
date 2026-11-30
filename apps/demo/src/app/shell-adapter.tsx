@@ -32,12 +32,16 @@ import {
   SupportDialog,
 } from "@/features/workspace-chrome/HelpDialogs"
 import {
+  ScreenLockOverlay,
   UserMenuDockedSheet,
   UserMenuTrigger,
 } from "@/features/workspace-chrome/UserMenuPopover"
 import { useUiText } from "@/lib/i18n/use-ui-text"
 import { ShellLabelsBridge } from "@/lib/i18n/ShellLabelsBridge"
-import { useWorkspaceStore } from "@/shared/mocks/workspace-store"
+import {
+  hasWorkspacePermission,
+  useWorkspaceStore,
+} from "@/shared/mocks/workspace-store"
 import { useWorkspaceNavigation } from "./use-workspace-navigation"
 import { workspacePages } from "./workspace-pages"
 
@@ -60,9 +64,10 @@ export function DemoShell() {
   const [setupGuideOpen, setSetupGuideOpen] = useState(false)
   const [supportOpen, setSupportOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
-  const [userMenuPath, setUserMenuPath] = useState(pathname)
-  if (userMenuPath !== pathname) {
-    setUserMenuPath(pathname)
+
+  const [menuPath, setMenuPath] = useState(pathname)
+  if (pathname !== menuPath) {
+    setMenuPath(pathname)
     setUserMenuOpen(false)
   }
 
@@ -84,6 +89,10 @@ export function DemoShell() {
     const redirect = encodeURIComponent(`${pathname}${search}`)
     return <Navigate to={`/login?redirect=${redirect}`} replace />
   }
+
+  if (store.session.locked) return <ScreenLockOverlay />
+  const allowed =
+    !("permission" in page) || hasWorkspacePermission(page.permission, store)
 
   return (
     <ShellRouterProvider
@@ -157,7 +166,13 @@ export function DemoShell() {
             </RailTooltip>
           )}
         >
-          <Outlet />
+          {allowed ? (
+            <Outlet />
+          ) : (
+            <p role="status" className="p-6">
+              {tl("权限不足")}
+            </p>
+          )}
         </AppShell>
       </ShellLabelsBridge>
     </ShellRouterProvider>

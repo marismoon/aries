@@ -2,6 +2,7 @@ import { useUiLabels } from "../../lib/ui-labels"
 import {
   useEffect,
   useId,
+  useRef,
   useState,
   type CSSProperties,
   type ReactNode,
@@ -38,6 +39,7 @@ import {
   TableRow,
 } from "../ui/table"
 
+import { TableExportButton } from "./TableExport"
 import type { DataTableInstance } from "./use-data-table"
 import "./data-table.css"
 
@@ -45,6 +47,10 @@ type Align = "start" | "end" | "center"
 
 export interface DataTableProps<TData extends RowData> {
   table: DataTableInstance<TData>
+  /** Offer a configurable download of the current page. */
+  exportable?: boolean
+  /** Place the export action beside the table’s filters or title. */
+  renderToolbar?: (exportButton: ReactNode) => ReactNode
   /** Screen-reader caption and the label of the scroll region. */
   caption: string
   /** Alignment per column id: shared by the header and every cell below it. */
@@ -71,6 +77,8 @@ export interface DataTableProps<TData extends RowData> {
 export function DataTable<TData extends RowData>({
   table,
   caption,
+  exportable = false,
+  renderToolbar,
   columnAlign = {},
   rowHeaderColumn,
   selectAllLabel,
@@ -90,6 +98,7 @@ export function DataTable<TData extends RowData>({
   const last = first + visibleRows.length - 1
   const pageItems = getPaginationRange(pageIndex + 1, table.getPageCount())
   const hintId = useId()
+  const tableRef = useRef<HTMLTableElement>(null)
   const [scrollRegion, setScrollRegion] = useState<HTMLDivElement | null>(null)
   const [hasHorizontalOverflow, setHasHorizontalOverflow] = useState(false)
 
@@ -108,13 +117,31 @@ export function DataTable<TData extends RowData>({
 
   const showHint = scrollHint && !loading && count > 0 && hasHorizontalOverflow
 
+  const hint = showHint && (
+    <p id={hintId} className="data-table-hint">
+      <AppIcon icon={SolarChevronsLeftRight} size={15} />
+      {scrollHint}
+    </p>
+  )
+
+  const exportButton = exportable && (
+    <TableExportButton
+      tableRef={tableRef}
+      name={caption}
+      disabled={loading || !visibleRows.length}
+    />
+  )
+
   return (
     <>
-      {showHint && (
-        <p id={hintId} className="data-table-hint">
-          <AppIcon icon={SolarChevronsLeftRight} size={15} />
-          {scrollHint}
-        </p>
+      {renderToolbar?.(exportButton)}
+      {exportable && !renderToolbar ? (
+        <div className="data-table-export-bar">
+          {hint}
+          {exportButton}
+        </div>
+      ) : (
+        hint
       )}
       {loading ? (
         <div
@@ -134,6 +161,7 @@ export function DataTable<TData extends RowData>({
         <div className="data-table-empty">{empty}</div>
       ) : (
         <Table
+          ref={tableRef}
           className="data-table"
           containerProps={{
             ref: scrollHint ? setScrollRegion : undefined,

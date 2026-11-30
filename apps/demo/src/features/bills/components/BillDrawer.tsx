@@ -27,6 +27,10 @@ import { billStatusMeta } from "@/shared/mocks/bills"
 import type { Bill, BillStatus } from "@/shared/types/billing"
 
 import "./bill-drawer.css"
+import {
+  hasWorkspacePermission,
+  useWorkspaceStore,
+} from "@/shared/mocks/workspace-store"
 import { useUiText } from "@/lib/i18n/use-ui-text"
 
 const channelLabels: Record<Bill["channel"], string> = {
@@ -171,6 +175,7 @@ export function BillDrawer({
   onCloseAutoFocus: (event: Event) => void
 }) {
   const tl = useUiText()
+  const canEdit = hasWorkspacePermission("bills:approve", useWorkspaceStore())
 
   const mobile = useSyncExternalStore(subscribeToViewport, isMobileViewport)
   const closeButton = useRef<HTMLButtonElement>(null)
@@ -197,7 +202,8 @@ export function BillDrawer({
   }
 
   function finishEditing(save: boolean) {
-    if (save && bill && draft) setSaved((all) => ({ ...all, [bill.id]: draft }))
+    if (save && canEdit && bill && draft)
+      setSaved((all) => ({ ...all, [bill.id]: draft }))
     setEditing(false)
     setDraft(null)
   }
@@ -460,7 +466,12 @@ export function BillDrawer({
               </>
             ) : (
               <>
-                <Button key="edit" type="button" onClick={startEditing}>
+                <Button
+                  key="edit"
+                  disabled={!canEdit}
+                  type="button"
+                  onClick={startEditing}
+                >
                   {tl("编辑")}
                 </Button>
                 <DrawerClose asChild>

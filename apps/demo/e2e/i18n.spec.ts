@@ -109,6 +109,13 @@ for (const path of [
       await expect(
         page.getByRole("group", { name: "Sparkline KPI cards" })
       ).toBeVisible()
+      const heatmap = page.locator("[data-slot=card]").filter({
+        has: page.getByText("Heatmap chart", { exact: true }),
+      })
+      await expect(heatmap.getByText("Less", { exact: true })).toBeVisible()
+      await expect(heatmap.getByText("More", { exact: true })).toBeVisible()
+      await heatmap.locator('rect[style*="cursor: pointer"]').first().hover()
+      await expect(page.getByText(/^\d+ collection tasks$/)).toBeVisible()
     }
     await page.waitForTimeout(600)
     const leftovers = await page.evaluate(() => {

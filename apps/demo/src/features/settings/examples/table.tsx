@@ -1,3 +1,4 @@
+import { ExportableTable } from "@marismoon/ui/shared/TableExport"
 import { Example, ExampleWrapper } from "./example"
 import { Button } from "@marismoon/ui/ui/button"
 import {
@@ -17,7 +18,6 @@ import {
   SelectValue,
 } from "@marismoon/ui/ui/select"
 import {
-  Table,
   TableBody,
   TableCaption,
   TableCell,
@@ -90,7 +90,7 @@ export default function TableExample() {
 function TableBasic() {
   return (
     <Example title="Basic">
-      <Table>
+      <ExportableTable>
         <TableCaption>A list of your recent invoices.</TableCaption>
         <TableHeader>
           <TableRow>
@@ -112,7 +112,7 @@ function TableBasic() {
             </TableRow>
           ))}
         </TableBody>
-      </Table>
+      </ExportableTable>
     </Example>
   )
 }
@@ -120,7 +120,7 @@ function TableBasic() {
 function TableWithFooter() {
   return (
     <Example title="With Footer">
-      <Table>
+      <ExportableTable>
         <TableCaption>A list of your recent invoices.</TableCaption>
         <TableHeader>
           <TableRow>
@@ -148,7 +148,7 @@ function TableWithFooter() {
             <TableCell className="text-right">$2,500.00</TableCell>
           </TableRow>
         </TableFooter>
-      </Table>
+      </ExportableTable>
     </Example>
   )
 }
@@ -156,7 +156,7 @@ function TableWithFooter() {
 function TableSimple() {
   return (
     <Example title="Simple">
-      <Table>
+      <ExportableTable>
         <TableHeader>
           <TableRow>
             <TableHead>Name</TableHead>
@@ -181,7 +181,7 @@ function TableSimple() {
             <TableCell className="text-right">User</TableCell>
           </TableRow>
         </TableBody>
-      </Table>
+      </ExportableTable>
     </Example>
   )
 }
@@ -189,7 +189,7 @@ function TableSimple() {
 function TableWithBadges() {
   return (
     <Example title="With Badges">
-      <Table>
+      <ExportableTable>
         <TableHeader>
           <TableRow>
             <TableHead>Task</TableHead>
@@ -238,7 +238,7 @@ function TableWithBadges() {
             </TableCell>
           </TableRow>
         </TableBody>
-      </Table>
+      </ExportableTable>
     </Example>
   )
 }
@@ -246,12 +246,14 @@ function TableWithBadges() {
 function TableWithActions() {
   return (
     <Example title="With Actions">
-      <Table>
+      <ExportableTable>
         <TableHeader>
           <TableRow>
             <TableHead>Product</TableHead>
             <TableHead>Price</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
+            <TableHead className="text-right" data-export="omit">
+              Actions
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -355,7 +357,7 @@ function TableWithActions() {
             </TableCell>
           </TableRow>
         </TableBody>
-      </Table>
+      </ExportableTable>
     </Example>
   )
 }
@@ -363,7 +365,7 @@ function TableWithActions() {
 function TableWithSelect() {
   return (
     <Example title="With Select">
-      <Table>
+      <ExportableTable>
         <TableHeader>
           <TableRow>
             <TableHead>Task</TableHead>
@@ -430,7 +432,7 @@ function TableWithSelect() {
             <TableCell>Not Started</TableCell>
           </TableRow>
         </TableBody>
-      </Table>
+      </ExportableTable>
     </Example>
   )
 }
@@ -438,7 +440,7 @@ function TableWithSelect() {
 function TableWithInput() {
   return (
     <Example title="With Input">
-      <Table>
+      <ExportableTable>
         <TableHeader>
           <TableRow>
             <TableHead>Product</TableHead>
@@ -484,7 +486,7 @@ function TableWithInput() {
             <TableCell>$49.99</TableCell>
           </TableRow>
         </TableBody>
-      </Table>
+      </ExportableTable>
     </Example>
   )
 }

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 
 import {
   AreaSparkline,
@@ -20,7 +20,7 @@ export type KpiTone = "success" | "info" | "warning" | "danger" | "neutral"
 
 export interface SparklineKpiCardProps {
   label: string
-  value: string | number
+  value: ReactNode
   /** Formats hovered sparkline datum when the pointer moves across the chart. */
   formatHoverValue?: (value: number) => string
   note?: string

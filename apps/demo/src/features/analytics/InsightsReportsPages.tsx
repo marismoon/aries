@@ -38,6 +38,10 @@ import {
   RingKpiCard,
   SparklineKpiCard,
 } from "@/features/settings/SettingsSummaryVisuals"
+import {
+  hasWorkspacePermission,
+  useWorkspaceStore,
+} from "@/shared/mocks/workspace-store"
 import { useUiText } from "@/lib/i18n/use-ui-text"
 import {
   analyticsActions,
@@ -143,6 +147,7 @@ export function AiInsightsSummary() {
 }
 
 export function AiInsightsPage() {
+  const canApply = hasWorkspacePermission("system:config", useWorkspaceStore())
   const tl = useUiText()
   const { insights } = useAnalyticsStore()
   const [domainFilter, setDomainFilter] = useState<"all" | InsightDomain>("all")
@@ -237,6 +242,7 @@ export function AiInsightsPage() {
                     type="button"
                     size="small"
                     variant="outline"
+                    disabled={!canApply}
                     onClick={() => {
                       analyticsActions.updateInsightStatus(item.id, "dismissed")
                       toast.success(tl("已忽略该洞察"))
@@ -247,6 +253,7 @@ export function AiInsightsPage() {
                   <Button
                     type="button"
                     size="small"
+                    disabled={!canApply}
                     onClick={() => {
                       analyticsActions.updateInsightStatus(item.id, "adopted")
                       toast.success(tl("已采纳优化建议"))
@@ -450,20 +457,30 @@ export function CustomReportsPage() {
   return (
     <>
       <FrostCard className="settings-register analytics-reports-table">
-        <div className="bills-toolbar">
-          <div className="bills-toolbar-head">
-            <span className="bills-toolbar-title">{tl("自定义报表列表")}</span>
-            <Button
-              type="button"
-              size="small"
-              onClick={() => setCreateOpen(true)}
-            >
-              <AppIcon icon={SolarPlus} data-icon="inline-start" aria-hidden />
-              {tl("新建报表")}
-            </Button>
-          </div>
-        </div>
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar">
+              <div className="bills-toolbar-head">
+                <span className="bills-toolbar-title">
+                  {tl("自定义报表列表")}
+                </span>
+                <Button
+                  type="button"
+                  size="small"
+                  onClick={() => setCreateOpen(true)}
+                >
+                  <AppIcon
+                    icon={SolarPlus}
+                    data-icon="inline-start"
+                    aria-hidden
+                  />
+                  {tl("新建报表")}
+                </Button>
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={tl("自定义报表列表")}
           columnAlign={reportAlign}

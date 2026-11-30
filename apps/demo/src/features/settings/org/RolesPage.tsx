@@ -831,6 +831,10 @@ export function RolesPage() {
       description: newDesc.trim() || tl("自定义业务角色"),
       parentId: parent?.id ?? null,
     })
+    if (!id) {
+      toast.error(tl("权限不足"))
+      return
+    }
     if (parent) {
       setExpandedRoleIds((prev) => new Set([...prev, parent.id, id]))
     }
@@ -1450,110 +1454,120 @@ export function RolesPage() {
                     hidden={detailTab !== "members"}
                   >
                     <div className="settings-register roles-members-table-wrap">
-                      <div className="bills-toolbar">
-                        <div className="bills-toolbar-fields" role="search">
-                          <div
-                            className="bills-search data-table-search field-surface"
-                            data-field-focus="quiet"
-                          >
-                            <label className="sr-only" htmlFor={memberSearchId}>
-                              {tl("搜索成员姓名、邮箱或部门")}
-                            </label>
-                            <AppIcon icon={SolarSearch} size={16} />
-                            <Input
-                              embedded
-                              id={memberSearchId}
-                              type="search"
-                              controlSize="dense"
-                              className="bills-search-input"
-                              value={memberQuery}
-                              onChange={(e) => {
-                                membersTable.firstPage()
-                                setMemberQuery(e.target.value)
-                              }}
-                              placeholder={tl("搜索成员姓名、邮箱或部门")}
-                            />
-                          </div>
-
-                          <div className="bills-selects">
-                            <Select
-                              value={memberStatusFilter}
-                              onValueChange={(value) => {
-                                membersTable.firstPage()
-                                setMemberStatusFilter(value)
-                              }}
-                            >
-                              <SelectTrigger
-                                size="dense"
-                                aria-label={tl("按状态筛选")}
-                                className="data-table-filter"
-                                data-active={
-                                  memberStatusFilter !== "all" || undefined
-                                }
-                              >
-                                <span
-                                  className="bill-filter-label"
-                                  aria-hidden="true"
-                                >
-                                  {tl("状态：")}
-                                </span>
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent position="popper" align="start">
-                                <SelectItem value="all">
-                                  {tl("全部")}
-                                </SelectItem>
-                                <SelectItem value="active">
-                                  {tl("正常")}
-                                </SelectItem>
-                                <SelectItem value="invited">
-                                  {tl("待激活")}
-                                </SelectItem>
-                                <SelectItem value="disabled">
-                                  {tl("已禁用")}
-                                </SelectItem>
-                              </SelectContent>
-                            </Select>
-                          </div>
-
-                          {hasMemberFilters && (
-                            <Button
-                              className="bills-reset"
-                              type="button"
-                              variant="outline"
-                              size="dense"
-                              shape="workspace"
-                              onClick={() => {
-                                setMemberQuery("")
-                                setMemberStatusFilter("all")
-                                membersTable.firstPage()
-                              }}
-                            >
-                              {tl("清除筛选")}
-                            </Button>
-                          )}
-
-                          <Button
-                            type="button"
-                            size="small"
-                            className="settings-toolbar-action"
-                            disabled={assignableMembers.length === 0}
-                            onClick={() => {
-                              setMembersToAssign([])
-                              setAssignOpen(true)
-                            }}
-                          >
-                            <AppIcon
-                              icon={SolarPlus}
-                              data-icon="inline-start"
-                              aria-hidden
-                            />
-                            {tl("添加")}
-                          </Button>
-                        </div>
-                      </div>
-
                       <DataTable
+                        renderToolbar={(exportButton) => (
+                          <div className="bills-toolbar">
+                            <div className="bills-toolbar-fields" role="search">
+                              <div
+                                className="bills-search data-table-search field-surface"
+                                data-field-focus="quiet"
+                              >
+                                <label
+                                  className="sr-only"
+                                  htmlFor={memberSearchId}
+                                >
+                                  {tl("搜索成员姓名、邮箱或部门")}
+                                </label>
+                                <AppIcon icon={SolarSearch} size={16} />
+                                <Input
+                                  embedded
+                                  id={memberSearchId}
+                                  type="search"
+                                  controlSize="dense"
+                                  className="bills-search-input"
+                                  value={memberQuery}
+                                  onChange={(e) => {
+                                    membersTable.firstPage()
+                                    setMemberQuery(e.target.value)
+                                  }}
+                                  placeholder={tl("搜索成员姓名、邮箱或部门")}
+                                />
+                              </div>
+
+                              <div className="bills-selects">
+                                <Select
+                                  value={memberStatusFilter}
+                                  onValueChange={(value) => {
+                                    membersTable.firstPage()
+                                    setMemberStatusFilter(value)
+                                  }}
+                                >
+                                  <SelectTrigger
+                                    size="dense"
+                                    aria-label={tl("按状态筛选")}
+                                    className="data-table-filter"
+                                    data-active={
+                                      memberStatusFilter !== "all" || undefined
+                                    }
+                                  >
+                                    <span
+                                      className="bill-filter-label"
+                                      aria-hidden="true"
+                                    >
+                                      {tl("状态：")}
+                                    </span>
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent
+                                    position="popper"
+                                    align="start"
+                                  >
+                                    <SelectItem value="all">
+                                      {tl("全部")}
+                                    </SelectItem>
+                                    <SelectItem value="active">
+                                      {tl("正常")}
+                                    </SelectItem>
+                                    <SelectItem value="invited">
+                                      {tl("待激活")}
+                                    </SelectItem>
+                                    <SelectItem value="disabled">
+                                      {tl("已禁用")}
+                                    </SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+
+                              {hasMemberFilters && (
+                                <Button
+                                  className="bills-reset"
+                                  type="button"
+                                  variant="outline"
+                                  size="dense"
+                                  shape="workspace"
+                                  onClick={() => {
+                                    setMemberQuery("")
+                                    setMemberStatusFilter("all")
+                                    membersTable.firstPage()
+                                  }}
+                                >
+                                  {tl("清除筛选")}
+                                </Button>
+                              )}
+
+                              <div className="bills-toolbar-actions">
+                                <Button
+                                  type="button"
+                                  size="small"
+                                  disabled={assignableMembers.length === 0}
+                                  onClick={() => {
+                                    setMembersToAssign([])
+                                    setAssignOpen(true)
+                                  }}
+                                >
+                                  <AppIcon
+                                    icon={SolarPlus}
+                                    data-icon="inline-start"
+                                    aria-hidden
+                                  />
+                                  {tl("添加")}
+                                </Button>
+                                {exportButton}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                        exportable
                         table={membersTable}
                         caption={tl("关联成员")}
                         columnAlign={memberColumnAlign}

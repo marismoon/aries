@@ -345,104 +345,111 @@ export function AppsIntegrationPage() {
   return (
     <>
       <FrostCard className="settings-register settings-apps-table">
-        <div className="bills-toolbar">
-          <div className="bills-toolbar-head">
-            <span className="bills-toolbar-title">{tl("应用集成")}</span>
-          </div>
-          <div className="bills-toolbar-fields" role="search">
-            <div
-              className="bills-search data-table-search field-surface"
-              data-field-focus="quiet"
-            >
-              <label className="sr-only" htmlFor={searchId}>
-                {tl("搜索应用名称或能力")}
-              </label>
-              <AppIcon icon={SolarSearch} size={16} />
-              <Input
-                embedded
-                className="bills-search-input"
-                controlSize="dense"
-                id={searchId}
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  table.firstPage()
-                  setQuery(e.target.value)
-                }}
-                placeholder={tl("搜索应用名称或能力")}
-              />
-            </div>
-
-            <div className="bills-selects">
-              <Select
-                value={categoryFilter}
-                onValueChange={(value) => {
-                  table.firstPage()
-                  setCategoryFilter(value)
-                }}
-              >
-                <SelectTrigger
-                  size="dense"
-                  aria-label={tl("按分类筛选")}
-                  className="data-table-filter"
-                  data-active={categoryFilter !== "all" || undefined}
-                >
-                  <span className="bill-filter-label" aria-hidden="true">
-                    {tl("分类")}：
-                  </span>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent position="popper" align="start">
-                  <SelectItem value="all">{tl("全部")}</SelectItem>
-                  <SelectItem value="cloud">{tl("云厂商账单")}</SelectItem>
-                  <SelectItem value="collab">{tl("协同与通知")}</SelectItem>
-                  <SelectItem value="identity">{tl("身份认证")}</SelectItem>
-                </SelectContent>
-              </Select>
-
-              <Select
-                value={statusFilter}
-                onValueChange={(value) => {
-                  table.firstPage()
-                  setStatusFilter(value)
-                }}
-              >
-                <SelectTrigger
-                  size="dense"
-                  aria-label={tl("按状态筛选")}
-                  className="data-table-filter"
-                  data-active={statusFilter !== "all" || undefined}
-                >
-                  <span className="bill-filter-label" aria-hidden="true">
-                    {tl("状态：")}
-                  </span>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent position="popper" align="start">
-                  <SelectItem value="all">{tl("全部")}</SelectItem>
-                  <SelectItem value="connected">{tl("已连接")}</SelectItem>
-                  <SelectItem value="warning">{tl("凭证即将过期")}</SelectItem>
-                  <SelectItem value="disconnected">{tl("未启用")}</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {hasFilters && (
-              <Button
-                className="bills-reset"
-                type="button"
-                variant="outline"
-                size="dense"
-                shape="workspace"
-                onClick={handleReset}
-              >
-                {tl("清除筛选")}
-              </Button>
-            )}
-          </div>
-        </div>
-
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar">
+              <div className="bills-toolbar-head">
+                <span className="bills-toolbar-title">{tl("应用集成")}</span>
+              </div>
+              <div className="bills-toolbar-fields" role="search">
+                <div
+                  className="bills-search data-table-search field-surface"
+                  data-field-focus="quiet"
+                >
+                  <label className="sr-only" htmlFor={searchId}>
+                    {tl("搜索应用名称或能力")}
+                  </label>
+                  <AppIcon icon={SolarSearch} size={16} />
+                  <Input
+                    embedded
+                    className="bills-search-input"
+                    controlSize="dense"
+                    id={searchId}
+                    type="search"
+                    value={query}
+                    onChange={(e) => {
+                      table.firstPage()
+                      setQuery(e.target.value)
+                    }}
+                    placeholder={tl("搜索应用名称或能力")}
+                  />
+                </div>
+
+                <div className="bills-selects">
+                  <Select
+                    value={categoryFilter}
+                    onValueChange={(value) => {
+                      table.firstPage()
+                      setCategoryFilter(value)
+                    }}
+                  >
+                    <SelectTrigger
+                      size="dense"
+                      aria-label={tl("按分类筛选")}
+                      className="data-table-filter"
+                      data-active={categoryFilter !== "all" || undefined}
+                    >
+                      <span className="bill-filter-label" aria-hidden="true">
+                        {tl("分类")}：
+                      </span>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent position="popper" align="start">
+                      <SelectItem value="all">{tl("全部")}</SelectItem>
+                      <SelectItem value="cloud">{tl("云厂商账单")}</SelectItem>
+                      <SelectItem value="collab">{tl("协同与通知")}</SelectItem>
+                      <SelectItem value="identity">{tl("身份认证")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <Select
+                    value={statusFilter}
+                    onValueChange={(value) => {
+                      table.firstPage()
+                      setStatusFilter(value)
+                    }}
+                  >
+                    <SelectTrigger
+                      size="dense"
+                      aria-label={tl("按状态筛选")}
+                      className="data-table-filter"
+                      data-active={statusFilter !== "all" || undefined}
+                    >
+                      <span className="bill-filter-label" aria-hidden="true">
+                        {tl("状态：")}
+                      </span>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent position="popper" align="start">
+                      <SelectItem value="all">{tl("全部")}</SelectItem>
+                      <SelectItem value="connected">{tl("已连接")}</SelectItem>
+                      <SelectItem value="warning">
+                        {tl("凭证即将过期")}
+                      </SelectItem>
+                      <SelectItem value="disconnected">
+                        {tl("未启用")}
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {hasFilters && (
+                  <Button
+                    className="bills-reset"
+                    type="button"
+                    variant="outline"
+                    size="dense"
+                    shape="workspace"
+                    onClick={handleReset}
+                  >
+                    {tl("清除筛选")}
+                  </Button>
+                )}
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={tl("应用集成")}
           columnAlign={columnAlign}

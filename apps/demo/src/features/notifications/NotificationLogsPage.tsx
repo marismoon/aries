@@ -322,111 +322,116 @@ export function NotificationLogsPage() {
   return (
     <>
       <FrostCard className="settings-register notifications-logs-table">
-        <div className="bills-toolbar">
-          <div className="bills-toolbar-head">
-            <span className="bills-toolbar-title">{tl("通知投递记录")}</span>
-          </div>
-          <div className="bills-toolbar-fields" role="search">
-            <div
-              className="bills-search data-table-search field-surface"
-              data-field-focus="quiet"
-            >
-              <label className="sr-only" htmlFor={searchId}>
-                {tl("搜索告警标题、接收对象或编号")}
-              </label>
-              <AppIcon icon={SolarSearch} size={16} />
-              <Input
-                embedded
-                id={searchId}
-                type="search"
-                controlSize="dense"
-                className="bills-search-input"
-                value={query}
-                onChange={(e) => {
-                  table.firstPage()
-                  setQuery(e.target.value)
-                }}
-                placeholder={tl("搜索告警标题、接收对象或编号")}
-              />
-            </div>
-
-            <div className="bills-selects">
-              <Select
-                value={channelFilter}
-                onValueChange={(value) => {
-                  table.firstPage()
-                  setChannelFilter(value)
-                }}
-              >
-                <SelectTrigger
-                  size="dense"
-                  aria-label={tl("按通道筛选")}
-                  className="data-table-filter"
-                  data-active={channelFilter !== "all" || undefined}
-                >
-                  <span className="bill-filter-label" aria-hidden="true">
-                    {tl("通道")}：
-                  </span>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent position="popper" align="start">
-                  <SelectItem value="all">{tl("全部")}</SelectItem>
-                  <SelectItem value="inApp">{tl("站内信")}</SelectItem>
-                  <SelectItem value="email">{tl("邮件")}</SelectItem>
-                  <SelectItem value="feishu">{tl("飞书机器人")}</SelectItem>
-                  <SelectItem value="wecom">{tl("企微机器人")}</SelectItem>
-                  <SelectItem value="webhook">Webhook</SelectItem>
-                </SelectContent>
-              </Select>
-
-              <Select
-                value={statusFilter}
-                onValueChange={(value) => {
-                  table.firstPage()
-                  setStatusFilter(value)
-                }}
-              >
-                <SelectTrigger
-                  size="dense"
-                  aria-label={tl("按状态筛选")}
-                  className="data-table-filter"
-                  data-active={statusFilter !== "all" || undefined}
-                >
-                  <span className="bill-filter-label" aria-hidden="true">
-                    {tl("状态：")}
-                  </span>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent position="popper" align="start">
-                  <SelectItem value="all">{tl("全部")}</SelectItem>
-                  <SelectItem value="delivered">{tl("已送达")}</SelectItem>
-                  <SelectItem value="failed">{tl("发送失败")}</SelectItem>
-                  <SelectItem value="throttled">{tl("已抑制")}</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {hasFilters && (
-              <Button
-                className="bills-reset"
-                type="button"
-                variant="outline"
-                size="dense"
-                shape="workspace"
-                onClick={() => {
-                  setQuery("")
-                  setChannelFilter("all")
-                  setStatusFilter("all")
-                  table.firstPage()
-                }}
-              >
-                {tl("清除筛选")}
-              </Button>
-            )}
-          </div>
-        </div>
-
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar">
+              <div className="bills-toolbar-head">
+                <span className="bills-toolbar-title">
+                  {tl("通知投递记录")}
+                </span>
+              </div>
+              <div className="bills-toolbar-fields" role="search">
+                <div
+                  className="bills-search data-table-search field-surface"
+                  data-field-focus="quiet"
+                >
+                  <label className="sr-only" htmlFor={searchId}>
+                    {tl("搜索告警标题、接收对象或编号")}
+                  </label>
+                  <AppIcon icon={SolarSearch} size={16} />
+                  <Input
+                    embedded
+                    id={searchId}
+                    type="search"
+                    controlSize="dense"
+                    className="bills-search-input"
+                    value={query}
+                    onChange={(e) => {
+                      table.firstPage()
+                      setQuery(e.target.value)
+                    }}
+                    placeholder={tl("搜索告警标题、接收对象或编号")}
+                  />
+                </div>
+
+                <div className="bills-selects">
+                  <Select
+                    value={channelFilter}
+                    onValueChange={(value) => {
+                      table.firstPage()
+                      setChannelFilter(value)
+                    }}
+                  >
+                    <SelectTrigger
+                      size="dense"
+                      aria-label={tl("按通道筛选")}
+                      className="data-table-filter"
+                      data-active={channelFilter !== "all" || undefined}
+                    >
+                      <span className="bill-filter-label" aria-hidden="true">
+                        {tl("通道")}：
+                      </span>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent position="popper" align="start">
+                      <SelectItem value="all">{tl("全部")}</SelectItem>
+                      <SelectItem value="inApp">{tl("站内信")}</SelectItem>
+                      <SelectItem value="email">{tl("邮件")}</SelectItem>
+                      <SelectItem value="feishu">{tl("飞书机器人")}</SelectItem>
+                      <SelectItem value="wecom">{tl("企微机器人")}</SelectItem>
+                      <SelectItem value="webhook">Webhook</SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <Select
+                    value={statusFilter}
+                    onValueChange={(value) => {
+                      table.firstPage()
+                      setStatusFilter(value)
+                    }}
+                  >
+                    <SelectTrigger
+                      size="dense"
+                      aria-label={tl("按状态筛选")}
+                      className="data-table-filter"
+                      data-active={statusFilter !== "all" || undefined}
+                    >
+                      <span className="bill-filter-label" aria-hidden="true">
+                        {tl("状态：")}
+                      </span>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent position="popper" align="start">
+                      <SelectItem value="all">{tl("全部")}</SelectItem>
+                      <SelectItem value="delivered">{tl("已送达")}</SelectItem>
+                      <SelectItem value="failed">{tl("发送失败")}</SelectItem>
+                      <SelectItem value="throttled">{tl("已抑制")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {hasFilters && (
+                  <Button
+                    className="bills-reset"
+                    type="button"
+                    variant="outline"
+                    size="dense"
+                    shape="workspace"
+                    onClick={() => {
+                      setQuery("")
+                      setChannelFilter("all")
+                      setStatusFilter("all")
+                      table.firstPage()
+                    }}
+                  >
+                    {tl("清除筛选")}
+                  </Button>
+                )}
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={tl("通知投递记录")}
           columnAlign={columnAlign}

@@ -288,12 +288,16 @@ export function MessageRulesPage() {
   return (
     <>
       <FrostCard className="settings-register settings-rules-table">
-        <div className="bills-toolbar">
-          <div className="bills-toolbar-head">
-            <span className="bills-toolbar-title">{tl("消息规则")}</span>
-          </div>
-        </div>
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar">
+              <div className="bills-toolbar-head">
+                <span className="bills-toolbar-title">{tl("消息规则")}</span>
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={tl("消息规则")}
           columnAlign={columnAlign}

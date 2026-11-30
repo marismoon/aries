@@ -247,3 +247,30 @@
     backdrop-filter: none;
   }
 }
+
+/* Sonner toast tips: bright semantic status colors for icon and title text only. */
+[data-sonner-toast][data-styled="true"].cn-toast[data-type="success"] {
+  --toast-tone: var(--chart-positive);
+}
+
+[data-sonner-toast][data-styled="true"].cn-toast[data-type="info"] {
+  --toast-tone: var(--info);
+}
+
+[data-sonner-toast][data-styled="true"].cn-toast[data-type="warning"] {
+  --toast-tone: var(--chart-warning);
+}
+
+[data-sonner-toast][data-styled="true"].cn-toast[data-type="error"] {
+  --toast-tone: var(--chart-negative);
+}
+
+[data-sonner-toast][data-styled="true"].cn-toast:is(
+    [data-type="success"],
+    [data-type="info"],
+    [data-type="warning"],
+    [data-type="error"]
+  )
+  :is([data-icon], [data-title]) {
+  color: var(--toast-tone);
+}

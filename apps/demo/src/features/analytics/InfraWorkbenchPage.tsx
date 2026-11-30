@@ -38,7 +38,6 @@ import {
   SelectValue,
 } from "@marismoon/ui/ui/select"
 import { ToggleGroup, ToggleGroupItem } from "@marismoon/ui/ui/toggle-group"
-import { RingKpiCard } from "@/features/settings/SettingsSummaryVisuals"
 import { useUiText } from "@/lib/i18n/use-ui-text"
 import { MeterPlot } from "@/shared/charts/BusinessPlots"
 import { AnalyticsTrendCard } from "./AnalyticsCharts"
@@ -94,159 +93,7 @@ function bottleneckResource(row: ClusterNodeRow): "CPU" | "内存" | "GPU" {
   return "CPU"
 }
 
-export function InfraWorkbenchSummary() {
-  const tl = useUiText()
-  const totalPods = clusterNodeRows.reduce((s, r) => s + r.podCount, 0)
-  const healthyCount = clusterNodeRows.filter(
-    (r) => r.status === "healthy"
-  ).length
-  const busyCount = clusterNodeRows.filter((r) => r.status === "busy").length
-  const warningCount = clusterNodeRows.filter(
-    (r) => r.status === "warning"
-  ).length
-
-  const avgCpu = Math.round(
-    clusterNodeRows.reduce((s, r) => s + r.cpuPct, 0) / clusterNodeRows.length
-  )
-  const avgMem = Math.round(
-    clusterNodeRows.reduce((s, r) => s + r.memoryPct, 0) /
-      clusterNodeRows.length
-  )
-  const gpuRows = clusterNodeRows.filter((r) => r.gpuPct > 0)
-  const peakGpu = Math.max(...clusterNodeRows.map((r) => r.gpuPct))
-  const avgGpu =
-    gpuRows.length > 0
-      ? Math.round(gpuRows.reduce((s, r) => s + r.gpuPct, 0) / gpuRows.length)
-      : 0
-
-  const healthRate = Math.round((healthyCount / clusterNodeRows.length) * 100)
-
-  return (
-    <section className="infra-wb-summary" aria-label={tl("集群算力与水位概览")}>
-      <FrostCard className="infra-wb-hero hero-surface">
-        <div className="infra-wb-hero-top">
-          <div className="grid gap-1">
-            <span className="settings-summary-label">
-              {tl("运行中工作负载（Pod）")}
-            </span>
-            <div className="infra-wb-hero-figure">
-              <span className="infra-wb-hero-number financial-number">
-                {totalPods.toLocaleString("en-US")}
-              </span>
-              <span className="infra-wb-hero-unit financial-number">
-                {tl("{{count}} 个计算集群", { count: clusterNodeRows.length })}
-              </span>
-            </div>
-          </div>
-
-          <div className="infra-wb-hero-badges">
-            <StatusBadge tone="success">
-              {tl("健康")} {healthyCount}
-            </StatusBadge>
-            <StatusBadge tone="info">
-              {tl("繁忙")} {busyCount}
-            </StatusBadge>
-            <StatusBadge tone="warning" pulse={warningCount > 0}>
-              {tl("水位预警")} {warningCount}
-            </StatusBadge>
-          </div>
-        </div>
-
-        <div className="infra-wb-telemetry-row">
-          <div className="infra-wb-telemetry-cell">
-            <div className="infra-wb-telemetry-label">
-              <span>CPU</span>
-              <strong className="infra-wb-telemetry-val financial-number">
-                {avgCpu}%
-              </strong>
-            </div>
-            <MeterPlot
-              value={avgCpu}
-              label={`CPU ${avgCpu}%`}
-              color="var(--chart-1)"
-            />
-            <span className="infra-wb-telemetry-sub financial-number">
-              {tl("峰值 {{value}}%", {
-                value: Math.max(...clusterNodeRows.map((r) => r.cpuPct)),
-              })}
-            </span>
-          </div>
-
-          <div className="infra-wb-telemetry-cell">
-            <div className="infra-wb-telemetry-label">
-              <span>{tl("内存")}</span>
-              <strong className="infra-wb-telemetry-val financial-number">
-                {avgMem}%
-              </strong>
-            </div>
-            <MeterPlot
-              value={avgMem}
-              label={`${tl("内存")} ${avgMem}%`}
-              color="var(--chart-2)"
-            />
-            <span className="infra-wb-telemetry-sub financial-number">
-              {tl("峰值 {{value}}%", {
-                value: Math.max(...clusterNodeRows.map((r) => r.memoryPct)),
-              })}
-            </span>
-          </div>
-
-          <div className="infra-wb-telemetry-cell">
-            <div className="infra-wb-telemetry-label">
-              <span>GPU</span>
-              <strong className="infra-wb-telemetry-val financial-number">
-                {peakGpu}%
-              </strong>
-            </div>
-            <MeterPlot
-              value={peakGpu}
-              label={`GPU ${peakGpu}%`}
-              color={meterColor(peakGpu)}
-            />
-            <span className="infra-wb-telemetry-sub financial-number">
-              {tl("均值 {{avg}}% · {{count}} 个推理集群", {
-                avg: avgGpu,
-                count: gpuRows.length,
-              })}
-            </span>
-          </div>
-        </div>
-      </FrostCard>
-
-      <RingKpiCard
-        label={tl("资源水位三环评估")}
-        value={`${healthRate}%`}
-        badge={
-          warningCount > 0
-            ? tl("{{count}} 个预警", { count: warningCount })
-            : tl("全部正常")
-        }
-        badgeTone={warningCount > 0 ? "warning" : "success"}
-        note={tl("悬停各环查看 CPU 均值、内存均值与 GPU 峰值")}
-        rings={[
-          {
-            label: tl("GPU 峰值"),
-            value: peakGpu,
-            maxValue: 100,
-            color: meterColor(peakGpu),
-          },
-          {
-            label: tl("内存均值"),
-            value: avgMem,
-            maxValue: 100,
-            color: "var(--chart-2)",
-          },
-          {
-            label: tl("CPU 均值"),
-            value: avgCpu,
-            maxValue: 100,
-            color: "var(--chart-1)",
-          },
-        ]}
-      />
-    </section>
-  )
-}
+export { SystemInfraSummary as InfraWorkbenchSummary } from "./SystemInfraSummary"
 
 export function InfraWorkbenchPage() {
   const tl = useUiText()
@@ -517,108 +364,111 @@ export function InfraWorkbenchPage() {
       </div>
 
       <FrostCard className="settings-register infra-wb-table">
-        <div className="bills-toolbar">
-          <div className="bills-toolbar-head">
-            <span className="bills-toolbar-title">
-              {tl("集群与节点实时负载")}
-            </span>
-          </div>
-          <div className="bills-toolbar-fields" role="search">
-            <div
-              className="bills-search data-table-search field-surface"
-              data-field-focus="quiet"
-            >
-              <label className="sr-only" htmlFor={searchId}>
-                {tl("搜索集群名称或区域")}
-              </label>
-              <AppIcon icon={SolarSearch} size={16} />
-              <Input
-                embedded
-                id={searchId}
-                type="search"
-                controlSize="dense"
-                className="bills-search-input"
-                value={query}
-                onChange={(e) => {
-                  table.firstPage()
-                  setQuery(e.target.value)
-                }}
-                placeholder={tl("搜索集群名称或区域")}
-              />
-            </div>
-
-            <div className="bills-selects">
-              <Select
-                value={regionFilter}
-                onValueChange={(value) => {
-                  table.firstPage()
-                  setRegionFilter(value)
-                }}
-              >
-                <SelectTrigger
-                  size="dense"
-                  aria-label={tl("按区域筛选")}
-                  className="data-table-filter"
-                  data-active={regionFilter !== "all" || undefined}
-                >
-                  <span className="bill-filter-label" aria-hidden="true">
-                    {tl("区域")}：
-                  </span>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent position="popper" align="start">
-                  <SelectItem value="all">{tl("全部")}</SelectItem>
-                  {regions.map((region) => (
-                    <SelectItem key={region} value={region}>
-                      {region}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
-              <Select
-                value={statusFilter}
-                onValueChange={(value) => {
-                  table.firstPage()
-                  setStatusFilter(value)
-                }}
-              >
-                <SelectTrigger
-                  size="dense"
-                  aria-label={tl("按状态筛选")}
-                  className="data-table-filter"
-                  data-active={statusFilter !== "all" || undefined}
-                >
-                  <span className="bill-filter-label" aria-hidden="true">
-                    {tl("状态：")}
-                  </span>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent position="popper" align="start">
-                  <SelectItem value="all">{tl("全部")}</SelectItem>
-                  <SelectItem value="warning">{tl("水位预警")}</SelectItem>
-                  <SelectItem value="busy">{tl("繁忙")}</SelectItem>
-                  <SelectItem value="healthy">{tl("健康")}</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {hasFilters && (
-              <Button
-                className="bills-reset"
-                type="button"
-                variant="outline"
-                size="dense"
-                shape="workspace"
-                onClick={resetFilters}
-              >
-                {tl("清除筛选")}
-              </Button>
-            )}
-          </div>
-        </div>
-
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar">
+              <div className="bills-toolbar-head">
+                <span className="bills-toolbar-title">
+                  {tl("集群与节点实时负载")}
+                </span>
+              </div>
+              <div className="bills-toolbar-fields" role="search">
+                <div
+                  className="bills-search data-table-search field-surface"
+                  data-field-focus="quiet"
+                >
+                  <label className="sr-only" htmlFor={searchId}>
+                    {tl("搜索集群名称或区域")}
+                  </label>
+                  <AppIcon icon={SolarSearch} size={16} />
+                  <Input
+                    embedded
+                    id={searchId}
+                    type="search"
+                    controlSize="dense"
+                    className="bills-search-input"
+                    value={query}
+                    onChange={(e) => {
+                      table.firstPage()
+                      setQuery(e.target.value)
+                    }}
+                    placeholder={tl("搜索集群名称或区域")}
+                  />
+                </div>
+
+                <div className="bills-selects">
+                  <Select
+                    value={regionFilter}
+                    onValueChange={(value) => {
+                      table.firstPage()
+                      setRegionFilter(value)
+                    }}
+                  >
+                    <SelectTrigger
+                      size="dense"
+                      aria-label={tl("按区域筛选")}
+                      className="data-table-filter"
+                      data-active={regionFilter !== "all" || undefined}
+                    >
+                      <span className="bill-filter-label" aria-hidden="true">
+                        {tl("区域")}：
+                      </span>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent position="popper" align="start">
+                      <SelectItem value="all">{tl("全部")}</SelectItem>
+                      {regions.map((region) => (
+                        <SelectItem key={region} value={region}>
+                          {region}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+
+                  <Select
+                    value={statusFilter}
+                    onValueChange={(value) => {
+                      table.firstPage()
+                      setStatusFilter(value)
+                    }}
+                  >
+                    <SelectTrigger
+                      size="dense"
+                      aria-label={tl("按状态筛选")}
+                      className="data-table-filter"
+                      data-active={statusFilter !== "all" || undefined}
+                    >
+                      <span className="bill-filter-label" aria-hidden="true">
+                        {tl("状态：")}
+                      </span>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent position="popper" align="start">
+                      <SelectItem value="all">{tl("全部")}</SelectItem>
+                      <SelectItem value="warning">{tl("水位预警")}</SelectItem>
+                      <SelectItem value="busy">{tl("繁忙")}</SelectItem>
+                      <SelectItem value="healthy">{tl("健康")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {hasFilters && (
+                  <Button
+                    className="bills-reset"
+                    type="button"
+                    variant="outline"
+                    size="dense"
+                    shape="workspace"
+                    onClick={resetFilters}
+                  >
+                    {tl("清除筛选")}
+                  </Button>
+                )}
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={tl("集群与节点实时负载")}
           columnAlign={wbAlign}

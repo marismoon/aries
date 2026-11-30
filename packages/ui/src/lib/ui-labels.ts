@@ -1,11 +1,25 @@
 import { createContext, useContext } from "react"
 
+export const defaultTableExportLabels = {
+  trigger: "导出",
+  title: "表格导出配置",
+  filename: "文件名",
+  format: "导出格式",
+  columns: "导出字段",
+  selectedColumns: (count: number, total: number) =>
+    `已选 ${count} / ${total} 个字段`,
+  header: "包含表头",
+  download: "下载文件",
+  pageRows: (count: number) => `导出当前页的 ${count} 条记录`,
+}
+
 /**
  * User-visible text that lives inside shared components. `@marismoon/ui` has no
  * i18n dependency: the app supplies translated labels through
  * `UiLabelsProvider`; without a provider the Chinese defaults below apply.
  */
 export interface UiLabels {
+  tableExport?: typeof defaultTableExportLabels
   close: string
   copy: string
   copied: string

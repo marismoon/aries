@@ -1,31 +1,24 @@
-.overview-kpis {
-  --kpi-padding: var(--metric-card-inset);
-  display: grid;
-  grid-template-columns: repeat(var(--kpi-columns), minmax(0, 1fr));
-  gap: 11px;
-}
-
-.overview-kpis[data-featured] {
-  grid-template-columns: minmax(0, 1.95fr) repeat(
-      var(--kpi-secondary-columns),
-      minmax(0, 1fr)
-    );
+.overview-kpis > :only-child {
+  grid-column: 1 / -1;
 }
 
 .overview-kpi-issued,
 .overview-kpi-secondary {
-  min-height: clamp(209px, 177px + 3.5cqi, 221px);
-  padding: var(--kpi-padding);
-  /* The heading row is taller than a plain title (it holds a badge), so trim
-     the top inset to keep the first line at the same distance as other cards. */
-  padding-block-start: calc(var(--kpi-padding) - 4px);
+  padding: var(--metric-card-inset);
 }
 
 .overview-kpi-issued {
   justify-content: space-between;
-  gap: 10px;
-  overflow: visible;
-  padding-bottom: 10px;
+  gap: var(--space-1);
+}
+
+.issued-kpi-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
 }
 
 .overview-kpi-heading {
@@ -62,11 +55,12 @@
 }
 
 .issued-kpi-amount {
-  font-size: clamp(1.9375rem, 3.25cqi, 2.5rem);
+  margin-top: 0;
+  font-size: var(--metric-value-size);
 }
 
 .overview-kpi-value {
-  font-size: clamp(var(--metric-value-size), 2.1cqi, 1.875rem);
+  font-size: var(--metric-value-size);
 }
 
 .overview-kpi-unit {
@@ -89,7 +83,6 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  margin-top: 7px;
   color: var(--hero-muted);
   font-size: 0.6875rem;
 }
@@ -113,7 +106,7 @@
 .overview-kpi-facts {
   display: grid;
   gap: 4px;
-  margin-block-start: 12px;
+  margin-block-start: var(--space-2);
   color: var(--muted-foreground);
   font-size: 0.75rem;
   line-height: 1.45;
@@ -133,12 +126,47 @@
 }
 
 .overview-kpi-footer {
-  margin-block-start: 10px;
+  margin-block-start: auto;
   color: var(--muted-foreground);
   font-size: var(--metric-note-size);
   line-height: var(--metric-note-leading);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .overview-kpis > [data-slot="card"].overview-kpi-secondary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "heading facts"
+      "value facts"
+      "footer footer";
+    min-height: auto;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .overview-kpi-secondary .overview-kpi-heading {
+    grid-area: heading;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .overview-kpi-secondary .overview-kpi-value {
+    grid-area: value;
+    margin-top: 0;
+  }
+
+  .overview-kpi-secondary .overview-kpi-facts {
+    grid-area: facts;
+    align-self: center;
+    margin: 0;
+  }
+
+  .overview-kpi-secondary .overview-kpi-footer {
+    grid-area: footer;
+  }
 }
 
 .collection-progress {
@@ -279,55 +307,7 @@
 }
 
 
-@container overview (max-width: 1040px) {
-  .overview-kpis {
-    --kpi-padding: 13px;
-    gap: 9px;
-  }
-}
-
-@container overview (max-width: 890px) {
-  .overview-kpis[data-featured] {
-    grid-template-columns: repeat(var(--kpi-secondary-columns), minmax(0, 1fr));
-  }
-
-  .overview-kpi-issued {
-    grid-column: 1 / -1;
-    min-height: 210px;
-  }
-
-  .overview-kpi-secondary {
-    min-height: 162px;
-  }
-}
-
 @container overview (max-width: 535px) {
-  .overview-kpis,
-  .overview-kpis[data-featured] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .overview-kpis > :only-child,
-  .overview-kpis[data-odd-secondary] > .overview-kpi-secondary:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .overview-kpi-secondary {
-    padding: 12px;
-  }
-
-  .overview-kpi-secondary:not(:last-child) {
-    min-height: 164.5px;
-  }
-
-  .overview-kpi-facts {
-    font-size: 0.6875rem;
-  }
-
-  .overview-kpi-heading {
-    flex-wrap: wrap;
-  }
-
   .collection-progress {
     padding-inline: 14px;
   }

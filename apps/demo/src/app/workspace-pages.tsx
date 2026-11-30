@@ -4,6 +4,7 @@ export interface WorkspacePageConfig {
   id: string
   moduleId: string
   path: string
+  permission?: string
   titleKey: string
   descriptionKey?: string
   breadcrumbs: readonly { label: string; path?: string }[]
@@ -15,6 +16,7 @@ export const workspacePages = {
     id: "overview",
     moduleId: "overview",
     path: "/overview",
+    permission: "overview:read",
     titleKey: "overview.title",
     breadcrumbs: [{ label: "总览" }],
     load: async () => {
@@ -27,6 +29,7 @@ export const workspacePages = {
     id: "bills",
     moduleId: "overview",
     path: "/bills",
+    permission: "bills:read",
     titleKey: "bills.title",
     breadcrumbs: [{ label: "账务" }],
     load: async () => {
@@ -37,6 +40,18 @@ export const workspacePages = {
         Summary: BillsTotals,
         BreadcrumbDetail: BillsBreadcrumbDetail,
       }
+    },
+  },
+  profile: {
+    id: "profile",
+    moduleId: "settings",
+    path: "/settings/profile",
+    titleKey: "profile.title",
+    breadcrumbs: [{ label: "个人资料" }],
+    load: async () => {
+      const { ProfilePage } =
+        await import("@/features/workspace-chrome/ProfilePage")
+      return { Content: ProfilePage }
     },
   },
   components: {
@@ -244,6 +259,7 @@ export const workspacePages = {
     id: "settings-org-members",
     moduleId: "settings",
     path: "/settings/org/members",
+    permission: "org:members",
     titleKey: "settingsOrg.membersTitle",
     breadcrumbs: [{ label: "系统设置" }, { label: "组织权限" }],
     load: async () => {
@@ -256,6 +272,7 @@ export const workspacePages = {
     id: "settings-org-roles",
     moduleId: "settings",
     path: "/settings/org/roles",
+    permission: "org:roles",
     titleKey: "settingsOrg.rolesTitle",
     breadcrumbs: [{ label: "系统设置" }, { label: "组织权限" }],
     load: async () => {
@@ -268,6 +285,7 @@ export const workspacePages = {
     id: "settings-org-departments",
     moduleId: "settings",
     path: "/settings/org/departments",
+    permission: "org:departments",
     titleKey: "settingsOrg.departmentsTitle",
     breadcrumbs: [{ label: "系统设置" }, { label: "组织权限" }],
     load: async () => {
@@ -280,6 +298,7 @@ export const workspacePages = {
     id: "settings-basic",
     moduleId: "settings",
     path: "/settings/system/basic",
+    permission: "system:config",
     titleKey: "settingsBasic.title",
     breadcrumbs: [{ label: "系统设置" }, { label: "系统配置" }],
     load: async () => {
@@ -292,6 +311,7 @@ export const workspacePages = {
     id: "settings-system-params",
     moduleId: "settings",
     path: "/settings/system/params",
+    permission: "system:config",
     titleKey: "settingsSystem.paramsTitle",
     breadcrumbs: [{ label: "系统设置" }, { label: "系统配置" }],
     load: async () => {
@@ -304,6 +324,7 @@ export const workspacePages = {
     id: "settings-integrations-apps",
     moduleId: "settings",
     path: "/settings/integrations/apps",
+    permission: "integrations:manage",
     titleKey: "settingsIntegrations.appsTitle",
     breadcrumbs: [{ label: "系统设置" }, { label: "集成通知" }],
     load: async () => {
@@ -316,6 +337,7 @@ export const workspacePages = {
     id: "settings-integrations-bots",
     moduleId: "settings",
     path: "/settings/integrations/bots",
+    permission: "integrations:manage",
     titleKey: "settingsIntegrations.botsTitle",
     breadcrumbs: [{ label: "系统设置" }, { label: "集成通知" }],
     load: async () => {
@@ -328,6 +350,7 @@ export const workspacePages = {
     id: "settings-integrations-rules",
     moduleId: "settings",
     path: "/settings/integrations/rules",
+    permission: "rules:manage",
     titleKey: "settingsIntegrations.rulesTitle",
     breadcrumbs: [{ label: "系统设置" }, { label: "集成通知" }],
     load: async () => {
@@ -340,6 +363,7 @@ export const workspacePages = {
     id: "settings-security-policy",
     moduleId: "settings",
     path: "/settings/security/policy",
+    permission: "security:policy",
     titleKey: "settingsSecurity.policyTitle",
     breadcrumbs: [{ label: "系统设置" }, { label: "安全审计" }],
     load: async () => {
@@ -352,6 +376,7 @@ export const workspacePages = {
     id: "settings-security-audit",
     moduleId: "settings",
     path: "/settings/security/audit-log",
+    permission: "audit:read",
     titleKey: "settingsSecurity.auditTitle",
     breadcrumbs: [{ label: "系统设置" }, { label: "安全审计" }],
     load: async () => {
@@ -390,6 +415,7 @@ export const workspacePages = {
     id: "notifications-center",
     moduleId: "notifications",
     path: "/notifications/center",
+    permission: "rules:manage",
     titleKey: "notifications.centerTitle",
     breadcrumbs: [{ label: "告警通知" }, { label: "告警监控" }],
     load: async () => {
@@ -405,6 +431,7 @@ export const workspacePages = {
     id: "notifications-pending",
     moduleId: "notifications",
     path: "/notifications/pending",
+    permission: "rules:manage",
     titleKey: "notifications.pendingTitle",
     breadcrumbs: [{ label: "告警通知" }, { label: "告警监控" }],
     load: async () => {
@@ -420,6 +447,7 @@ export const workspacePages = {
     id: "notifications-rules",
     moduleId: "notifications",
     path: "/notifications/rules",
+    permission: "rules:manage",
     titleKey: "notifications.rulesTitle",
     breadcrumbs: [{ label: "告警通知" }, { label: "规则与值守" }],
     load: async () => {
@@ -432,6 +460,7 @@ export const workspacePages = {
     id: "notifications-silences",
     moduleId: "notifications",
     path: "/notifications/silences",
+    permission: "rules:manage",
     titleKey: "notifications.silencesTitle",
     breadcrumbs: [{ label: "告警通知" }, { label: "规则与值守" }],
     load: async () => {
@@ -444,6 +473,7 @@ export const workspacePages = {
     id: "notifications-logs",
     moduleId: "notifications",
     path: "/notifications/logs",
+    permission: "rules:manage",
     titleKey: "notifications.logsTitle",
     breadcrumbs: [{ label: "告警通知" }, { label: "通知管理" }],
     load: async () => {
@@ -471,6 +501,7 @@ export const workspacePages = {
     id: "notifications-severity-critical",
     moduleId: "notifications",
     path: "/notifications/severity/critical",
+    permission: "rules:manage",
     titleKey: "notifications.criticalTitle",
     breadcrumbs: [{ label: "告警通知" }, { label: "告警级别" }],
     load: async () => {
@@ -486,6 +517,7 @@ export const workspacePages = {
     id: "notifications-severity-normal",
     moduleId: "notifications",
     path: "/notifications/severity/normal",
+    permission: "rules:manage",
     titleKey: "notifications.normalTitle",
     breadcrumbs: [{ label: "告警通知" }, { label: "告警级别" }],
     load: async () => {
@@ -501,6 +533,7 @@ export const workspacePages = {
     id: "analytics-platform-overview",
     moduleId: "analytics",
     path: "/analytics/platform-overview",
+    permission: "overview:read",
     titleKey: "analytics.platformOverviewTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "平台数据" }],
     load: async () => {
@@ -516,6 +549,7 @@ export const workspacePages = {
     id: "analytics-platform-tenants",
     moduleId: "analytics",
     path: "/analytics/platform-tenants",
+    permission: "overview:read",
     titleKey: "analytics.platformTenantsTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "平台数据" }],
     load: async () => {
@@ -531,6 +565,7 @@ export const workspacePages = {
     id: "analytics-backend-api",
     moduleId: "analytics",
     path: "/analytics/backend-api",
+    permission: "overview:read",
     titleKey: "analytics.backendApiTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "后台数据" }],
     load: async () => {
@@ -546,6 +581,7 @@ export const workspacePages = {
     id: "analytics-backend-storage",
     moduleId: "analytics",
     path: "/analytics/backend-storage",
+    permission: "overview:read",
     titleKey: "analytics.backendStorageTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "后台数据" }],
     load: async () => {
@@ -561,6 +597,7 @@ export const workspacePages = {
     id: "analytics-system-infra",
     moduleId: "analytics",
     path: "/analytics/system-infra",
+    permission: "overview:read",
     titleKey: "analytics.systemInfraTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "系统数据" }],
     load: async () => {
@@ -576,6 +613,7 @@ export const workspacePages = {
     id: "analytics-system-infra-inspection",
     moduleId: "analytics",
     path: "/analytics/system-infra-inspection",
+    permission: "overview:read",
     titleKey: "analytics.systemInfraInspectionTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "系统数据" }],
     load: async () => {
@@ -588,6 +626,7 @@ export const workspacePages = {
     id: "analytics-system-infra-workbench",
     moduleId: "analytics",
     path: "/analytics/system-infra-workbench",
+    permission: "overview:read",
     titleKey: "analytics.systemInfraWorkbenchTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "系统数据" }],
     load: async () => {
@@ -603,6 +642,7 @@ export const workspacePages = {
     id: "analytics-system-sla",
     moduleId: "analytics",
     path: "/analytics/system-sla",
+    permission: "overview:read",
     titleKey: "analytics.systemSlaTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "系统数据" }],
     load: async () => {
@@ -618,6 +658,7 @@ export const workspacePages = {
     id: "analytics-cost-overview",
     moduleId: "analytics",
     path: "/analytics/cost-overview",
+    permission: "overview:read",
     titleKey: "analytics.costOverviewTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "成本数据" }],
     load: async () => {
@@ -633,6 +674,7 @@ export const workspacePages = {
     id: "analytics-cost-allocation",
     moduleId: "analytics",
     path: "/analytics/cost-allocation",
+    permission: "overview:read",
     titleKey: "analytics.costAllocationTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "成本数据" }],
     load: async () => {
@@ -648,6 +690,7 @@ export const workspacePages = {
     id: "analytics-insights-ai",
     moduleId: "analytics",
     path: "/analytics/insights-ai",
+    permission: "overview:read",
     titleKey: "analytics.aiInsightsTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "洞察报告" }],
     load: async () => {
@@ -663,6 +706,7 @@ export const workspacePages = {
     id: "analytics-insights-reports",
     moduleId: "analytics",
     path: "/analytics/insights-reports",
+    permission: "bills:export",
     titleKey: "analytics.customReportsTitle",
     breadcrumbs: [{ label: "数据分析" }, { label: "洞察报告" }],
     load: async () => {

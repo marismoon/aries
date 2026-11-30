@@ -16,6 +16,14 @@ import {
 } from "@marismoon/shell"
 import { AppIcon } from "@marismoon/ui/icons"
 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@marismoon/ui/ui/dropdown-menu"
+import { Button } from "@marismoon/ui/ui/button"
+
 import { ShellLabelsBridge } from "../lib/i18n/ShellLabelsBridge"
 import { workspaceModules } from "./workspace-modules"
 
@@ -87,7 +95,28 @@ export function StarterShell() {
       }}
     >
       <ShellLabelsBridge>
-        <AppShell navigation={navigation} routeModule={page.id}>
+        <AppShell
+          navigation={navigation}
+          routeModule={page.id}
+          renderUserMenu={(avatar) => (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("nav.accountMenu")}
+                >
+                  {avatar}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
+                <DropdownMenuItem asChild>
+                  <Link to="/settings">{t("settings.title")}</Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        >
           <Outlet />
         </AppShell>
       </ShellLabelsBridge>

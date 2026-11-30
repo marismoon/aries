@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react"
-import { useNavigate, useSearchParams } from "react-router"
+import { Navigate, useNavigate, useSearchParams } from "react-router"
 import { toast } from "sonner"
 
 import { useDarkGlass } from "@marismoon/ui/hooks/use-backdrop-canvas"
@@ -116,6 +116,8 @@ export function LoginPage() {
     }
     setView("forgot-sent")
   }
+
+  if (store.session?.locked) return <Navigate to="/overview" replace />
 
   const presetAccounts = presetMemberIds
     .map((id) => {

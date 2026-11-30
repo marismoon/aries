@@ -1,18 +1,19 @@
-import { useCallback, useRef, useState } from "react"
+import { useCallback, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
-import { MetricCard } from "@marismoon/ui/shared/MetricCard"
+import { SparklineKpiCard } from "@/features/settings/SettingsSummaryVisuals"
 import { SolarCircleAlert } from "@marismoon/ui/icons"
 import { Button } from "@marismoon/ui/ui/button"
 import { Skeleton } from "@marismoon/ui/ui/skeleton"
 import { formatCurrency } from "@marismoon/ui/lib/format"
 import { demoPeriod, demoPeriodLabel } from "@/shared/mocks/period"
-import type { Bill } from "@/shared/types/billing"
+import { currencySchema, type Bill } from "@/shared/types/billing"
 import { BillDrawer } from "./components/BillDrawer"
 import { BillsTable } from "./components/BillsTable"
-import { useBillsDemo } from "./hooks/useBillsDemo"
+import { sumBillsByCurrency, useBillsDemo } from "./hooks/useBillsDemo"
+import "../settings/settings-table.css"
 import "./bills.css"
 import { useUiText } from "@/lib/i18n/use-ui-text"
 
@@ -36,56 +37,57 @@ export function BillsTotals() {
 
   const { t } = useTranslation()
   const bills = useBillsDemo()
+  const byVendor = useMemo(() => {
+    const groups = Map.groupBy(bills.rows, (bill) => bill.vendor)
+    return bills.vendors.map((vendor) => {
+      const rows = groups.get(vendor) ?? []
+      return {
+        label: tl(vendor),
+        count: rows.length,
+        totals: sumBillsByCurrency(rows),
+      }
+    })
+  }, [bills.rows, bills.vendors, tl])
+  const placeholder = bills.error ? (
+    "—"
+  ) : bills.loading ? (
+    <Skeleton className="h-6 w-24" />
+  ) : null
 
   return (
     <section
-      className="bills-totals"
+      className="bills-totals settings-summary-grid overview-kpis"
+      data-cols="4"
       aria-label={t("bills.issuedByCurrency")}
       aria-busy={bills.loading}
     >
-      <MetricCard
-        className="hero-surface"
-        density="compact"
-        featured
-        label={tl("CNY 合计已出账")}
-        value={
-          bills.error ? (
-            "—"
-          ) : bills.loading ? (
-            <Skeleton className="h-[1.65rem] w-32" />
-          ) : (
-            formatCurrency(bills.totals.CNY, "CNY")
-          )
-        }
-        description={
-          bills.loading || bills.error
-            ? undefined
-            : tl("全部 {{count}} 条账单", { count: bills.count })
-        }
-      />
-      <MetricCard
-        density="compact"
-        label={tl("外币已出账（单列）")}
-        value={
-          bills.error ? (
-            "—"
-          ) : bills.loading ? (
-            <Skeleton className="h-[1.65rem] w-48 max-w-full" />
-          ) : (
-            <span className="bills-foreign-total">
-              <span>
-                <span className="bills-currency-code">USD</span>{" "}
-                {formatCurrency(bills.totals.USD, "USD")}
-              </span>
-              <span aria-hidden="true" className="bills-total-divider" />
-              <span>
-                <span className="bills-currency-code">EUR</span>{" "}
-                {formatCurrency(bills.totals.EUR, "EUR")}
-              </span>
-            </span>
-          )
-        }
-        description={tl("不与 CNY 混算 · 筛选仅影响明细")}
+      {currencySchema.options.map((currency, index) => (
+        <SparklineKpiCard
+          key={currency}
+          featured={currency === "CNY"}
+          label={tl("{{currency}} 合计已出账", { currency })}
+          value={
+            placeholder ?? formatCurrency(bills.totals[currency], currency)
+          }
+          formatHoverValue={(value) => formatCurrency(value, currency)}
+          badge={currency}
+          note={tl("按供应商汇总原币金额")}
+          data={byVendor.map(({ label, totals }) => ({
+            label,
+            value: totals[currency],
+          }))}
+          variant="bar"
+          color={`var(--chart-${index + 1})`}
+        />
+      ))}
+      <SparklineKpiCard
+        label={tl("账单数量")}
+        value={placeholder ?? bills.count}
+        badge={demoPeriod}
+        note={tl("按供应商统计全部账单")}
+        data={byVendor.map(({ label, count }) => ({ label, value: count }))}
+        variant="bar"
+        color="var(--chart-4)"
       />
     </section>
   )

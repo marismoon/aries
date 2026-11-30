@@ -1,3 +1,4 @@
+import { hasWorkspacePermission } from "@/shared/mocks/workspace-store"
 import { useSyncExternalStore } from "react"
 
 export type AnalyticsRange = "7d" | "30d" | "90d"
@@ -1321,6 +1322,7 @@ export function useAnalyticsStore() {
 
 export const analyticsActions = {
   updateInsightStatus(id: string, status: InsightStatus) {
+    if (!hasWorkspacePermission("system:config")) return
     const state = loadState()
     commit({
       ...state,
@@ -1331,6 +1333,7 @@ export const analyticsActions = {
   },
 
   toggleReport(id: string, enabled: boolean) {
+    if (!hasWorkspacePermission("bills:export")) return
     const state = loadState()
     commit({
       ...state,
@@ -1339,6 +1342,7 @@ export const analyticsActions = {
   },
 
   runReportNow(id: string) {
+    if (!hasWorkspacePermission("bills:export")) return
     const state = loadState()
     commit({
       ...state,
@@ -1354,6 +1358,7 @@ export const analyticsActions = {
       "name" | "domain" | "schedule" | "format" | "recipients"
     >
   ) {
+    if (!hasWorkspacePermission("bills:export")) return
     const state = loadState()
     const report: CustomReportItem = {
       id: `RPT-${String(state.reports.length + 1).padStart(2, "0")}`,

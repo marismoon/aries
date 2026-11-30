@@ -202,6 +202,11 @@
 }
 
 @container workspace (max-width: 52rem) {
+  /* Reserve space for the matrix between the export controls and pagination. */
+  .roles-matrix-card {
+    min-block-size: 32rem;
+  }
+
   .roles-detail-tabs:has(
     .roles-tab-panel[data-state="active"] .roles-members-table-wrap
   ),

@@ -7,6 +7,16 @@ test("锁屏拒绝空密码与错误密码，接受登录页的演示密码", as
   await page.getByRole("button", { name: "当前账号菜单", exact: true }).click()
   await page.getByRole("button", { name: "锁屏", exact: true }).click()
   const lock = page.getByRole("dialog", { name: "屏幕已锁定" })
+  await expect(lock).toBeVisible()
+  await page.reload()
+  await expect(lock).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(lock).toBeVisible()
+  await lock.getByRole("button", { name: "退出登录" }).focus()
+  await page.keyboard.press("Tab")
+  await expect(lock.getByLabel("输入密码解锁当前工作台")).toBeFocused()
+  await page.goto("/login")
+  await expect(lock).toBeVisible()
   const submit = lock.getByRole("button", { name: "解锁", exact: true })
   await submit.click()
   await expect(page.getByText("请输入解锁密码", { exact: true })).toBeVisible()
@@ -63,4 +73,36 @@ test("重复邀请保留原成员，登录记录及预置详情随语言切换",
   await expect(drawer).toContainText(
     "Authenticated with a password and a two-factor code"
   )
+})
+
+test("只读访客不能通过直达地址管理成员，个人资料显示当前账号", async ({
+  page,
+}) => {
+  await page.goto("/login?redirect=/settings/org/members")
+  await page.getByText("zhouming@aries.example", { exact: true }).click()
+  await expect(page.getByText("权限不足", { exact: true })).toBeVisible()
+  await expect(page.getByRole("button", { name: "邀请新成员" })).toHaveCount(0)
+  await page.goto("/settings/org/roles")
+  await expect(page.getByText("权限不足", { exact: true })).toBeVisible()
+  await page.getByRole("button", { name: "当前账号菜单", exact: true }).click()
+  await page.getByRole("button", { name: "个人资料", exact: true }).click()
+  await expect(page).toHaveURL(/\/settings\/profile$/)
+  await expect(page.getByRole("main")).toContainText("zhouming@aries.example")
+  await expect(page.getByRole("main")).toContainText("只读访客")
+})
+
+test("安全策略与采集调度保留显式的零值", async ({ page }) => {
+  for (const [path, field] of [
+    ["/settings/security/policy", "#sec-rotate"],
+    ["/settings/system/params", "#gp-retries"],
+  ] as const) {
+    await page.goto(path)
+    await page.locator(field).fill("0")
+    await page
+      .getByRole("button", { name: "保存", exact: true })
+      .first()
+      .click()
+    await page.reload()
+    await expect(page.locator(field)).toHaveValue("0")
+  }
 })

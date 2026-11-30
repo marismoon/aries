@@ -276,38 +276,42 @@ export function BackendApiPage() {
       </div>
 
       <FrostCard className="settings-register analytics-api-table">
-        <div className="bills-toolbar">
-          <div className="bills-toolbar-head">
-            <span className="bills-toolbar-title">
-              {tl("核心 API 端点性能明细")}
-            </span>
-          </div>
-          <div className="bills-toolbar-fields" role="search">
-            <div
-              className="bills-search data-table-search field-surface"
-              data-field-focus="quiet"
-            >
-              <label className="sr-only" htmlFor={searchId}>
-                {tl("搜索接口路径或微服务名称")}
-              </label>
-              <AppIcon icon={SolarSearch} size={16} />
-              <Input
-                embedded
-                id={searchId}
-                type="search"
-                controlSize="dense"
-                className="bills-search-input"
-                value={query}
-                onChange={(e) => {
-                  table.firstPage()
-                  setQuery(e.target.value)
-                }}
-                placeholder={tl("搜索接口路径或微服务名称")}
-              />
-            </div>
-          </div>
-        </div>
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar">
+              <div className="bills-toolbar-head">
+                <span className="bills-toolbar-title">
+                  {tl("核心 API 端点性能明细")}
+                </span>
+              </div>
+              <div className="bills-toolbar-fields" role="search">
+                <div
+                  className="bills-search data-table-search field-surface"
+                  data-field-focus="quiet"
+                >
+                  <label className="sr-only" htmlFor={searchId}>
+                    {tl("搜索接口路径或微服务名称")}
+                  </label>
+                  <AppIcon icon={SolarSearch} size={16} />
+                  <Input
+                    embedded
+                    id={searchId}
+                    type="search"
+                    controlSize="dense"
+                    className="bills-search-input"
+                    value={query}
+                    onChange={(e) => {
+                      table.firstPage()
+                      setQuery(e.target.value)
+                    }}
+                    placeholder={tl("搜索接口路径或微服务名称")}
+                  />
+                </div>
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={tl("核心 API 端点性能明细")}
           columnAlign={apiAlign}
@@ -477,14 +481,18 @@ export function BackendStoragePage() {
   return (
     <div className="analytics-page">
       <FrostCard className="settings-register analytics-storage-table">
-        <div className="bills-toolbar">
-          <div className="bills-toolbar-head">
-            <span className="bills-toolbar-title">
-              {tl("数据库与存储实例负载")}
-            </span>
-          </div>
-        </div>
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar">
+              <div className="bills-toolbar-head">
+                <span className="bills-toolbar-title">
+                  {tl("数据库与存储实例负载")}
+                </span>
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={tl("数据库与存储实例负载")}
           columnAlign={storageAlign}

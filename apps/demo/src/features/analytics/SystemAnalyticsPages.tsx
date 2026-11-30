@@ -36,95 +36,7 @@ const slaAlign = {
   incidents30d: "end",
 } as const
 
-export function SystemInfraSummary() {
-  const tl = useUiText()
-  const totalPods = clusterNodeRows.reduce((s, r) => s + r.podCount, 0)
-  const avgCpu = Math.round(
-    clusterNodeRows.reduce((s, r) => s + r.cpuPct, 0) / clusterNodeRows.length
-  )
-  const avgMem = Math.round(
-    clusterNodeRows.reduce((s, r) => s + r.memoryPct, 0) /
-      clusterNodeRows.length
-  )
-  const peakGpu = Math.max(...clusterNodeRows.map((r) => r.gpuPct))
-  const healthyClusters = clusterNodeRows.filter(
-    (r) => r.status === "healthy"
-  ).length
-
-  const podBars = clusterNodeRows.map((r) => ({
-    label: r.cluster,
-    value: r.podCount,
-  }))
-  const cpuTrend = (systemLoadSeries["7d"][0]?.values ?? []).map((v, i) => ({
-    label: rangeDaysLabels["7d"][i] ?? `D${i + 1}`,
-    value: v,
-  }))
-  const memTrend = (systemLoadSeries["7d"][1]?.values ?? []).map((v, i) => ({
-    label: rangeDaysLabels["7d"][i] ?? `D${i + 1}`,
-    value: v,
-  }))
-  const gpuTrend = (systemLoadSeries["7d"][2]?.values ?? []).map((v, i) => ({
-    label: rangeDaysLabels["7d"][i] ?? `D${i + 1}`,
-    value: v,
-  }))
-
-  return (
-    <section
-      className="settings-summary-grid"
-      data-cols="4"
-      aria-label={tl("系统资源概况")}
-    >
-      <SparklineKpiCard
-        featured
-        label={tl("运行中工作负载（Pod）")}
-        value={totalPods}
-        formatHoverValue={(v) => `${v} Pods`}
-        badge={`${tl("健康集群")} ${healthyClusters}/${clusterNodeRows.length}`}
-        badgeTone="success"
-        note={tl("悬停柱状查看各计算集群 Pod 实例分布")}
-        data={podBars}
-        variant="bar"
-        color="var(--chart-1)"
-      />
-
-      <SparklineKpiCard
-        label={tl("集群平均 CPU 水位")}
-        value={`${avgCpu}%`}
-        formatHoverValue={(v) => `${v}%`}
-        badge={tl("负载平稳")}
-        badgeTone="info"
-        note={tl("近 7 日跨区域计算集群 CPU 利用率走势")}
-        data={cpuTrend}
-        variant="line"
-        color="var(--chart-2)"
-      />
-
-      <SparklineKpiCard
-        label={tl("集群平均内存水位")}
-        value={`${avgMem}%`}
-        formatHoverValue={(v) => `${v}%`}
-        badge={avgMem >= 80 ? tl("偏高") : tl("健康")}
-        badgeTone={avgMem >= 80 ? "warning" : "success"}
-        note={tl("近 7 日核心节点内存水位变化")}
-        data={memTrend}
-        variant="area"
-        color="var(--chart-3)"
-      />
-
-      <SparklineKpiCard
-        label={tl("GPU 推理节点峰值")}
-        value={`${peakGpu}%`}
-        formatHoverValue={(v) => `${v}%`}
-        badge={tl("水位预警")}
-        badgeTone="warning"
-        note={tl("gpu-infer-shanghai 接近上限，建议开启弹性缩容")}
-        data={gpuTrend}
-        variant="line"
-        color="var(--chart-warning)"
-      />
-    </section>
-  )
-}
+export { SystemInfraSummary } from "./SystemInfraSummary"
 
 export function SystemInfraPage() {
   const tl = useUiText()
@@ -186,14 +98,18 @@ export function SystemInfraPage() {
       </div>
 
       <FrostCard className="settings-register analytics-cluster-table">
-        <div className="bills-toolbar">
-          <div className="bills-toolbar-head">
-            <span className="bills-toolbar-title">
-              {tl("集群与节点实时负载")}
-            </span>
-          </div>
-        </div>
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar">
+              <div className="bills-toolbar-head">
+                <span className="bills-toolbar-title">
+                  {tl("集群与节点实时负载")}
+                </span>
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={tl("集群与节点实时负载")}
           columnAlign={clusterAlign}
@@ -359,14 +275,18 @@ export function SystemSlaPage() {
   return (
     <div className="analytics-page">
       <FrostCard className="settings-register analytics-sla-table">
-        <div className="bills-toolbar">
-          <div className="bills-toolbar-head">
-            <span className="bills-toolbar-title">
-              {tl("核心服务 SLA 与错误预算")}
-            </span>
-          </div>
-        </div>
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar">
+              <div className="bills-toolbar-head">
+                <span className="bills-toolbar-title">
+                  {tl("核心服务 SLA 与错误预算")}
+                </span>
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={tl("核心服务 SLA 与错误预算")}
           columnAlign={slaAlign}

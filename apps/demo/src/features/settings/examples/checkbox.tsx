@@ -1,5 +1,7 @@
 "use client"
 
+import { ExportableTable } from "@marismoon/ui/shared/TableExport"
+
 import * as React from "react"
 
 import { Example, ExampleWrapper } from "./example"
@@ -13,7 +15,6 @@ import {
   FieldTitle,
 } from "@marismoon/ui/ui/field"
 import {
-  Table,
   TableBody,
   TableCell,
   TableHead,
@@ -169,7 +170,7 @@ function CheckboxInTable() {
 
   return (
     <Example title="In Table">
-      <Table>
+      <ExportableTable>
         <TableHeader>
           <TableRow>
             <TableHead className="w-8">
@@ -205,7 +206,7 @@ function CheckboxInTable() {
             </TableRow>
           ))}
         </TableBody>
-      </Table>
+      </ExportableTable>
     </Example>
   )
 }

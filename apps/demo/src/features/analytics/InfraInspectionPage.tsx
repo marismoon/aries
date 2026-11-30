@@ -203,47 +203,51 @@ export function InfraInspectionPage() {
         </FrostCard>
       </div>
       <FrostCard className="settings-register analytics-cluster-table">
-        <div className="bills-toolbar inspection-toolbar">
-          <h2 className="bills-toolbar-title">{title}</h2>
-          <div className="bills-toolbar-fields">
-            <div
-              className="bills-search data-table-search field-surface"
-              data-field-focus="quiet"
-            >
-              <AppIcon icon={SolarSearch} size={16} />
-              <Input
-                embedded
-                className="bills-search-input"
-                type="search"
-                ref={search}
-                value={query}
-                aria-label={tl("搜索集群或区域")}
-                placeholder={tl("搜索集群或区域")}
-                onChange={(e) => filter(e.currentTarget.value, status)}
-              />
-            </div>
-            <Select value={status} onValueChange={(s) => filter(query, s)}>
-              <SelectTrigger
-                className="data-table-filter"
-                aria-label={tl("状态")}
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">{tl("全部状态")}</SelectItem>
-                <SelectItem value="warning">{tl("水位预警")}</SelectItem>
-                <SelectItem value="busy">{tl("繁忙")}</SelectItem>
-                <SelectItem value="healthy">{tl("健康")}</SelectItem>
-              </SelectContent>
-            </Select>
-            {(query || status !== "all") && (
-              <Button variant="ghost" onClick={() => filter("", "all")}>
-                {tl("清除筛选")}
-              </Button>
-            )}
-          </div>
-        </div>
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar inspection-toolbar">
+              <h2 className="bills-toolbar-title">{title}</h2>
+              <div className="bills-toolbar-fields">
+                <div
+                  className="bills-search data-table-search field-surface"
+                  data-field-focus="quiet"
+                >
+                  <AppIcon icon={SolarSearch} size={16} />
+                  <Input
+                    embedded
+                    className="bills-search-input"
+                    type="search"
+                    ref={search}
+                    value={query}
+                    aria-label={tl("搜索集群或区域")}
+                    placeholder={tl("搜索集群或区域")}
+                    onChange={(e) => filter(e.currentTarget.value, status)}
+                  />
+                </div>
+                <Select value={status} onValueChange={(s) => filter(query, s)}>
+                  <SelectTrigger
+                    className="data-table-filter"
+                    aria-label={tl("状态")}
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">{tl("全部状态")}</SelectItem>
+                    <SelectItem value="warning">{tl("水位预警")}</SelectItem>
+                    <SelectItem value="busy">{tl("繁忙")}</SelectItem>
+                    <SelectItem value="healthy">{tl("健康")}</SelectItem>
+                  </SelectContent>
+                </Select>
+                {(query || status !== "all") && (
+                  <Button variant="ghost" onClick={() => filter("", "all")}>
+                    {tl("清除筛选")}
+                  </Button>
+                )}
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={title}
           columnAlign={clusterAlign}

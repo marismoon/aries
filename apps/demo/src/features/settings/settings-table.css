@@ -9,6 +9,19 @@
   gap: var(--space-3);
 }
 
+:root:not(.dark) .settings-summary-grid > .hero-surface:first-child {
+  --hero-decor: linear-gradient(130deg, var(--hero-start), var(--hero-end));
+}
+
+.overview-kpis > [data-slot="card"] {
+  min-height: 9.875rem;
+}
+
+.overview-kpis > .settings-kpi-card {
+  gap: var(--space-1);
+  padding: var(--metric-card-inset);
+}
+
 .settings-summary-grid[data-cols="2"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -102,6 +115,35 @@
 .settings-kpi-spark {
   min-width: 0;
   margin-inline: -2px;
+}
+
+.bills-totals > .settings-kpi-card {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: auto;
+  gap: var(--space-3);
+}
+
+@media (max-width: 700px) {
+  .settings-summary-grid[data-preset="pending"] > .settings-kpi-card {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: auto;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .bills-totals > .settings-kpi-card {
+    padding: var(--space-3);
+  }
+
+  :is(.bills-totals, .settings-summary-grid[data-preset="pending"]) .settings-kpi-label-row {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    row-gap: var(--space-1);
+  }
 }
 
 .settings-ring-kpi-card {
@@ -308,6 +350,11 @@
   margin-inline-start: auto;
 }
 
+/* Leave room below wrapped filters for the sticky header and member actions. */
+.settings-members-table {
+  min-block-size: 20rem;
+}
+
 /* Members table column widths */
 .settings-members-table .data-table [data-column="name"] {
   --column-fraction: 0.24;
@@ -390,8 +437,8 @@
 }
 
 @container workspace (max-width: 48rem) {
-  .settings-audit-table {
-    /* Use the shared table height when the summary cards stack. */
+  .settings-register[data-slot="card"] {
+    /* Keep room for rows below the filters and export control in stacked cards. */
     --data-table-min-height: initial;
   }
 }
