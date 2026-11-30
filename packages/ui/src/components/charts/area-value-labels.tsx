@@ -95,11 +95,7 @@ export function AreaValueLabels({ series }: { series: AreaProps[] }) {
     if (!layer) {
       return
     }
-    let active = true
     const arrange = () => {
-      if (!active) {
-        return
-      }
       const elements = Array.from(layer.querySelectorAll("text"))
       const boxes = labels.map((label, index) => {
         const bounds = elements[index]?.getBBox()
@@ -128,10 +124,8 @@ export function AreaValueLabels({ series }: { series: AreaProps[] }) {
     }
     arrange()
     // Font loading changes Persian glyph widths; remeasure before deciding collisions.
-    void document.fonts.ready.then(arrange)
     document.fonts.addEventListener("loadingdone", arrange)
     return () => {
-      active = false
       document.fonts.removeEventListener("loadingdone", arrange)
     }
   }, [labels, innerWidth, innerHeight])

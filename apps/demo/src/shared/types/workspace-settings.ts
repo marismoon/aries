@@ -112,6 +112,15 @@ export const securityPolicySchema = z.object({
 })
 export type SecurityPolicy = z.infer<typeof securityPolicySchema>
 
+const auditParamsSchema = z.record(
+  z.string(),
+  z.union([
+    z.string(),
+    z.number(),
+    z.array(z.object({ name: z.string(), email: z.string() })),
+  ])
+)
+
 export const auditLogSchema = z.object({
   id: z.string(),
   timestamp: z.string(),
@@ -125,6 +134,9 @@ export const auditLogSchema = z.object({
   userAgent: z.string(),
   requestId: z.string(),
   detail: z.string(),
+  detailKey: z.string().optional(),
+  detailParams: auditParamsSchema.optional(),
+  targetParams: auditParamsSchema.optional(),
 })
 export type AuditLog = z.infer<typeof auditLogSchema>
 

@@ -2300,4 +2300,119 @@ export const uiEnFeatures: Record<string, string> = {
   耗时: "Latency",
   级: "tiers",
   "，": ", ",
+  该邮箱已属于工作区成员: "This email already belongs to a workspace member",
+  演示密码不正确: "Incorrect demo password",
+  请输入解锁密码: "Enter your password to unlock",
+  "通过密码 + 2FA 动态口令完成认证":
+    "Authenticated with a password and a two-factor code",
+  "将对账截止日由每月 8 日调整为每月 10 日":
+    "Changed the monthly reconciliation deadline from the 8th to the 10th",
+  "分配至「云平台部」，角色：成本分析师":
+    "Assigned to the Cloud Platform department as a cost analyst",
+  "Webhook 返回 200 OK，延迟 142ms": "Webhook returned 200 OK in 142 ms",
+  "访问凭证将在 6 天后过期，已触发告警规则":
+    "Access credentials expire in six days. The alert rule was triggered.",
+  "新增办公网段 192.168.100.0/24": "Added office subnet 192.168.100.0/24",
+  "林嘉禾 (linjiahe@aries.example)": "Jiahe Lin (linjiahe@aries.example)",
+  "华为云 (demo-huawei-app-03)": "Huawei Cloud (demo-huawei-app-03)",
+  "账号 {{email}} 通过 {{method}} 完成登录":
+    "{{email}} signed in using {{method}}",
+  "切换当前演示身份为 {{name}}": "Switched demo identity to {{name}}",
+  "账号 {{email}} 主动结束当前会话":
+    "{{email}} signed out of the current session",
+  "保存了「{{section}}」卡片配置": "Saved settings for {{section}}",
+  "更新字段：{{fields}}": "Updated fields: {{fields}}",
+  "挂靠在「{{parent}}」下，默认继承 {{count}} 项权限":
+    "Created under {{parent}} with {{count}} inherited permissions",
+  "授予 {{count}} 项权限": "Granted {{count}} permissions",
+  "当前权限数量：{{count}}": "Current permissions: {{count}}",
+  "更新角色「{{name}}」的名称或职责说明":
+    "Updated the name or description of {{name}}",
+  "基于「{{source}}」复制，继承 {{count}} 项权限":
+    "Copied {{source}} with {{count}} inherited permissions",
+  "删除自定义角色「{{name}}」": "Deleted the custom role {{name}}",
+  "负责人：{{leader}}，月度预算 ¥{{budget}} 万":
+    "Owner: {{leader}}. Monthly budget: CNY {{budget}} (10k)",
+  已保存部门负责人与预算归属变更:
+    "Saved department owner and budget assignment changes",
+  "将部门名称由「{{name}}」修改为「{{newName}}」":
+    "Renamed {{name}} to {{newName}}",
+  在同级部门中上移一位: "Moved up one position among sibling departments",
+  在同级部门中下移一位: "Moved down one position among sibling departments",
+  "将「{{name}}」移至「{{parent}}」下级": "Moved {{name}} under {{parent}}",
+  "更新参数：{{fields}}": "Updated parameters: {{fields}}",
+  "连接状态更新为 {{status}}": "Connection status changed to {{status}}",
+  "已保存 {{name}} 集成配置": "Saved integration settings for {{name}}",
+  "渠道：{{channel}}": "Channel: {{channel}}",
+  "{{name}} 状态变更为 {{status}}": "Changed {{name}} status to {{status}}",
+  "已移除 Webhook 配置": "Removed webhook configuration",
+  更新通知渠道或触发策略: "Updated notification channels or trigger policy",
+  "已更新「{{section}}」配置": "Updated settings for {{section}}",
+  新建子角色: "Created child role",
+  查看资源水位分布与预警集群:
+    "Inspect resource utilization and clusters with warnings",
+  集群资源快照: "Cluster snapshot",
+  资源水位分布: "Resource utilization distribution",
+  "{{clusters}} 个集群，{{pods}} 个运行中 Pod":
+    "{{clusters}} clusters, {{pods}} running Pods",
+  利用率区间: "Utilization bands",
+  预警集群: "Clusters with warnings",
+  "{{count}} 个集群": "{{count}} clusters",
+  按当前最高资源利用率排序: "Sorted by highest current utilization",
+  "查看 {{cluster}} 的快照": "View snapshot for {{cluster}}",
+  查看快照: "View snapshot",
+  查看全部预警: "View all warnings",
+  搜索集群或区域: "Search clusters or regions",
+  没有匹配的集群: "No matching clusters",
+  "更换集群名称、区域或状态再试。":
+    "Try a different cluster, region or status.",
+  全局资源利用率趋势: "Global resource utilization",
+  "{{days}} 天": "{{days}} days",
+  "平均 CPU (%)": "Average CPU (%)",
+  "平均内存 (%)": "Average memory (%)",
+  "GPU 负载 (%)": "GPU load (%)",
+  按区域联动筛选集群负载并侧滑巡检节点水位:
+    "Filter cluster load by region and inspect node headroom in a drawer",
+  集群算力与水位概览: "Cluster compute & headroom overview",
+  "{{count}} 个计算集群": "{{count}} compute clusters",
+  "峰值 {{value}}%": "Peak {{value}}%",
+  "均值 {{avg}}% · {{count}} 个推理集群":
+    "Avg {{avg}}% · {{count}} GPU clusters",
+  资源水位三环评估: "Three-ring resource headroom",
+  "{{count}} 个预警": "{{count}} warning",
+  "悬停各环查看 CPU 均值、内存均值与 GPU 峰值":
+    "Hover rings to inspect avg CPU, avg memory, and peak GPU",
+  "GPU 峰值": "Peak GPU",
+  内存均值: "Avg memory",
+  "CPU 均值": "Avg CPU",
+  已启用扩容: "Autoscaling on",
+  "查看 {{cluster}} 详情": "Inspect {{cluster}}",
+  区域容量与峰值水位: "Regional capacity & peak load",
+  显示全部区域: "All regions",
+  点击区域条目可联动筛选下方集群明细:
+    "Click a region to filter the cluster table below",
+  "{{clusters}} 集群 · {{pods}} Pods": "{{clusters}} clusters · {{pods}} Pods",
+  搜索集群名称或区域: "Search cluster name or region",
+  按区域筛选: "Filter by region",
+  区域: "Region",
+  "横向滚动查看 CPU、内存、GPU 与 Pod 负载":
+    "Scroll sideways for CPU, memory, GPU, and Pod load",
+  "{{count}} 个运行中 Pod": "{{count}} running Pods",
+  "余量 {{pct}}%": "{{pct}}% headroom",
+  节点与容量参数: "Node & capacity details",
+  集群编号: "Cluster ID",
+  "运行中 Pod": "Running Pods",
+  主要瓶颈维度: "Primary bottleneck",
+  弹性伸缩策略: "Autoscaling policy",
+  "已开启自动扩容（演示）": "Autoscaling enabled (demo)",
+  "建议开启 HPA 扩容": "HPA scale-out recommended",
+  策略正常: "Policy healthy",
+  容量调度建议: "Capacity recommendation",
+  "GPU 推理节点已接近饱和，建议开启弹性 HPA 扩容并将低优先级批处理任务错峰调度。":
+    "GPU inference nodes are near saturation; enable HPA scale-out and shift low-priority batch jobs off-peak.",
+  "当前计算节点处于高水位区间，建议预留 20% 冗余节点以应对高峰突发流量。":
+    "Compute nodes are running hot; reserve 20% headroom for traffic bursts.",
+  "已为 {{cluster}} 启用弹性扩容策略（演示）":
+    "Enabled autoscaling policy for {{cluster}} (demo)",
+  启用弹性扩容: "Enable autoscaling",
 }

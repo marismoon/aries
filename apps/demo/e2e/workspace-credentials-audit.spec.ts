@@ -1,0 +1,66 @@
+import { expect, test } from "./fixtures"
+
+test("锁屏拒绝空密码与错误密码，接受登录页的演示密码", async ({ page }) => {
+  await page.goto("/login")
+  const password = await page.getByLabel("密码", { exact: true }).inputValue()
+  await page.goto("/overview")
+  await page.getByRole("button", { name: "当前账号菜单", exact: true }).click()
+  await page.getByRole("button", { name: "锁屏", exact: true }).click()
+  const lock = page.getByRole("dialog", { name: "屏幕已锁定" })
+  const submit = lock.getByRole("button", { name: "解锁", exact: true })
+  await submit.click()
+  await expect(page.getByText("请输入解锁密码", { exact: true })).toBeVisible()
+  const input = lock.getByLabel("输入密码解锁当前工作台")
+  await input.fill("incorrect")
+  await submit.click()
+  await expect(page.getByText("演示密码不正确", { exact: true })).toBeVisible()
+  await input.fill(password)
+  await submit.click()
+  await expect(lock).toBeHidden()
+})
+
+test("重复邀请保留原成员，登录记录及预置详情随语言切换", async ({ page }) => {
+  await page.goto("/settings/org/members")
+  await page.getByRole("button", { name: "邀请新成员" }).click()
+  const invite = page.getByRole("dialog", { name: "邀请新成员" })
+  await invite.getByLabel("姓名", { exact: true }).fill("Duplicate")
+  await invite.getByLabel("工作邮箱").fill(" ZHANGMIN@aries.example ")
+  await invite.getByRole("button", { name: "保存邀请" }).click()
+  await expect(
+    page.getByText("该邮箱已属于工作区成员", { exact: true })
+  ).toBeVisible()
+  await expect(invite).toBeVisible()
+
+  await page.goto("/login?redirect=/settings/security/audit-log")
+  await page.getByRole("switch").click()
+  await page.getByRole("button", { name: "登录", exact: true }).click()
+  const latest = page
+    .getByRole("row")
+    .filter({ hasText: "zhangmin@aries.example" })
+    .first()
+  await expect(latest).toContainText("张敏")
+  await latest.getByRole("button", { name: "查看审计详情" }).click()
+  const drawer = page.getByRole("dialog")
+  await expect(drawer).toContainText(
+    "账号 zhangmin@aries.example 通过 password 完成登录"
+  )
+  await drawer.getByRole("button", { name: "关闭", exact: true }).last().click()
+  await page.getByRole("button", { name: "语言", exact: true }).click()
+  await page.reload()
+  await latest.getByRole("button", { name: "View audit details" }).click()
+  await expect(drawer).toContainText(
+    "zhangmin@aries.example signed in using password"
+  )
+  await drawer
+    .getByRole("button", { name: "Close", exact: true })
+    .last()
+    .click()
+  await page
+    .getByRole("row")
+    .filter({ hasText: "SES-20261125-01" })
+    .getByRole("button")
+    .click()
+  await expect(drawer).toContainText(
+    "Authenticated with a password and a two-factor code"
+  )
+})

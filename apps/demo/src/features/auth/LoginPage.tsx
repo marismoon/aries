@@ -35,6 +35,7 @@ import {
   ScreenCard,
   StatusIcon,
 } from "@/features/settings/base-pages/ui"
+import { demoPassword, isDemoPassword } from "@/shared/mocks/demo-password"
 import { useUiText } from "@/lib/i18n/use-ui-text"
 import {
   useWorkspaceStore,
@@ -56,7 +57,7 @@ export function LoginPage() {
 
   const [view, setView] = useState<AuthView>("credentials")
   const [email, setEmail] = useState("zhangmin@aries.example")
-  const [password, setPassword] = useState("Aries@2026")
+  const [password, setPassword] = useState(demoPassword)
   const [requireOtp, setRequireOtp] = useState(true)
   const [otp, setOtp] = useState("123456")
 
@@ -85,6 +86,10 @@ export function LoginPage() {
     event.preventDefault()
     if (!email.trim() || !password.trim()) {
       toast.error(tl("请输入邮箱与密码"))
+      return
+    }
+    if (!isDemoPassword(password)) {
+      toast.error(tl("演示密码不正确"))
       return
     }
     if (requireOtp) {

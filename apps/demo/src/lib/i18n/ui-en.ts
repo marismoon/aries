@@ -222,4 +222,6 @@ export const uiEn: Record<string, string> = {
     "Glow, status buttons, multi-step loading, upload",
   "图表生长、进度与数字滚动": "Chart growth, progress and number roll",
   分段指示器与页面切换: "Segment indicator and page transitions",
+  "资源与节点性能（巡检版）": "Infrastructure & nodes (inspection)",
+  "资源与节点性能（工作台版）": "Infrastructure & nodes (workbench)",
 }

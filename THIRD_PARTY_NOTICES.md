@@ -4,7 +4,7 @@
 
 | 内容 | 作者 | 许可证 | 仓库中的位置 | 修改 |
 | --- | --- | --- | --- | --- |
-| [Solar 图标](https://www.figma.com/community/file/1166831539721848736) | 480 Design | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `packages/ui/src/components/icons/solar/`（136 个文件） | 已从 SVG 转换为 React 组件 |
+| [Solar 图标](https://www.figma.com/community/file/1166831539721848736) | 480 Design | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `packages/ui/src/components/icons/solar/`（138 个文件） | 已从 SVG 转换为 React 组件 |
 | [shadcn/ui](https://github.com/shadcn-ui/ui) | shadcn | MIT | `packages/ui/src/components/ui/`、`packages/ui/src/styles/shadcn.css`、`apps/demo/src/features/settings/examples/` | 组件按项目设计令牌调整；`shadcn.css` 原样内置自 shadcn 包的 `dist/tailwind.css`；示例尽量贴近上游 |
 | [Bklit UI](https://github.com/bklit/bklit-ui) | Bklit | MIT | `packages/ui/src/components/charts/` | 已按 Aries 令牌与 `motion/react-m` 适配，移除 `@number-flow/react`、`dark:` 及硬编码色值 |
 | [Inter](https://github.com/rsms/inter) | The Inter Project Authors | [SIL OFL 1.1](https://openfontlicense.org/) | 未内嵌，经 npm 包 `@fontsource-variable/inter` 引入，由可选入口 `@marismoon/ui/styles/fonts.css` 加载 | 无 |
@@ -50,7 +50,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Bklit UI
+## Bklit UI 许可证原文
 
 ```text
 MIT License
