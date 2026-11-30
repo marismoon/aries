@@ -1,5 +1,15 @@
 /** English for the `ui` namespace: keys are the Chinese source strings. */
 export const uiEn: Record<string, string> = {
+  导出: "Export",
+  表格导出配置: "Table export settings",
+  文件名: "File name",
+  导出字段: "Columns to export",
+  "已选 {{count}} / {{total}} 个字段":
+    "{{count}} of {{total}} columns selected",
+  包含表头: "Include column headers",
+  下载文件: "Download file",
+  "导出当前页的 {{count}} 条记录":
+    "Exporting {{count}} rows from the current page",
   // Modules (first column)
   总览: "Overview",
   接入与采集: "Collection",

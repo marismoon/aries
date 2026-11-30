@@ -153,16 +153,20 @@ export function BillsTable({
 
   return (
     <>
-      <BillsToolbar
-        filters={filters}
-        vendors={vendors}
-        onChange={(next) => {
-          table.firstPage()
-          onFilterChange(next)
-        }}
-        onReset={onReset}
-      />
       <DataTable
+        renderToolbar={(exportButton) => (
+          <BillsToolbar
+            exportButton={exportButton}
+            filters={filters}
+            vendors={vendors}
+            onChange={(next) => {
+              table.firstPage()
+              onFilterChange(next)
+            }}
+            onReset={onReset}
+          />
+        )}
+        exportable
         table={table}
         caption={tl("账单表格")}
         columnAlign={columnAlign}

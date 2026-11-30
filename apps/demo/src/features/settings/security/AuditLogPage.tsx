@@ -317,106 +317,111 @@ export function AuditLogPage() {
   return (
     <>
       <FrostCard className="settings-register settings-audit-table">
-        <div className="bills-toolbar">
-          <div className="bills-toolbar-head">
-            <span className="bills-toolbar-title">{tl("操作审计日志")}</span>
-          </div>
-          <div className="bills-toolbar-fields" role="search">
-            <div
-              className="bills-search data-table-search field-surface"
-              data-field-focus="quiet"
-            >
-              <label className="sr-only" htmlFor={searchId}>
-                {tl("搜索操作人、动作或目标对象")}
-              </label>
-              <AppIcon icon={SolarSearch} size={16} />
-              <Input
-                embedded
-                className="bills-search-input"
-                controlSize="dense"
-                id={searchId}
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  table.firstPage()
-                  setQuery(e.target.value)
-                }}
-                placeholder={tl("搜索操作人、动作或目标对象")}
-              />
-            </div>
-
-            <div className="bills-selects">
-              <Select
-                value={moduleFilter}
-                onValueChange={(value) => {
-                  table.firstPage()
-                  setModuleFilter(value)
-                }}
-              >
-                <SelectTrigger
-                  size="dense"
-                  aria-label={tl("按模块筛选")}
-                  className="data-table-filter"
-                  data-active={moduleFilter !== "all" || undefined}
-                >
-                  <span className="bill-filter-label" aria-hidden="true">
-                    {tl("模块")}：
-                  </span>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent position="popper" align="start">
-                  <SelectItem value="all">{tl("全部")}</SelectItem>
-                  {modules.map((mod) => (
-                    <SelectItem key={mod} value={mod}>
-                      {tl(mod)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
-              <Select
-                value={statusFilter}
-                onValueChange={(value) => {
-                  table.firstPage()
-                  setStatusFilter(value)
-                }}
-              >
-                <SelectTrigger
-                  size="dense"
-                  aria-label={tl("按结果筛选")}
-                  className="data-table-filter"
-                  data-active={statusFilter !== "all" || undefined}
-                >
-                  <span className="bill-filter-label" aria-hidden="true">
-                    {tl("结果")}：
-                  </span>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent position="popper" align="start">
-                  <SelectItem value="all">{tl("全部")}</SelectItem>
-                  <SelectItem value="success">{tl("成功")}</SelectItem>
-                  <SelectItem value="warning">{tl("告警")}</SelectItem>
-                  <SelectItem value="failed">{tl("失败")}</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {hasFilters && (
-              <Button
-                className="bills-reset"
-                type="button"
-                variant="outline"
-                size="dense"
-                shape="workspace"
-                onClick={handleReset}
-              >
-                {tl("清除筛选")}
-              </Button>
-            )}
-          </div>
-        </div>
-
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar">
+              <div className="bills-toolbar-head">
+                <span className="bills-toolbar-title">
+                  {tl("操作审计日志")}
+                </span>
+              </div>
+              <div className="bills-toolbar-fields" role="search">
+                <div
+                  className="bills-search data-table-search field-surface"
+                  data-field-focus="quiet"
+                >
+                  <label className="sr-only" htmlFor={searchId}>
+                    {tl("搜索操作人、动作或目标对象")}
+                  </label>
+                  <AppIcon icon={SolarSearch} size={16} />
+                  <Input
+                    embedded
+                    className="bills-search-input"
+                    controlSize="dense"
+                    id={searchId}
+                    type="search"
+                    value={query}
+                    onChange={(e) => {
+                      table.firstPage()
+                      setQuery(e.target.value)
+                    }}
+                    placeholder={tl("搜索操作人、动作或目标对象")}
+                  />
+                </div>
+
+                <div className="bills-selects">
+                  <Select
+                    value={moduleFilter}
+                    onValueChange={(value) => {
+                      table.firstPage()
+                      setModuleFilter(value)
+                    }}
+                  >
+                    <SelectTrigger
+                      size="dense"
+                      aria-label={tl("按模块筛选")}
+                      className="data-table-filter"
+                      data-active={moduleFilter !== "all" || undefined}
+                    >
+                      <span className="bill-filter-label" aria-hidden="true">
+                        {tl("模块")}：
+                      </span>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent position="popper" align="start">
+                      <SelectItem value="all">{tl("全部")}</SelectItem>
+                      {modules.map((mod) => (
+                        <SelectItem key={mod} value={mod}>
+                          {tl(mod)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+
+                  <Select
+                    value={statusFilter}
+                    onValueChange={(value) => {
+                      table.firstPage()
+                      setStatusFilter(value)
+                    }}
+                  >
+                    <SelectTrigger
+                      size="dense"
+                      aria-label={tl("按结果筛选")}
+                      className="data-table-filter"
+                      data-active={statusFilter !== "all" || undefined}
+                    >
+                      <span className="bill-filter-label" aria-hidden="true">
+                        {tl("结果")}：
+                      </span>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent position="popper" align="start">
+                      <SelectItem value="all">{tl("全部")}</SelectItem>
+                      <SelectItem value="success">{tl("成功")}</SelectItem>
+                      <SelectItem value="warning">{tl("告警")}</SelectItem>
+                      <SelectItem value="failed">{tl("失败")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {hasFilters && (
+                  <Button
+                    className="bills-reset"
+                    type="button"
+                    variant="outline"
+                    size="dense"
+                    shape="workspace"
+                    onClick={handleReset}
+                  >
+                    {tl("清除筛选")}
+                  </Button>
+                )}
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={tl("操作审计日志")}
           columnAlign={columnAlign}

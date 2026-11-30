@@ -18,6 +18,8 @@ import {
   additionalDemoMembers,
 } from "./workspace-org-demo-data"
 
+import { isDemoPassword } from "./demo-password"
+
 const storageKey = "aries-demo-workspace-v1"
 const changeEvent = "aries-demo-workspace-change"
 
@@ -685,14 +687,43 @@ export function useWorkspaceStore() {
 }
 
 export function getCurrentMember(
-  state: WorkspaceStoreState
+  state: WorkspaceStoreState = loadState()
 ): DemoMember | null {
   if (!state.session) return null
   return (
-    state.members.find((m) => m.id === state.session?.memberId) ??
-    state.members[0] ??
+    state.members.find((member) => member.id === state.session?.memberId) ??
     null
   )
+}
+
+export function hasWorkspacePermission(
+  permission: string,
+  state = loadState()
+) {
+  const member = getCurrentMember(state)
+  if (!member || member.status === "disabled" || state.session?.locked)
+    return false
+  return state.roles.some(
+    (role) =>
+      role.id === member.roleId &&
+      !role.disabled &&
+      role.permissions.includes(permission)
+  )
+}
+
+export function canInviteWithRole(role: DemoRole, state: WorkspaceStoreState) {
+  return (
+    !role.disabled &&
+    hasWorkspacePermission("org:members", state) &&
+    (hasWorkspacePermission("org:roles", state) ||
+      role.permissions.every((permission) =>
+        hasWorkspacePermission(permission, state)
+      ))
+  )
+}
+
+export function getUnlockedMemberId(state = loadState()) {
+  return state.session?.locked ? null : (getCurrentMember(state)?.id ?? null)
 }
 
 type AuditEntry = Pick<
@@ -753,12 +784,26 @@ function update(
 }
 
 export const workspaceActions = {
+  lock() {
+    const state = loadState()
+    if (state.session)
+      commitState({ ...state, session: { ...state.session, locked: true } })
+  },
+
+  unlock(password: string) {
+    const state = loadState()
+    if (!state.session?.locked || !isDemoPassword(password)) return false
+    commitState({ ...state, session: { ...state.session, locked: false } })
+    return true
+  },
+
   signIn(params: {
     memberId?: string
     email?: string
     authMethod?: "password" | "password+2fa" | "sso"
   }) {
     const current = loadState()
+    if (current.session?.locked) return "locked"
     const matched = params.memberId
       ? current.members.find((member) => member.id === params.memberId)
       : params.email
@@ -805,6 +850,7 @@ export const workspaceActions = {
 
   switchAccount(memberId: string) {
     const current = loadState()
+    if (current.session?.locked) return
     const matched = current.members.find((m) => m.id === memberId)
     if (!matched || matched.status === "disabled") return
     const stamp = nowStamp()
@@ -859,10 +905,12 @@ export const workspaceActions = {
   },
 
   resetDemoData() {
+    if (!hasWorkspacePermission("org:roles")) return
     commitState(createInitialState())
   },
 
   recordBasicInfoSave(sectionTitle: string) {
+    if (!hasWorkspacePermission("system:config")) return
     update(
       (state) => ({
         ...state,
@@ -883,6 +931,7 @@ export const workspaceActions = {
   addMember(
     input: Pick<DemoMember, "name" | "email" | "departmentId" | "roleId">
   ) {
+    if (!hasWorkspacePermission("org:members")) return false
     const current = loadState()
     const email = input.email.trim().toLowerCase()
     if (
@@ -895,10 +944,11 @@ export const workspaceActions = {
       !current.departments.some(
         (department) =>
           department.id === input.departmentId && !department.disabled
-      ) ||
-      !current.roles.some((role) => role.id === input.roleId && !role.disabled)
+      )
     )
       return false
+    const invitedRole = current.roles.find((role) => role.id === input.roleId)
+    if (!invitedRole || !canInviteWithRole(invitedRole, current)) return false
     const id = `mem-${Date.now().toString(36)}`
     const member: DemoMember = {
       id,
@@ -938,6 +988,7 @@ export const workspaceActions = {
       >
     >
   ) {
+    if (!hasWorkspacePermission("org:members")) return false
     const current = loadState()
     const target = current.members.find((m) => m.id === memberId)
     if (
@@ -948,7 +999,10 @@ export const workspaceActions = {
     if (
       patch.roleId &&
       patch.roleId !== target.roleId &&
-      !current.roles.some((role) => role.id === patch.roleId && !role.disabled)
+      (!hasWorkspacePermission("org:roles", current) ||
+        !current.roles.some(
+          (role) => role.id === patch.roleId && !role.disabled
+        ))
     )
       return false
     if (
@@ -983,6 +1037,7 @@ export const workspaceActions = {
   },
 
   deleteMember(memberId: string) {
+    if (!hasWorkspacePermission("org:members")) return "blocked"
     const current = loadState()
     const target = current.members.find((member) => member.id === memberId)
     if (!target || current.session?.memberId === memberId) return "blocked"
@@ -1014,6 +1069,7 @@ export const workspaceActions = {
   },
 
   assignMembersToRole(memberIds: readonly string[], roleId: string) {
+    if (!hasWorkspacePermission("org:roles")) return 0
     const current = loadState()
     const role = current.roles.find((entry) => entry.id === roleId)
     if (!role || role.disabled) return 0
@@ -1055,6 +1111,7 @@ export const workspaceActions = {
       permissions?: string[]
     }
   ) {
+    if (!hasWorkspacePermission("org:roles")) return null
     const current = loadState()
     const parent = input.parentId
       ? current.roles.find((r) => r.id === input.parentId)
@@ -1090,6 +1147,7 @@ export const workspaceActions = {
   },
 
   updateRolePermissions(roleId: string, permissions: string[]) {
+    if (!hasWorkspacePermission("org:roles")) return
     const current = loadState()
     const target = current.roles.find((r) => r.id === roleId)
     if (!target || target.id === "role-admin") return
@@ -1113,6 +1171,7 @@ export const workspaceActions = {
   },
 
   updateRoleMeta(roleId: string, patch: { name: string; description: string }) {
+    if (!hasWorkspacePermission("org:roles")) return
     const current = loadState()
     const target = current.roles.find((r) => r.id === roleId)
     const trimmedName = patch.name.trim()
@@ -1143,6 +1202,7 @@ export const workspaceActions = {
   },
 
   duplicateRole(sourceRoleId: string, copyName: string) {
+    if (!hasWorkspacePermission("org:roles")) return null
     const current = loadState()
     const source = current.roles.find((r) => r.id === sourceRoleId)
     if (!source) return null
@@ -1167,6 +1227,7 @@ export const workspaceActions = {
   },
 
   deleteRole(roleId: string): boolean {
+    if (!hasWorkspacePermission("org:roles")) return false
     const current = loadState()
     const target = current.roles.find((r) => r.id === roleId)
     if (!target || target.builtin) return false
@@ -1193,6 +1254,7 @@ export const workspaceActions = {
   },
 
   setRoleDisabled(roleId: string, disabled: boolean) {
+    if (!hasWorkspacePermission("org:roles")) return false
     const current = loadState()
     const target = current.roles.find((role) => role.id === roleId)
     if (
@@ -1220,6 +1282,7 @@ export const workspaceActions = {
   },
 
   addDepartment(input: Omit<DemoDepartment, "id">) {
+    if (!hasWorkspacePermission("org:departments")) return null
     if (
       input.parentId &&
       !loadState().departments.some(
@@ -1248,6 +1311,7 @@ export const workspaceActions = {
   },
 
   setDepartmentDisabled(departmentId: string, disabled: boolean) {
+    if (!hasWorkspacePermission("org:departments")) return false
     const target = loadState().departments.find(
       (department) => department.id === departmentId
     )
@@ -1272,6 +1336,7 @@ export const workspaceActions = {
   },
 
   deleteDepartment(departmentId: string) {
+    if (!hasWorkspacePermission("org:departments")) return "blocked"
     const current = loadState()
     const target = current.departments.find(
       (department) => department.id === departmentId
@@ -1306,6 +1371,7 @@ export const workspaceActions = {
   },
 
   updateDepartment(deptId: string, patch: Partial<Omit<DemoDepartment, "id">>) {
+    if (!hasWorkspacePermission("org:departments")) return
     const current = loadState()
     const target = current.departments.find((d) => d.id === deptId)
     if (!target?.parentId) return
@@ -1326,6 +1392,7 @@ export const workspaceActions = {
   },
 
   renameDepartment(deptId: string, name: string) {
+    if (!hasWorkspacePermission("org:departments")) return
     const trimmed = name.trim()
     if (!trimmed) return
     const current = loadState()
@@ -1352,6 +1419,7 @@ export const workspaceActions = {
   },
 
   reorderDepartment(deptId: string, direction: "up" | "down") {
+    if (!hasWorkspacePermission("org:departments")) return
     const current = loadState()
     const target = current.departments.find((d) => d.id === deptId)
     if (!target?.parentId) return
@@ -1387,6 +1455,7 @@ export const workspaceActions = {
   },
 
   moveDepartment(deptId: string, newParentId: string): boolean {
+    if (!hasWorkspacePermission("org:departments")) return false
     const current = loadState()
     const target = current.departments.find((d) => d.id === deptId)
     const nextParent = current.departments.find((d) => d.id === newParentId)
@@ -1422,6 +1491,7 @@ export const workspaceActions = {
   },
 
   saveGlobalParams(patch: Partial<GlobalParams>, section: string) {
+    if (!hasWorkspacePermission("system:config")) return
     update(
       (state) => ({
         ...state,
@@ -1448,6 +1518,7 @@ export const workspaceActions = {
       >
     >
   ) {
+    if (!hasWorkspacePermission("integrations:manage")) return
     const current = loadState()
     const target = current.integrations.find((item) => item.id === id)
     if (!target) return
@@ -1473,6 +1544,7 @@ export const workspaceActions = {
   },
 
   addBot(input: Pick<GroupBot, "name" | "channel" | "webhookUrl">) {
+    if (!hasWorkspacePermission("integrations:manage")) return
     const bot: GroupBot = {
       id: `bot-${Date.now().toString(36)}`,
       name: input.name,
@@ -1491,6 +1563,7 @@ export const workspaceActions = {
   },
 
   toggleBot(id: string, enabled: boolean) {
+    if (!hasWorkspacePermission("integrations:manage")) return
     const current = loadState()
     const target = current.bots.find((b) => b.id === id)
     if (!target) return
@@ -1512,6 +1585,7 @@ export const workspaceActions = {
   },
 
   testBot(id: string) {
+    if (!hasWorkspacePermission("integrations:manage")) return
     const current = loadState()
     const target = current.bots.find((b) => b.id === id)
     if (!target) return
@@ -1536,6 +1610,7 @@ export const workspaceActions = {
   },
 
   removeBot(id: string) {
+    if (!hasWorkspacePermission("integrations:manage")) return
     const current = loadState()
     const target = current.bots.find((b) => b.id === id)
     if (!target) return
@@ -1551,6 +1626,7 @@ export const workspaceActions = {
   },
 
   updateMessageRule(id: string, patch: Partial<Omit<MessageRule, "id">>) {
+    if (!hasWorkspacePermission("rules:manage")) return
     const current = loadState()
     const target = current.messageRules.find((r) => r.id === id)
     if (!target) return
@@ -1571,6 +1647,7 @@ export const workspaceActions = {
   },
 
   saveSecurityPolicy(patch: Partial<SecurityPolicy>, section: string) {
+    if (!hasWorkspacePermission("security:policy")) return
     update(
       (state) => ({
         ...state,

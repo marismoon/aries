@@ -8,7 +8,6 @@ import {
   getStoredLanguage,
   setStoredLanguage,
 } from "./language"
-import { uiEn } from "./ui-en"
 
 afterEach(() => {
   localStorage.clear()
@@ -52,7 +51,10 @@ describe("本地化文案", () => {
     for (const page of Object.values(workspacePages)) {
       for (const { label } of page.breadcrumbs) labels.add(label)
     }
-    const missing = [...labels].filter((label) => !(label in uiEn))
+    const missing = [...labels].filter(
+      (label) =>
+        !i18n.exists(label, { lng: "en", ns: "ui", keySeparator: false })
+    )
     expect(missing).toEqual([])
   })
 

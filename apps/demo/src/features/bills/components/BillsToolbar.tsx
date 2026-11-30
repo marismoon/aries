@@ -1,4 +1,4 @@
-import { useId, useRef } from "react"
+import { useId, useRef, type ReactNode } from "react"
 
 import { AppIcon, SolarSearch } from "@marismoon/ui/icons"
 import { Button } from "@marismoon/ui/ui/button"
@@ -19,11 +19,13 @@ import { useUiText } from "@/lib/i18n/use-ui-text"
 const currencyOptions = ["CNY", "USD", "EUR"] as const
 
 export function BillsToolbar({
+  exportButton,
   filters,
   vendors,
   onChange,
   onReset,
 }: {
+  exportButton: ReactNode
   filters: BillFilters
   vendors: readonly string[]
   onChange: (next: BillFilters) => void
@@ -176,6 +178,7 @@ export function BillsToolbar({
             {tl("清除筛选")}
           </Button>
         )}
+        {exportButton}
       </div>
     </div>
   )

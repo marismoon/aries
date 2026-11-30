@@ -77,7 +77,7 @@ export function useWorkspaceNavigation(): WorkspaceNavigation {
         ? `${tl(currentMember.name)} · ${tl(currentRole?.name ?? "超级管理员")}`
         : tl("演示用户 · 管理员"),
       avatarSrc: "https://github.com/pranathip.png",
-      avatarFallback: currentMember ? tl(currentMember.name).slice(0, 1) : "M",
+      avatarFallback: tl(currentMember?.name ?? "演示用户").slice(0, 1),
     }
   }, [currentMember, currentRole?.name, tl])
 }

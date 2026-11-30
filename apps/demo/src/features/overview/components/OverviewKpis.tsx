@@ -1,5 +1,5 @@
 import { IssuedTrendPlot } from "@/shared/charts/IssuedTrendPlot"
-import type { CSSProperties, ReactNode } from "react"
+import type { ReactNode } from "react"
 
 import { AppIcon, SolarCheck } from "@marismoon/ui/icons"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
@@ -13,6 +13,7 @@ import {
 } from "@/shared/mocks/overview"
 import { demoPeriod } from "@/shared/mocks/period"
 
+import "@/features/settings/settings-table.css"
 import "./overview-metrics.css"
 import { useUiText } from "@/lib/i18n/use-ui-text"
 
@@ -48,20 +49,22 @@ function IssuedKpi() {
           <h2>{tl("本期已出账")}</h2>
           <span className="issued-chart-chip">{tl("近 6 月 · CNY")}</span>
         </div>
-        <strong className="issued-kpi-amount financial-number">
-          <WanValue amount={dashboardMetrics.issued} />
-        </strong>
-        <p className="issued-kpi-change">
-          <span className="financial-number">
-            {changeFormat.format(change)}
-          </span>
+        <div className="issued-kpi-summary">
+          <strong className="issued-kpi-amount financial-number">
+            <WanValue amount={dashboardMetrics.issued} />
+          </strong>
+          <p className="issued-kpi-change">
+            <span className="financial-number">
+              {changeFormat.format(change)}
+            </span>
 
-          {tl("较上月")}
-        </p>
+            {tl("较上月")}
+          </p>
+        </div>
       </div>
 
       <figure className="issued-chart" aria-label={tl("近 6 个月 CNY 出账")}>
-        <IssuedTrendPlot className="h-[88px]" />
+        <IssuedTrendPlot className="h-16" />
       </figure>
     </FrostCard>
   )
@@ -124,15 +127,8 @@ export function OverviewKpis({ visible }: { visible: readonly string[] }) {
   return (
     <section
       aria-label={tl("核心指标")}
-      className="overview-kpis"
-      data-odd-secondary={secondaryCount % 2 === 1 || undefined}
-      data-featured={(showIssued && secondaryCount > 0) || undefined}
-      style={
-        {
-          "--kpi-columns": count,
-          "--kpi-secondary-columns": secondaryCount,
-        } as CSSProperties
-      }
+      className="settings-summary-grid overview-kpis"
+      data-cols={count}
     >
       {showIssued && <IssuedKpi />}
       {showEstimated && (

@@ -171,6 +171,7 @@ export function AlertCenterSummary({
   return (
     <section
       className="settings-summary-grid"
+      data-preset={preset}
       data-cols="4"
       aria-label={tl("告警概况")}
     >
@@ -383,114 +384,119 @@ export function AlertCenterPage({
   return (
     <>
       <FrostCard className="settings-register notifications-alert-table">
-        <div className="bills-toolbar">
-          <div className="bills-toolbar-head">
-            <span className="bills-toolbar-title">{toolbarTitle}</span>
-          </div>
-          <div className="bills-toolbar-fields" role="search">
-            <div
-              className="bills-search data-table-search field-surface"
-              data-field-focus="quiet"
-            >
-              <label className="sr-only" htmlFor={searchId}>
-                {tl("搜索告警标题、编号、资源或来源")}
-              </label>
-              <AppIcon icon={SolarSearch} size={16} />
-              <Input
-                embedded
-                id={searchId}
-                type="search"
-                controlSize="dense"
-                className="bills-search-input"
-                value={query}
-                onChange={(e) => {
-                  table.firstPage()
-                  setQuery(e.target.value)
-                }}
-                placeholder={tl("搜索告警标题、编号、资源或来源")}
-              />
-            </div>
-
-            <div className="bills-selects">
-              {preset !== "critical" && preset !== "normal" && (
-                <Select
-                  value={severityFilter}
-                  onValueChange={(value) => {
-                    table.firstPage()
-                    setSeverityFilter(value)
-                  }}
-                >
-                  <SelectTrigger
-                    size="dense"
-                    aria-label={tl("按级别筛选")}
-                    className="data-table-filter"
-                    data-active={severityFilter !== "all" || undefined}
-                  >
-                    <span className="bill-filter-label" aria-hidden="true">
-                      {tl("级别")}：
-                    </span>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent position="popper" align="start">
-                    <SelectItem value="all">{tl("全部")}</SelectItem>
-                    <SelectItem value="critical">{tl("严重")}</SelectItem>
-                    <SelectItem value="warning">{tl("重要")}</SelectItem>
-                    <SelectItem value="info">{tl("一般")}</SelectItem>
-                  </SelectContent>
-                </Select>
-              )}
-
-              {preset !== "pending" && (
-                <Select
-                  value={statusFilter}
-                  onValueChange={(value) => {
-                    table.firstPage()
-                    setStatusFilter(value)
-                  }}
-                >
-                  <SelectTrigger
-                    size="dense"
-                    aria-label={tl("按状态筛选")}
-                    className="data-table-filter"
-                    data-active={statusFilter !== "all" || undefined}
-                  >
-                    <span className="bill-filter-label" aria-hidden="true">
-                      {tl("状态：")}
-                    </span>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent position="popper" align="start">
-                    <SelectItem value="all">{tl("全部")}</SelectItem>
-                    <SelectItem value="open">{tl("待处理")}</SelectItem>
-                    <SelectItem value="acknowledged">{tl("处理中")}</SelectItem>
-                    <SelectItem value="silenced">{tl("已静默")}</SelectItem>
-                    <SelectItem value="resolved">{tl("已解决")}</SelectItem>
-                  </SelectContent>
-                </Select>
-              )}
-            </div>
-
-            {hasFilters && (
-              <Button
-                className="bills-reset"
-                type="button"
-                variant="outline"
-                size="dense"
-                shape="workspace"
-                onClick={() => {
-                  setQuery("")
-                  setSeverityFilter("all")
-                  setStatusFilter("all")
-                  table.firstPage()
-                }}
-              >
-                {tl("清除筛选")}
-              </Button>
-            )}
-          </div>
-        </div>
-
         <DataTable
+          renderToolbar={(exportButton) => (
+            <div className="bills-toolbar">
+              <div className="bills-toolbar-head">
+                <span className="bills-toolbar-title">{toolbarTitle}</span>
+              </div>
+              <div className="bills-toolbar-fields" role="search">
+                <div
+                  className="bills-search data-table-search field-surface"
+                  data-field-focus="quiet"
+                >
+                  <label className="sr-only" htmlFor={searchId}>
+                    {tl("搜索告警标题、编号、资源或来源")}
+                  </label>
+                  <AppIcon icon={SolarSearch} size={16} />
+                  <Input
+                    embedded
+                    id={searchId}
+                    type="search"
+                    controlSize="dense"
+                    className="bills-search-input"
+                    value={query}
+                    onChange={(e) => {
+                      table.firstPage()
+                      setQuery(e.target.value)
+                    }}
+                    placeholder={tl("搜索告警标题、编号、资源或来源")}
+                  />
+                </div>
+
+                <div className="bills-selects">
+                  {preset !== "critical" && preset !== "normal" && (
+                    <Select
+                      value={severityFilter}
+                      onValueChange={(value) => {
+                        table.firstPage()
+                        setSeverityFilter(value)
+                      }}
+                    >
+                      <SelectTrigger
+                        size="dense"
+                        aria-label={tl("按级别筛选")}
+                        className="data-table-filter"
+                        data-active={severityFilter !== "all" || undefined}
+                      >
+                        <span className="bill-filter-label" aria-hidden="true">
+                          {tl("级别")}：
+                        </span>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent position="popper" align="start">
+                        <SelectItem value="all">{tl("全部")}</SelectItem>
+                        <SelectItem value="critical">{tl("严重")}</SelectItem>
+                        <SelectItem value="warning">{tl("重要")}</SelectItem>
+                        <SelectItem value="info">{tl("一般")}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  )}
+
+                  {preset !== "pending" && (
+                    <Select
+                      value={statusFilter}
+                      onValueChange={(value) => {
+                        table.firstPage()
+                        setStatusFilter(value)
+                      }}
+                    >
+                      <SelectTrigger
+                        size="dense"
+                        aria-label={tl("按状态筛选")}
+                        className="data-table-filter"
+                        data-active={statusFilter !== "all" || undefined}
+                      >
+                        <span className="bill-filter-label" aria-hidden="true">
+                          {tl("状态：")}
+                        </span>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent position="popper" align="start">
+                        <SelectItem value="all">{tl("全部")}</SelectItem>
+                        <SelectItem value="open">{tl("待处理")}</SelectItem>
+                        <SelectItem value="acknowledged">
+                          {tl("处理中")}
+                        </SelectItem>
+                        <SelectItem value="silenced">{tl("已静默")}</SelectItem>
+                        <SelectItem value="resolved">{tl("已解决")}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  )}
+                </div>
+
+                {hasFilters && (
+                  <Button
+                    className="bills-reset"
+                    type="button"
+                    variant="outline"
+                    size="dense"
+                    shape="workspace"
+                    onClick={() => {
+                      setQuery("")
+                      setSeverityFilter("all")
+                      setStatusFilter("all")
+                      table.firstPage()
+                    }}
+                  >
+                    {tl("清除筛选")}
+                  </Button>
+                )}
+                {exportButton}
+              </div>
+            </div>
+          )}
+          exportable
           table={table}
           caption={toolbarTitle}
           columnAlign={columnAlign}

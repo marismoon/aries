@@ -2415,4 +2415,17 @@ export const uiEnFeatures: Record<string, string> = {
   "已为 {{cluster}} 启用弹性扩容策略（演示）":
     "Enabled autoscaling policy for {{cluster}} (demo)",
   启用弹性扩容: "Enable autoscaling",
+  权限不足: "Access denied",
+  "{{currency}} 合计已出账": "{{currency}} total issued",
+  按供应商汇总原币金额: "Issued amount by provider",
+  账单数量: "Bill count",
+  按供应商统计全部账单: "All bills by provider",
+  "近 7 日 CPU 利用率": "CPU utilization over 7 days",
+  "近 7 日内存利用率": "Memory utilization over 7 days",
+  "按集群分布 · 繁忙 {{busy}} · 预警 {{warning}}":
+    "By cluster · {{busy}} busy · {{warning}} at risk",
+  "近 7 日负载 · 当前均值 {{value}}%": "7-day load · current mean {{value}}%",
+  "{{count}} 个推理集群": "{{count}} inference clusters",
+  "Bklit HeatmapChart + HeatmapCells + HeatmapLegend；按周分布活跃度热力与色阶图例":
+    "Bklit HeatmapChart + HeatmapCells + HeatmapLegend; weekly activity intensity with gradient scale",
 }

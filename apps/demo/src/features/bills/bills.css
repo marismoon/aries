@@ -3,45 +3,6 @@
   grid-template-rows: auto minmax(min-content, 1fr);
 }
 
-.bills-totals {
-  display: grid;
-  align-items: stretch;
-  min-width: 0;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.bills-foreign-total {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
-}
-
-.bills-total-divider {
-  align-self: stretch;
-  width: 1px;
-  margin-block: 0.15em;
-  background: var(--border-subtle);
-}
-
-.bills-foreign-total > span {
-  white-space: nowrap;
-}
-
-.bills-currency-code {
-  color: var(--muted-foreground);
-  font-size: var(--text-label);
-  font-weight: 650;
-  letter-spacing: normal;
-}
-
-@container workspace (max-width: 32rem) {
-  .bills-totals {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .bills-register {
   --register-inset: var(--space-4);
   overflow: clip;
@@ -94,10 +55,6 @@
     animation: bills-content-in 220ms var(--ease-feedback) backwards;
   }
 
-  /* Starts when loading ends: the rule only matches once aria-busy flips. */
-  .bills-totals[aria-busy="false"] dl > dd:first-of-type {
-    animation: bills-content-in 220ms var(--ease-feedback) backwards;
-  }
 }
 
 @keyframes bills-content-in {

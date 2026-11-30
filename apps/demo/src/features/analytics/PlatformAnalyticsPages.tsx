@@ -271,38 +271,42 @@ function PlatformTenantsTable() {
 
   return (
     <FrostCard className="settings-register analytics-tenants-table">
-      <div className="bills-toolbar">
-        <div className="bills-toolbar-head">
-          <span className="bills-toolbar-title">
-            {tl("活跃租户与席位排行")}
-          </span>
-        </div>
-        <div className="bills-toolbar-fields" role="search">
-          <div
-            className="bills-search data-table-search field-surface"
-            data-field-focus="quiet"
-          >
-            <label className="sr-only" htmlFor={searchId}>
-              {tl("搜索租户名称或版本套餐")}
-            </label>
-            <AppIcon icon={SolarSearch} size={16} />
-            <Input
-              embedded
-              id={searchId}
-              type="search"
-              controlSize="dense"
-              className="bills-search-input"
-              value={query}
-              onChange={(e) => {
-                table.firstPage()
-                setQuery(e.target.value)
-              }}
-              placeholder={tl("搜索租户名称或版本套餐")}
-            />
-          </div>
-        </div>
-      </div>
       <DataTable
+        renderToolbar={(exportButton) => (
+          <div className="bills-toolbar">
+            <div className="bills-toolbar-head">
+              <span className="bills-toolbar-title">
+                {tl("活跃租户与席位排行")}
+              </span>
+            </div>
+            <div className="bills-toolbar-fields" role="search">
+              <div
+                className="bills-search data-table-search field-surface"
+                data-field-focus="quiet"
+              >
+                <label className="sr-only" htmlFor={searchId}>
+                  {tl("搜索租户名称或版本套餐")}
+                </label>
+                <AppIcon icon={SolarSearch} size={16} />
+                <Input
+                  embedded
+                  id={searchId}
+                  type="search"
+                  controlSize="dense"
+                  className="bills-search-input"
+                  value={query}
+                  onChange={(e) => {
+                    table.firstPage()
+                    setQuery(e.target.value)
+                  }}
+                  placeholder={tl("搜索租户名称或版本套餐")}
+                />
+              </div>
+              {exportButton}
+            </div>
+          </div>
+        )}
+        exportable
         table={table}
         caption={tl("活跃租户与席位排行")}
         columnAlign={tenantAlign}

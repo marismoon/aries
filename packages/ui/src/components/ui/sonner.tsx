@@ -32,7 +32,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
             hugeicons="CheckmarkCircle02Icon"
             phosphor="CheckCircleIcon"
             remixicon="RiCheckboxCircleLine"
-            className="size-4"
+            className="size-4 text-(--chart-positive)"
           />
         ),
         info: (
@@ -42,7 +42,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
             hugeicons="InformationCircleIcon"
             phosphor="InfoIcon"
             remixicon="RiInformationLine"
-            className="size-4"
+            className="size-4 text-(--info)"
           />
         ),
         warning: (
@@ -52,7 +52,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
             hugeicons="Alert02Icon"
             phosphor="WarningIcon"
             remixicon="RiErrorWarningLine"
-            className="size-4"
+            className="size-4 text-(--chart-warning)"
           />
         ),
         error: (
@@ -62,7 +62,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
             hugeicons="MultiplicationSignCircleIcon"
             phosphor="XCircleIcon"
             remixicon="RiCloseCircleLine"
-            className="size-4"
+            className="size-4 text-(--chart-negative)"
           />
         ),
         loading: (

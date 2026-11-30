@@ -30,6 +30,10 @@ import {
   DialogTitle,
 } from "@marismoon/ui/ui/dialog"
 import { Skeleton } from "@marismoon/ui/ui/skeleton"
+import {
+  hasWorkspacePermission,
+  useWorkspaceStore,
+} from "@/shared/mocks/workspace-store"
 import { dashboardMetrics } from "@/shared/mocks/overview"
 import type { AttentionItem } from "@/shared/types/overview"
 import { useAttentionScroll } from "../hooks/useAttentionScroll"
@@ -67,6 +71,10 @@ export function AttentionList({
   onResolve: (id: string) => void
 }) {
   const tl = useUiText()
+  const canResolve = hasWorkspacePermission(
+    "bills:approve",
+    useWorkspaceStore()
+  )
 
   const [selected, setSelected] = useState<AttentionItem | null>(null)
   const [open, setOpen] = useState(false)
@@ -255,6 +263,7 @@ export function AttentionList({
                 </DialogClose>
                 <Button
                   type="button"
+                  disabled={!canResolve}
                   onClick={() => {
                     setOpen(false)
                     onResolve(selected.id)

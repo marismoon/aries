@@ -1,6 +1,7 @@
 export const resources = {
   "zh-CN": {
     translation: {
+      profile: { title: "个人资料" },
       settingsOrg: {
         membersTitle: "成员管理",
         rolesTitle: "角色权限",
@@ -110,6 +111,7 @@ export const resources = {
   },
   en: {
     translation: {
+      profile: { title: "Personal profile" },
       settingsOrg: {
         membersTitle: "Members",
         rolesTitle: "Roles & permissions",

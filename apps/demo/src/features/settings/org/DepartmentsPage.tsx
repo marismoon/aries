@@ -491,70 +491,73 @@ export function DepartmentsPage() {
         />
 
         <FrostCard className="settings-register settings-subdepts-table">
-          <div className="bills-toolbar">
-            <div className="bills-toolbar-head">
-              <span className="bills-toolbar-title">
-                {tl(selected?.name ?? "组织架构")} · {tl("下级部门")}
-              </span>
-              {selected?.disabled && (
-                <StatusBadge tone="neutral">{tl("已停用")}</StatusBadge>
-              )}
-            </div>
+          <DataTable
+            renderToolbar={(exportButton) => (
+              <div className="bills-toolbar">
+                <div className="bills-toolbar-head">
+                  <span className="bills-toolbar-title">
+                    {tl(selected?.name ?? "组织架构")} · {tl("下级部门")}
+                  </span>
+                  {selected?.disabled && (
+                    <StatusBadge tone="neutral">{tl("已停用")}</StatusBadge>
+                  )}
+                </div>
 
-            {selected && (
-              <div className="dept-meta-bar">
-                <span>
-                  {tl("部门负责人")}：<strong>{tl(selected.leader)}</strong>
-                </span>
-                <span>
-                  {tl("成本中心编码")}：
-                  <strong className="financial-number">
-                    {selected.costCenter}
-                  </strong>
-                </span>
-                <span>
-                  {tl("月度预算（万元）")}：
-                  <strong className="financial-number">
-                    ¥{selected.monthlyBudgetWan} {tl("万")}
-                  </strong>
-                </span>
-                <span>
-                  {tl("部门人数")}：
-                  <strong className="financial-number">
-                    {selectedMemberCount} {tl("人")}
-                  </strong>
-                </span>
+                {selected && (
+                  <div className="dept-meta-bar">
+                    <span>
+                      {tl("部门负责人")}：<strong>{tl(selected.leader)}</strong>
+                    </span>
+                    <span>
+                      {tl("成本中心编码")}：
+                      <strong className="financial-number">
+                        {selected.costCenter}
+                      </strong>
+                    </span>
+                    <span>
+                      {tl("月度预算（万元）")}：
+                      <strong className="financial-number">
+                        ¥{selected.monthlyBudgetWan} {tl("万")}
+                      </strong>
+                    </span>
+                    <span>
+                      {tl("部门人数")}：
+                      <strong className="financial-number">
+                        {selectedMemberCount} {tl("人")}
+                      </strong>
+                    </span>
+                  </div>
+                )}
+
+                <div className="bills-toolbar-fields" role="search">
+                  <div
+                    className="bills-search data-table-search field-surface"
+                    data-field-focus="quiet"
+                  >
+                    <label className="sr-only" htmlFor={subSearchId}>
+                      {tl("搜索下级部门、成本中心或负责人")}
+                    </label>
+                    <AppIcon icon={SolarSearch} size={16} />
+                    <Input
+                      embedded
+                      ref={subSearch}
+                      className="bills-search-input"
+                      controlSize="dense"
+                      id={subSearchId}
+                      type="search"
+                      value={subQuery}
+                      onChange={(e) => {
+                        table.firstPage()
+                        setSubQuery(e.target.value)
+                      }}
+                      placeholder={tl("搜索下级部门、成本中心或负责人")}
+                    />
+                  </div>
+                  {exportButton}
+                </div>
               </div>
             )}
-
-            <div className="bills-toolbar-fields" role="search">
-              <div
-                className="bills-search data-table-search field-surface"
-                data-field-focus="quiet"
-              >
-                <label className="sr-only" htmlFor={subSearchId}>
-                  {tl("搜索下级部门、成本中心或负责人")}
-                </label>
-                <AppIcon icon={SolarSearch} size={16} />
-                <Input
-                  embedded
-                  ref={subSearch}
-                  className="bills-search-input"
-                  controlSize="dense"
-                  id={subSearchId}
-                  type="search"
-                  value={subQuery}
-                  onChange={(e) => {
-                    table.firstPage()
-                    setSubQuery(e.target.value)
-                  }}
-                  placeholder={tl("搜索下级部门、成本中心或负责人")}
-                />
-              </div>
-            </div>
-          </div>
-
-          <DataTable
+            exportable
             table={table}
             caption={tl("下级部门")}
             columnAlign={columnAlign}

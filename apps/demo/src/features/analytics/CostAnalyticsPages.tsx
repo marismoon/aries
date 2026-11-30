@@ -285,38 +285,42 @@ function CostAllocationTable() {
 
   return (
     <FrostCard className="settings-register analytics-cost-table">
-      <div className="bills-toolbar">
-        <div className="bills-toolbar-head">
-          <span className="bills-toolbar-title">
-            {tl("部门与项目成本分摊明细")}
-          </span>
-        </div>
-        <div className="bills-toolbar-fields" role="search">
-          <div
-            className="bills-search data-table-search field-surface"
-            data-field-focus="quiet"
-          >
-            <label className="sr-only" htmlFor={searchId}>
-              {tl("搜索部门、项目或云厂商")}
-            </label>
-            <AppIcon icon={SolarSearch} size={16} />
-            <Input
-              embedded
-              id={searchId}
-              type="search"
-              controlSize="dense"
-              className="bills-search-input"
-              value={query}
-              onChange={(e) => {
-                table.firstPage()
-                setQuery(e.target.value)
-              }}
-              placeholder={tl("搜索部门、项目或云厂商")}
-            />
-          </div>
-        </div>
-      </div>
       <DataTable
+        renderToolbar={(exportButton) => (
+          <div className="bills-toolbar">
+            <div className="bills-toolbar-head">
+              <span className="bills-toolbar-title">
+                {tl("部门与项目成本分摊明细")}
+              </span>
+            </div>
+            <div className="bills-toolbar-fields" role="search">
+              <div
+                className="bills-search data-table-search field-surface"
+                data-field-focus="quiet"
+              >
+                <label className="sr-only" htmlFor={searchId}>
+                  {tl("搜索部门、项目或云厂商")}
+                </label>
+                <AppIcon icon={SolarSearch} size={16} />
+                <Input
+                  embedded
+                  id={searchId}
+                  type="search"
+                  controlSize="dense"
+                  className="bills-search-input"
+                  value={query}
+                  onChange={(e) => {
+                    table.firstPage()
+                    setQuery(e.target.value)
+                  }}
+                  placeholder={tl("搜索部门、项目或云厂商")}
+                />
+              </div>
+              {exportButton}
+            </div>
+          </div>
+        )}
+        exportable
         table={table}
         caption={tl("部门与项目成本分摊明细")}
         columnAlign={costAlign}

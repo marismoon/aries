@@ -1,4 +1,10 @@
-import { useSyncExternalStore } from "react"
+import { useMemo, useSyncExternalStore } from "react"
+
+import {
+  getUnlockedMemberId,
+  hasWorkspacePermission,
+  useWorkspaceStore,
+} from "./workspace-store"
 
 export type AlertSeverity = "critical" | "warning" | "info"
 export type AlertStatus = "open" | "acknowledged" | "silenced" | "resolved"
@@ -99,7 +105,13 @@ export interface UserNotificationPreferences {
   quietRange: string
 }
 
+interface PersonalNotifications {
+  preferences: UserNotificationPreferences
+  readIds: string[]
+}
+
 export interface NotificationsStoreState {
+  personalByMember: Record<string, PersonalNotifications>
   alerts: AlertItem[]
   rules: AlertRuleItem[]
   silences: SilenceWindow[]
@@ -120,6 +132,7 @@ function nowStamp() {
 
 function createInitialState(): NotificationsStoreState {
   return {
+    personalByMember: {},
     alerts: [
       {
         id: "ALT-2026-801",
@@ -580,7 +593,17 @@ function loadState(): NotificationsStoreState {
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<NotificationsStoreState>
         if (Array.isArray(parsed.alerts) && Array.isArray(parsed.inbox)) {
-          cachedState = { ...createInitialState(), ...parsed }
+          const seed = createInitialState()
+          // The original single-user inbox belongs to the seeded workspace owner.
+          const personalByMember = parsed.personalByMember ?? {
+            "mem-01": {
+              preferences: { ...seed.preferences, ...parsed.preferences },
+              readIds: parsed.inbox
+                .filter((item) => item.read)
+                .map((item) => item.id),
+            },
+          }
+          cachedState = { ...seed, ...parsed, personalByMember }
           return cachedState
         }
       }
@@ -621,12 +644,54 @@ function subscribe(onChange: () => void) {
 
 const serverSnapshot = createInitialState()
 
+const defaultPersonal: PersonalNotifications = {
+  preferences: serverSnapshot.preferences,
+  readIds: serverSnapshot.inbox
+    .filter((item) => item.read)
+    .map((item) => item.id),
+}
+
+function updatePersonal(
+  updater: (
+    personal: PersonalNotifications,
+    state: NotificationsStoreState
+  ) => PersonalNotifications
+) {
+  const memberId = getUnlockedMemberId()
+  if (!memberId) return
+  const state = loadState()
+  commit({
+    ...state,
+    personalByMember: {
+      ...state.personalByMember,
+      [memberId]: updater(
+        state.personalByMember[memberId] ?? defaultPersonal,
+        state
+      ),
+    },
+  })
+}
+
 export function useNotificationsStore() {
-  return useSyncExternalStore(subscribe, loadState, () => serverSnapshot)
+  const state = useSyncExternalStore(subscribe, loadState, () => serverSnapshot)
+  const memberId = getUnlockedMemberId(useWorkspaceStore())
+  return useMemo(() => {
+    const { personalByMember, ...shared } = state
+    const personal = (memberId && personalByMember[memberId]) || defaultPersonal
+    const readIds = new Set(personal.readIds)
+    return {
+      ...shared,
+      preferences: personal.preferences,
+      inbox: memberId
+        ? state.inbox.map((item) => ({ ...item, read: readIds.has(item.id) }))
+        : [],
+    }
+  }, [state, memberId])
 }
 
 export const notificationsActions = {
   updateAlertStatus(id: string, status: AlertStatus, assignee?: string) {
+    if (!hasWorkspacePermission("rules:manage")) return
     const state = loadState()
     commit({
       ...state,
@@ -644,6 +709,7 @@ export const notificationsActions = {
   },
 
   toggleAlertRule(id: string, enabled: boolean) {
+    if (!hasWorkspacePermission("rules:manage")) return
     const state = loadState()
     commit({
       ...state,
@@ -657,6 +723,7 @@ export const notificationsActions = {
       "name" | "metric" | "condition" | "severity" | "category" | "owner"
     >
   ) {
+    if (!hasWorkspacePermission("rules:manage")) return
     const state = loadState()
     const rule: AlertRuleItem = {
       id: `AR-${String(state.rules.length + 1).padStart(2, "0")}`,
@@ -678,6 +745,7 @@ export const notificationsActions = {
       >
     >
   ) {
+    if (!hasWorkspacePermission("rules:manage")) return
     const state = loadState()
     commit({
       ...state,
@@ -691,6 +759,7 @@ export const notificationsActions = {
       "name" | "matcher" | "reason" | "endsAt" | "creator"
     >
   ) {
+    if (!hasWorkspacePermission("rules:manage")) return
     const state = loadState()
     const item: SilenceWindow = {
       id: `SIL-${String(state.silences.length + 1).padStart(2, "0")}`,
@@ -702,6 +771,7 @@ export const notificationsActions = {
   },
 
   toggleSilenceWindow(id: string, active: boolean) {
+    if (!hasWorkspacePermission("rules:manage")) return
     const state = loadState()
     commit({
       ...state,
@@ -710,6 +780,7 @@ export const notificationsActions = {
   },
 
   updateOnCallPrimary(id: string, primary: string) {
+    if (!hasWorkspacePermission("rules:manage")) return
     const state = loadState()
     commit({
       ...state,
@@ -720,6 +791,7 @@ export const notificationsActions = {
   },
 
   retryDeliveryLog(id: string) {
+    if (!hasWorkspacePermission("rules:manage")) return
     const state = loadState()
     commit({
       ...state,
@@ -738,26 +810,24 @@ export const notificationsActions = {
   },
 
   markInboxRead(id: string) {
-    const state = loadState()
-    commit({
-      ...state,
-      inbox: state.inbox.map((n) => (n.id === id ? { ...n, read: true } : n)),
-    })
+    updatePersonal((personal) =>
+      personal.readIds.includes(id)
+        ? personal
+        : { ...personal, readIds: [...personal.readIds, id] }
+    )
   },
 
   markAllInboxRead() {
-    const state = loadState()
-    commit({
-      ...state,
-      inbox: state.inbox.map((n) => ({ ...n, read: true })),
-    })
+    updatePersonal((personal, state) => ({
+      ...personal,
+      readIds: state.inbox.map((item) => item.id),
+    }))
   },
 
   updatePreferences(patch: Partial<UserNotificationPreferences>) {
-    const state = loadState()
-    commit({
-      ...state,
-      preferences: { ...state.preferences, ...patch },
-    })
+    updatePersonal((personal) => ({
+      ...personal,
+      preferences: { ...personal.preferences, ...patch },
+    }))
   },
 }

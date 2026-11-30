@@ -25,3 +25,31 @@ it("规范化邮箱后拒绝重复邀请，不改动成员、审计记录或登�
     email: member.email,
   })
 })
+
+it("只读访客不能写入受保护的工作区数据或审计记录", () => {
+  workspaceActions.signIn({ memberId: "mem-04" })
+  try {
+    const key = "aries-demo-workspace-v1"
+    const before = localStorage.getItem(key)
+    expect(
+      workspaceActions.addMember({
+        name: "Guest",
+        email: "guest@example.com",
+        departmentId: "dept-finops",
+        roleId: "role-admin",
+      })
+    ).toBe(false)
+    expect(
+      workspaceActions.updateMember("mem-04", { roleId: "role-admin" })
+    ).toBe(false)
+    expect(workspaceActions.assignMembersToRole(["mem-04"], "role-admin")).toBe(
+      0
+    )
+    workspaceActions.updateRolePermissions("role-viewer", ["org:roles"])
+    workspaceActions.saveSecurityPolicy({ passwordRotateDays: 1 }, "测试")
+    workspaceActions.resetDemoData()
+    expect(localStorage.getItem(key)).toBe(before)
+  } finally {
+    workspaceActions.signIn({ memberId: "mem-01" })
+  }
+})

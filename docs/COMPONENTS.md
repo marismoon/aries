@@ -83,8 +83,12 @@ import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 | `selectAllLabel` / `selectRowLabel(row)` / `paginationLabel` | 无障碍文案 |
 | `pageSizes?` | 默认 `[10, 20, 50]` |
 | `empty` | 无匹配时渲染的内容（通常 `EmptyState`） |
+| `exportable?` | 在表格右上角启用导出配置弹框。可设置文件名、CSV / TSV、下拉多选字段及表头。按当前筛选和分页导出本页已显示的行，保留表尾汇总与控件当前值。 |
+| `renderToolbar?` | `(exportButton) => ReactNode`，在表格筛选栏右端放置导出按钮。导出与「添加」使用相同的主色 `Button size="small"`。 |
 | `scrollHint?` | `string`，仅在有数据且表格实际横向溢出时显示，并作为滚动区域的无障碍说明 |
 | `loading?` | 与行高一致的扫光骨架 |
+
+普通 shadcn 表格可通过 `@marismoon/ui/shared/TableExport` 的 `ExportableTable` 使用相同入口。操作列的表头可标记 `data-export="omit"`。
 
 `use-data-table.ts` 导出：`dataTableFeatures`（列筛选、全局筛选、分页、行选择）、`DataTableInstance<TData>`、`createDataTableColumns<TData>()`、`useDataTable(options)`。参考 `apps/demo/src/features/bills/components/BillsTable.tsx`：
 

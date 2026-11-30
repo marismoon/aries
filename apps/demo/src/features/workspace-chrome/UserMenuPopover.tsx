@@ -2,7 +2,6 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type FormEvent,
   type ReactNode,
 } from "react"
@@ -34,7 +33,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@marismoon/ui/ui/tooltip"
-import { isDemoPassword } from "@/shared/mocks/demo-password"
+import { Dialog, DialogContent, DialogTitle } from "@marismoon/ui/ui/dialog"
 import { useUiText } from "@/lib/i18n/use-ui-text"
 import {
   getCurrentMember,
@@ -47,40 +46,10 @@ import "./user-menu.css"
 const easeOutSmooth = [0.22, 1, 0.36, 1] as const
 const easeInQuick = [0.4, 0, 1, 1] as const
 
-/* Shared lock-screen state between UserMenuDockedSheet and UserMenuTrigger. */
-let screenLocked = false
-const lockListeners = new Set<() => void>()
-
-function setScreenLocked(next: boolean) {
-  if (screenLocked === next) return
-  screenLocked = next
-  for (const listener of lockListeners) listener()
-}
-
-function subscribeScreenLock(listener: () => void) {
-  lockListeners.add(listener)
-  return () => {
-    lockListeners.delete(listener)
-  }
-}
-
-function useScreenLocked() {
-  return useSyncExternalStore(
-    subscribeScreenLock,
-    () => screenLocked,
-    () => false
-  )
-}
-
-function ScreenLockOverlay() {
+export function ScreenLockOverlay() {
   const tl = useUiText()
   const navigate = useNavigate()
   const store = useWorkspaceStore()
-  const locked = useScreenLocked()
-  const unlockInput = useRef<HTMLInputElement>(null)
-  useEffect(() => {
-    if (locked) unlockInput.current?.focus()
-  }, [locked])
   const [passcode, setPasscode] = useState("")
 
   const member = getCurrentMember(store)
@@ -88,102 +57,76 @@ function ScreenLockOverlay() {
 
   function handleUnlock(event: FormEvent) {
     event.preventDefault()
-    if (!isDemoPassword(passcode)) {
+    if (!workspaceActions.unlock(passcode)) {
       toast.error(passcode.trim() ? tl("演示密码不正确") : tl("请输入解锁密码"))
       return
     }
     setPasscode("")
-    setScreenLocked(false)
     toast(tl("已解锁工作台"))
   }
 
   function handleSignOut() {
     setPasscode("")
-    setScreenLocked(false)
     workspaceActions.signOut()
     toast(tl("已退出登录"))
     void navigate("/login", { replace: true })
   }
 
-  if (typeof document === "undefined") return null
-
-  return createPortal(
-    <AnimatePresence>
-      {locked && (
-        <MotionDiv
-          key="user-screen-lock"
-          className="user-lock-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-label={tl("屏幕已锁定")}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{
-            opacity: 0,
-            transition: { duration: 0.16, ease: easeInQuick },
-          }}
-          transition={{ duration: 0.2, ease: easeOutSmooth }}
-        >
-          <MotionDiv
-            className="surface user-lock-card"
-            initial={{ opacity: 0, scale: 0.96, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{
-              opacity: 0,
-              scale: 0.96,
-              y: 6,
-              transition: { duration: 0.14, ease: easeInQuick },
-            }}
-            transition={{ duration: 0.22, ease: easeOutSmooth }}
-          >
-            <div className="user-lock-head">
-              <Avatar className="size-12 shrink-0">
-                <AvatarImage src="https://github.com/pranathip.png" alt="" />
-                <AvatarFallback>
-                  {member ? tl(member.name).slice(0, 1) : "M"}
-                </AvatarFallback>
-              </Avatar>
-              <div className="user-lock-identity">
-                <div className="user-lock-name-row">
-                  <strong>{tl(member?.name ?? "演示用户")}</strong>
-                  <span className="user-menu-role-pill">
-                    {tl(role?.name ?? "超级管理员")}
-                  </span>
-                </div>
-                <p className="user-lock-subtitle">{tl("屏幕已锁定")}</p>
-              </div>
+  return (
+    <Dialog open>
+      <DialogContent
+        className="surface user-lock-card"
+        showCloseButton={false}
+        aria-describedby={undefined}
+        onEscapeKeyDown={(event) => event.preventDefault()}
+        onInteractOutside={(event) => event.preventDefault()}
+      >
+        <div className="user-lock-head">
+          <Avatar className="size-12 shrink-0">
+            <AvatarImage src="https://github.com/pranathip.png" alt="" />
+            <AvatarFallback>
+              {tl(member?.name ?? "演示用户").slice(0, 1)}
+            </AvatarFallback>
+          </Avatar>
+          <div className="user-lock-identity">
+            <div className="user-lock-name-row">
+              <strong>{tl(member?.name ?? "演示用户")}</strong>
+              <span className="user-menu-role-pill">
+                {tl(role?.name ?? "超级管理员")}
+              </span>
             </div>
+            <DialogTitle className="user-lock-subtitle">
+              {tl("屏幕已锁定")}
+            </DialogTitle>
+          </div>
+        </div>
 
-            <form className="user-lock-form" onSubmit={handleUnlock}>
-              <Input
-                type="password"
-                value={passcode}
-                onChange={(e) => setPasscode(e.target.value)}
-                placeholder={tl("输入密码解锁当前工作台")}
-                aria-label={tl("输入密码解锁当前工作台")}
-                ref={unlockInput}
-                autoComplete="current-password"
-              />
-              <div className="user-lock-actions">
-                <Button type="submit" size="default" className="flex-1">
-                  {tl("解锁")}
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="default"
-                  onClick={handleSignOut}
-                  aria-label={tl("退出登录")}
-                >
-                  <AppIcon icon={SolarLogout} size={16} aria-hidden />
-                </Button>
-              </div>
-            </form>
-          </MotionDiv>
-        </MotionDiv>
-      )}
-    </AnimatePresence>,
-    document.body
+        <form className="user-lock-form" onSubmit={handleUnlock}>
+          <Input
+            type="password"
+            value={passcode}
+            onChange={(e) => setPasscode(e.target.value)}
+            placeholder={tl("输入密码解锁当前工作台")}
+            aria-label={tl("输入密码解锁当前工作台")}
+            autoComplete="current-password"
+          />
+          <div className="user-lock-actions">
+            <Button type="submit" size="default" className="flex-1">
+              {tl("解锁")}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="default"
+              onClick={handleSignOut}
+              aria-label={tl("退出登录")}
+            >
+              <AppIcon icon={SolarLogout} size={16} aria-hidden />
+            </Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
   )
 }
 
@@ -206,7 +149,7 @@ function UserMenuBody({ onClose }: { onClose: () => void }) {
         <Avatar className="size-9 shrink-0">
           <AvatarImage src="https://github.com/pranathip.png" alt="" />
           <AvatarFallback>
-            {member ? tl(member.name).slice(0, 1) : "M"}
+            {tl(member?.name ?? "演示用户").slice(0, 1)}
           </AvatarFallback>
         </Avatar>
         <div className="user-menu-identity">
@@ -230,7 +173,7 @@ function UserMenuBody({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             className="workspace-nav-item"
-            onClick={() => go("/settings/base/security")}
+            onClick={() => go("/settings/profile")}
           >
             <AppIcon icon={SolarUser} size={16} aria-hidden />
             <span>{tl("个人资料")}</span>
@@ -258,7 +201,7 @@ function UserMenuBody({ onClose }: { onClose: () => void }) {
                 aria-label={tl("锁屏")}
                 onClick={() => {
                   onClose()
-                  setScreenLocked(true)
+                  workspaceActions.lock()
                 }}
               >
                 <AppIcon icon={SolarLock} size={16} aria-hidden />
@@ -443,7 +386,6 @@ export function UserMenuTrigger({
             </AnimatePresence>,
             document.body
           )}
-        <ScreenLockOverlay />
       </>
     )
   }
@@ -476,7 +418,6 @@ export function UserMenuTrigger({
           <UserMenuBody onClose={() => onOpenChange(false)} />
         </PopoverContent>
       </Popover>
-      <ScreenLockOverlay />
     </>
   )
 }
