@@ -3,6 +3,7 @@
 import { scaleLinear, scaleTime } from "d3-scale"
 import type { Transition } from "motion/react"
 import { useReducedMotion } from "motion/react"
+import { useTooltipDismiss } from "../tooltip/use-tooltip-dismiss"
 import {
   type ReactNode,
   useCallback,
@@ -460,6 +461,7 @@ function HeatmapChartSurface({
     showLoadingLabel,
   } = useHeatmap()
   const { clearInteraction } = useHeatmapInteraction()
+  const dismiss = useTooltipDismiss(clearInteraction)
   const reducedOpacity =
     chartPhase === "loading" || chartPhase === "exitingReady"
       ? loadingOpacity
@@ -468,7 +470,7 @@ function HeatmapChartSurface({
   return (
     <div
       className={cn("relative w-full", layout === "fill" && "h-full")}
-      onPointerLeave={clearInteraction}
+      {...dismiss}
       ref={containerRef}
       style={{ opacity: reducedOpacity }}
     >

@@ -18,7 +18,7 @@ import {
   SolarPlus,
   SolarSearch,
 } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -553,6 +553,15 @@ export function DepartmentsPage() {
                       placeholder={tl("搜索下级部门、成本中心或负责人")}
                     />
                   </div>
+                  <DataTableFilters
+                    active={subQuery.trim() !== ""}
+                    clearLabel={tl("清除筛选")}
+                    onClear={() => {
+                      setSubQuery("")
+                      table.firstPage()
+                      subSearch.current?.focus()
+                    }}
+                  />
                   {exportButton}
                 </div>
               </div>
@@ -577,17 +586,7 @@ export function DepartmentsPage() {
                     : tl("暂无下级部门")
                 }
                 action={
-                  subQuery.trim() ? (
-                    <Button
-                      variant="outline"
-                      onClick={() => {
-                        setSubQuery("")
-                        subSearch.current?.focus()
-                      }}
-                    >
-                      {tl("清除搜索")}
-                    </Button>
-                  ) : selected ? (
+                  !subQuery.trim() && selected ? (
                     <Button
                       variant="outline"
                       disabled={selected.disabled}

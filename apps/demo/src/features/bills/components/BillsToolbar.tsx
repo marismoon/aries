@@ -1,7 +1,7 @@
 import { useId, useRef, type ReactNode } from "react"
 
 import { AppIcon, SolarSearch } from "@marismoon/ui/icons"
-import { Button } from "@marismoon/ui/ui/button"
+import { DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { Input } from "@marismoon/ui/ui/input"
 import {
   Select,
@@ -36,7 +36,7 @@ export function BillsToolbar({
   const searchId = useId()
   const searchRef = useRef<HTMLInputElement>(null)
   const hasFilters =
-    filters.query !== initialBillFilters.query ||
+    filters.query.trim() !== initialBillFilters.query ||
     filters.vendor !== initialBillFilters.vendor ||
     filters.status !== initialBillFilters.status ||
     filters.currency !== initialBillFilters.currency
@@ -79,7 +79,14 @@ export function BillsToolbar({
           />
         </div>
 
-        <div className="bills-selects">
+        <DataTableFilters
+          active={hasFilters}
+          clearLabel={tl("清除筛选")}
+          onClear={() => {
+            onReset()
+            searchRef.current?.focus()
+          }}
+        >
           <Select
             name="vendor"
             value={filters.vendor}
@@ -161,23 +168,8 @@ export function BillsToolbar({
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </DataTableFilters>
 
-        {hasFilters && (
-          <Button
-            className="bills-reset"
-            onClick={() => {
-              onReset()
-              searchRef.current?.focus()
-            }}
-            type="button"
-            variant="outline"
-            size="dense"
-            shape="workspace"
-          >
-            {tl("清除筛选")}
-          </Button>
-        )}
         {exportButton}
       </div>
     </div>

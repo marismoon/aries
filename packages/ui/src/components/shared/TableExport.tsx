@@ -6,7 +6,12 @@ import {
   type RefObject,
 } from "react"
 
-import { defaultTableExportLabels, useUiLabels } from "../../lib/ui-labels"
+import { toast } from "sonner"
+import {
+  defaultExportFeedback,
+  defaultTableExportLabels,
+  useUiLabels,
+} from "../../lib/ui-labels"
 import { AppIcon, SolarDownload } from "../icons"
 import { Button } from "../ui/button"
 import { Checkbox } from "../ui/checkbox"
@@ -46,12 +51,16 @@ export function TableExportButton({
   tableRef,
   name,
   disabled,
+  describedBy,
 }: {
   tableRef: RefObject<HTMLTableElement | null>
   name?: string
   disabled?: boolean
+  describedBy?: string
 }) {
-  const labels = useUiLabels().tableExport ?? defaultTableExportLabels
+  const ui = useUiLabels()
+  const labels = ui.tableExport ?? defaultTableExportLabels
+  const feedback = ui.exportFeedback ?? defaultExportFeedback
   const id = useId()
   const dialogRef = useRef<HTMLDivElement>(null)
   const [columnsOpen, setColumnsOpen] = useState(false)
@@ -61,7 +70,19 @@ export function TableExportButton({
   const [header, setHeader] = useState(true)
   const [selected, setSelected] = useState<number[]>([])
 
+  const [preparing, setPreparing] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const reason = !data?.rows.length
+    ? feedback.empty
+    : !filename.trim()
+      ? feedback.missingName
+      : !selected.length
+        ? feedback.missingColumns
+        : null
+
   function openChange(open: boolean) {
+    if (preparing) return
+    setFailed(false)
     if (!open || !tableRef.current) {
       setColumnsOpen(false)
       setData(null)
@@ -75,20 +96,41 @@ export function TableExportButton({
     setData(snapshot)
   }
 
-  function download() {
-    if (!data) return
-    const columns = data.columns.filter(({ index }) => selected.includes(index))
-    const text = serializeTableExport(data, columns, header, format)
-    const type = format === "csv" ? "text/csv" : "text/tab-separated-values"
-    const url = URL.createObjectURL(
-      new Blob([text], { type: type + ";charset=utf-8" })
-    )
-    const link = document.createElement("a")
-    link.href = url
-    link.download = filename.trim().replace(/[/\\:*?"<>|]/g, "_") + "." + format
-    link.click()
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-    setData(null)
+  async function download() {
+    if (!data || reason || preparing) return
+    setPreparing(true)
+    setFailed(false)
+    try {
+      // Let the busy state paint before serializing the current page on the main thread.
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => setTimeout(resolve, 0))
+      )
+      if (!dialogRef.current) return
+      const columns = data.columns.filter(({ index }) =>
+        selected.includes(index)
+      )
+      const text = serializeTableExport(data, columns, header, format)
+      const type = format === "csv" ? "text/csv" : "text/tab-separated-values"
+      const url = URL.createObjectURL(
+        new Blob([text], { type: type + ";charset=utf-8" })
+      )
+      const link = document.createElement("a")
+      link.href = url
+      link.download =
+        filename.trim().replace(/[/\\:*?"<>|]/g, "_") + "." + format
+      try {
+        link.click()
+      } finally {
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+      }
+      setData(null)
+      toast.success(feedback.started)
+    } catch (error) {
+      console.error("Table export failed", error)
+      setFailed(true)
+    } finally {
+      setPreparing(false)
+    }
   }
 
   return (
@@ -98,7 +140,9 @@ export function TableExportButton({
           type="button"
           size="small"
           disabled={disabled}
+          aria-describedby={describedBy}
           data-slot="table-export"
+          className="active:brightness-95"
         >
           <AppIcon icon={SolarDownload} data-icon="inline-start" aria-hidden />
           {labels.trigger}
@@ -126,6 +170,8 @@ export function TableExportButton({
               <Label htmlFor={id + "-name"}>{labels.filename}</Label>
               <Input
                 id={id + "-name"}
+                className="rounded-full"
+                disabled={preparing}
                 value={filename}
                 onChange={(event) => setFilename(event.target.value)}
               />
@@ -133,6 +179,7 @@ export function TableExportButton({
             <div className="grid gap-2">
               <Label htmlFor={id + "-format"}>{labels.format}</Label>
               <Select
+                disabled={preparing}
                 value={format}
                 onValueChange={(value) =>
                   setFormat(value === "tsv" ? "tsv" : "csv")
@@ -151,6 +198,7 @@ export function TableExportButton({
               <Label htmlFor={id + "-columns"}>{labels.columns}</Label>
               <Combobox
                 multiple
+                disabled={preparing}
                 open={columnsOpen}
                 onOpenChange={setColumnsOpen}
                 items={data.columns.map(({ index }) => index)}
@@ -186,20 +234,34 @@ export function TableExportButton({
             </div>
             <Label className="min-h-8 pointer-coarse:min-h-10">
               <Checkbox
+                disabled={preparing}
                 checked={header}
                 onCheckedChange={(checked) => setHeader(checked === true)}
               />
               {labels.header}
             </Label>
+            {(reason || failed) && (
+              <p
+                id={id + "-hint"}
+                role={reason ? "status" : "alert"}
+                className={
+                  reason
+                    ? "text-(length:--text-caption) text-muted-foreground"
+                    : "text-(length:--text-caption) text-destructive"
+                }
+              >
+                {reason ?? feedback.failed}
+              </p>
+            )}
             <DialogFooter>
               <Button
                 type="button"
-                onClick={download}
-                disabled={
-                  !filename.trim() || !selected.length || !data.rows.length
-                }
+                onClick={() => void download()}
+                disabled={preparing || !!reason}
+                aria-busy={preparing}
+                aria-describedby={reason || failed ? id + "-hint" : undefined}
               >
-                {labels.download}
+                {preparing ? feedback.preparing : labels.download}
               </Button>
             </DialogFooter>
           </div>

@@ -151,6 +151,11 @@ export function BillsTable({
     initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
   })
 
+  function resetFilters() {
+    table.firstPage()
+    onReset()
+  }
+
   return (
     <>
       <DataTable
@@ -163,7 +168,7 @@ export function BillsTable({
               table.firstPage()
               onFilterChange(next)
             }}
-            onReset={onReset}
+            onReset={resetFilters}
           />
         )}
         exportable
@@ -176,15 +181,7 @@ export function BillsTable({
         paginationLabel={tl("账单分页")}
         scrollHint={tl("横向滚动查看金额、状态和明细")}
         empty={
-          <EmptyState
-            icon={SolarFileSearch}
-            title={tl("没有匹配的账单")}
-            action={
-              <Button variant="outline" onClick={onReset}>
-                {tl("清除全部筛选")}
-              </Button>
-            }
-          />
+          <EmptyState icon={SolarFileSearch} title={tl("没有匹配的账单")} />
         }
       />
     </>

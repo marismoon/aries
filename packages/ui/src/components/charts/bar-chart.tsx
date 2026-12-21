@@ -43,6 +43,7 @@ import {
 import { BarLoadingSkeleton } from "./loading-sweep"
 import { localPoint } from "./local-point"
 import { extractReferenceAreaConfigs } from "./reference-area-config"
+import { useTooltipDismiss } from "./tooltip/use-tooltip-dismiss"
 import { useScheduledTooltip } from "./use-scheduled-tooltip"
 import {
   buildYScalesForLines,
@@ -394,9 +395,8 @@ const ChartCore = memo(function ChartCore({
     onPhaseChange?.(isLoaded ? "ready" : "revealing")
   }, [isLoaded, onPhaseChange])
 
-  // Mouse move handler
-  const handleMouseMove = useCallback(
-    (event: React.MouseEvent<SVGGElement>) => {
+  const showReading = useCallback(
+    (event: React.PointerEvent<SVGGElement>) => {
       const point = localPoint(event)
       if (!point) {
         return
@@ -548,9 +548,7 @@ const ChartCore = memo(function ChartCore({
     ]
   )
 
-  const handleMouseLeave = useCallback(() => {
-    clearTooltip()
-  }, [clearTooltip])
+  const dismiss = useTooltipDismiss(clearTooltip)
 
   const canInteract = isLoaded
 
@@ -642,8 +640,9 @@ const ChartCore = memo(function ChartCore({
 
         {/* biome-ignore lint/a11y/noStaticElementInteractions: Chart interaction area */}
         <g
-          onMouseLeave={canInteract ? handleMouseLeave : undefined}
-          onMouseMove={canInteract ? handleMouseMove : undefined}
+          {...(canInteract ? dismiss : {})}
+          onPointerDown={canInteract ? showReading : undefined}
+          onPointerMove={canInteract ? showReading : undefined}
           style={{ cursor: canInteract ? "crosshair" : "default" }}
           transform={`translate(${margin.left},${margin.top})`}
         >

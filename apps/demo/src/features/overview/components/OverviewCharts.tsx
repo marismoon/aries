@@ -30,6 +30,7 @@ import {
   TrendPlot,
   RankingPlot,
   seriesColor,
+  tooltipValue,
 } from "@/shared/charts/BusinessPlots"
 import { demoPeriod } from "@/shared/mocks/period"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
@@ -250,7 +251,7 @@ function StackedChart() {
               rows={billingTypeSeries.map((s, i) => ({
                 label: tl(s.label),
                 color: seriesColor(i),
-                value: `${Number(point[s.id] ?? 0)} ${tl("万")}`,
+                value: tooltipValue(Number(point[s.id] ?? 0), tl("万")),
               }))}
             />
           )}
@@ -345,6 +346,7 @@ function BarChart() {
       }}
     >
       <RankingPlot
+        title={tl("10 月出账")}
         items={topAccounts.map((a) => ({
           label: tl(a.label),
           value: a.amount,

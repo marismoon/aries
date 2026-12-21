@@ -8,6 +8,7 @@ import {
 import { formatCurrency, formatWan } from "@marismoon/ui/lib/format"
 import { useUiText } from "@/lib/i18n/use-ui-text"
 import { issuedTrend } from "@/shared/mocks/overview"
+import { tooltipValue } from "./BusinessPlots"
 
 export function IssuedTrendPlot({ className }: { className: string }) {
   const tl = useUiText()
@@ -54,7 +55,10 @@ export function IssuedTrendPlot({ className }: { className: string }) {
                 {
                   label: tl("出账金额（CNY 万元）"),
                   color: "var(--chart-1)",
-                  value: `¥${formatWan(Number(point.amount ?? 0))} ${tl("万")}`,
+                  value: tooltipValue(
+                    `¥${formatWan(Number(point.amount ?? 0))}`,
+                    tl("万")
+                  ),
                 },
               ]}
             />

@@ -1,5 +1,15 @@
 import { createContext, useContext } from "react"
 
+export const defaultExportFeedback = {
+  empty: "当前页没有可导出的记录",
+  loading: "数据加载完成后可导出",
+  missingName: "请输入文件名",
+  missingColumns: "请至少选择一个导出字段",
+  preparing: "正在生成文件…",
+  started: "已发起下载",
+  failed: "无法生成文件，请重试",
+}
+
 export const defaultTableExportLabels = {
   trigger: "导出",
   title: "表格导出配置",
@@ -19,6 +29,7 @@ export const defaultTableExportLabels = {
  * `UiLabelsProvider`; without a provider the Chinese defaults below apply.
  */
 export interface UiLabels {
+  exportFeedback?: typeof defaultExportFeedback
   tableExport?: typeof defaultTableExportLabels
   close: string
   copy: string

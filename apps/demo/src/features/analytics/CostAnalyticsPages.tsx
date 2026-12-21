@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from "react"
 
 import { AppIcon, SolarReceiptText, SolarSearch } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -316,6 +316,14 @@ function CostAllocationTable() {
                   placeholder={tl("搜索部门、项目或云厂商")}
                 />
               </div>
+              <DataTableFilters
+                active={query.trim() !== ""}
+                clearLabel={tl("清除筛选")}
+                onClear={() => {
+                  setQuery("")
+                  table.firstPage()
+                }}
+              />
               {exportButton}
             </div>
           </div>

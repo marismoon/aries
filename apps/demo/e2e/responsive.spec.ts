@@ -78,7 +78,7 @@ for (const { path, title } of routes) {
         }
         if (width === 320) {
           const visibleFilterValues = await page
-            .locator(".bills-selects [data-slot='select-value']")
+            .locator("[data-slot=table-filters] [data-slot='select-value']")
             .evaluateAll((values) =>
               values.map((value) => value.scrollWidth <= value.clientWidth)
             )

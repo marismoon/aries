@@ -463,12 +463,6 @@
   }
 }
 
-@container (max-width: 32rem) {
-  .settings-audit-table .bills-selects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 /* Apps integration table column widths */
 .settings-apps-table .data-table [data-column="name"] {
   --column-fraction: 0.34;

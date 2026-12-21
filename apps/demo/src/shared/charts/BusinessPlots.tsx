@@ -15,6 +15,10 @@ import {
 
 export const seriesColor = (index: number) => `var(--chart-${(index % 5) + 1})`
 
+export function tooltipValue(value: number | string, unit: string) {
+  return !unit || unit === "%" ? `${value}${unit}` : `${value}\u00a0${unit}`
+}
+
 export function TrendPlot({
   dates,
   labels,
@@ -71,7 +75,7 @@ export function TrendPlot({
             rows={series.map((s, i) => ({
               label: s.label,
               color: seriesColor(i),
-              value: `${s.values[index] ?? 0}${unit}`,
+              value: tooltipValue(s.values[index] ?? 0, unit),
             }))}
           />
         )}
@@ -81,9 +85,11 @@ export function TrendPlot({
 }
 
 export function RankingPlot({
+  title,
   items,
   unit,
 }: {
+  title: string
   items: readonly { label: string; value: number }[]
   unit: string
 }) {
@@ -127,11 +133,12 @@ export function RankingPlot({
           if (!item) return null
           return (
             <TooltipContent
+              title={title}
               rows={[
                 {
                   label: item.label,
                   color: seriesColor(index === 0 ? 0 : 1),
-                  value: `${item.value}${unit}`,
+                  value: tooltipValue(item.value, unit),
                 },
               ]}
             />

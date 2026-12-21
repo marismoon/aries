@@ -4,6 +4,7 @@ import { domAnimation, LazyMotion, MotionConfig } from "motion/react"
 import { ThemeProvider } from "next-themes"
 
 import { TooltipProvider } from "@marismoon/ui/ui/tooltip"
+import { Toaster } from "@marismoon/ui/ui/sonner"
 import { queryClient } from "../shared/query-client"
 
 function ThemeColor() {
@@ -50,6 +51,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <LazyMotion features={domAnimation}>
           <MotionConfig reducedMotion="user">
             <TooltipProvider delayDuration={450}>{children}</TooltipProvider>
+            <Toaster position="top-center" />
           </MotionConfig>
         </LazyMotion>
       </ThemeProvider>
