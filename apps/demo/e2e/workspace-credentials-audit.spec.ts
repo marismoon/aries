@@ -84,11 +84,45 @@ test("只读访客不能通过直达地址管理成员，个人资料显示当�
   await expect(page.getByRole("button", { name: "邀请新成员" })).toHaveCount(0)
   await page.goto("/settings/org/roles")
   await expect(page.getByText("权限不足", { exact: true })).toBeVisible()
+  await expect(
+    page.getByRole("button", { name: "恢复演示管理员权限" })
+  ).toHaveCount(0)
   await page.getByRole("button", { name: "当前账号菜单", exact: true }).click()
   await page.getByRole("button", { name: "个人资料", exact: true }).click()
   await expect(page).toHaveURL(/\/settings\/profile$/)
   await expect(page.getByRole("main")).toContainText("zhouming@aries.example")
   await expect(page.getByRole("main")).toContainText("只读访客")
+})
+
+test("旧版误改角色后只恢复演示管理员权限，保留其他设置", async ({ page }) => {
+  await page.goto("/login?redirect=/settings/org/roles")
+  await page.getByText("zhangmin@aries.example", { exact: true }).click()
+  const roles = page.getByRole("region", { name: "角色目录" })
+  await expect(roles).toBeVisible()
+  await page.evaluate(() => {
+    const key = "aries-demo-workspace-v1"
+    const state = JSON.parse(localStorage.getItem(key)!)
+    const admin = state.members.find(
+      (member: { id: string }) => member.id === "mem-01"
+    )
+    admin.roleId = "role-finance"
+    state.securityPolicy.sessionTimeoutHours = 18
+    localStorage.setItem(key, JSON.stringify(state))
+  })
+  await page.reload()
+  await expect(page.getByText("权限不足", { exact: true })).toBeVisible()
+  await page
+    .getByRole("button", { name: "恢复演示管理员权限" })
+    .click({ timeout: 5000 })
+  await expect(roles).toBeVisible()
+  await page.getByRole("tab", { name: "关联成员" }).click()
+  await expect(
+    page.getByRole("button", { name: "调整 张敏 的角色" })
+  ).toBeDisabled()
+  await page.goto("/settings/security/policy")
+  await expect(
+    page.getByRole("spinbutton", { name: "会话超时时间（小时）" })
+  ).toHaveValue("18")
 })
 
 test("安全策略与采集调度保留显式的零值", async ({ page }) => {

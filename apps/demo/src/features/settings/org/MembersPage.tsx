@@ -775,7 +775,10 @@ export function MembersPage() {
                     {tl("角色")}
                   </FieldLabel>
                   <Select
-                    disabled={!hasWorkspacePermission("org:roles", store)}
+                    disabled={
+                      editingCurrentMember ||
+                      !hasWorkspacePermission("org:roles", store)
+                    }
                     value={editingMember.roleId}
                     onValueChange={(value) => {
                       workspaceActions.updateMember(editingMember.id, {
