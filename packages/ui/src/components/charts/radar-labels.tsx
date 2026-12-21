@@ -1,7 +1,6 @@
 "use client"
 
 import * as m from "motion/react-m"
-import { chartLabelSize } from "./chart-label-size"
 import {
   GRID_ANGLE_LABEL_FADE_S,
   GRID_ANGLE_LABEL_STAGGER_S,
@@ -13,7 +12,10 @@ import { radarCssVars, useRadarStable } from "./radar-context"
 export interface RadarLabelsProps {
   /** Distance from the chart edge. Default: 24 */
   offset?: number
-  /** Label size snaps to 11 or 12px. Default: 11 */
+  /**
+   * @deprecated Retained for compatibility and ignored when rendering.
+   * Dimension names always use --text-caption (12px).
+   */
   fontSize?: number
   /** Enable interactive hover on labels. Default: false */
   interactive?: boolean
@@ -23,7 +25,6 @@ export interface RadarLabelsProps {
 
 export function RadarLabels({
   offset = 24,
-  fontSize,
   interactive = false,
   className = "",
 }: RadarLabelsProps) {
@@ -66,7 +67,7 @@ export function RadarLabels({
                   : ""
               }
               dominantBaseline="middle"
-              fontSize={chartLabelSize(fontSize).css}
+              fontSize="var(--text-caption)"
               fontWeight={500}
               opacity={interactive ? 0.8 : 1}
               style={{ fill: radarCssVars.label }}

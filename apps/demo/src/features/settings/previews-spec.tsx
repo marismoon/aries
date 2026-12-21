@@ -46,6 +46,7 @@ const radii = [
 ]
 
 const type = [
+  // 字号例外：仅样本本身按 11px 原尺寸展示。
   { size: "var(--text-micro)", sample: "11px" },
   { size: "var(--text-caption)", sample: "12px" },
   { size: "var(--text-control)", sample: "13px" },

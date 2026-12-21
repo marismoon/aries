@@ -161,7 +161,8 @@
   :root :is(
     input:not([type="checkbox"], [type="radio"], [type="range"]),
     textarea,
-    select
+    select,
+    [data-slot="input-otp-slot"]
   ) {
     font-size: var(--text-section);
   }

@@ -130,13 +130,16 @@
   font-size: var(--text-title);
 }
 
-/* The corner badge repeats the currency already present in the heading. */
 .bills-totals .settings-kpi-pill {
-  font-size: var(--text-micro);
   font-weight: 400;
 }
 
 @container workspace (64rem < width < 70rem) {
+  /* Keep the currency heading on one line without tightening the count or hover labels. */
+  .bills-totals > :not(:last-child) .settings-kpi-label-row:has(> .settings-kpi-pill) {
+    column-gap: var(--space-1);
+  }
+
   .bills-totals .settings-summary-label {
     font-weight: 400;
   }

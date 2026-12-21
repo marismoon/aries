@@ -1,4 +1,5 @@
-// Checked against authored source, not Tailwind's generated defaults.
+// The 32px input-otp exception is runtime-only. apps/demo/e2e/typography.spec.ts
+// verifies the transparent input separately. Authored 32px stays forbidden.
 const scale = {
   micro: "0.6875rem",
   caption: "0.75rem",
@@ -37,6 +38,13 @@ export function checkTypography(file, text) {
   const carousel =
     file === "apps/demo/src/features/settings/examples/carousel.tsx" &&
     text.includes("字号例外")
+  if (
+    file === "apps/demo/src/features/settings/previews-spec.tsx" &&
+    css.includes("--text-micro") &&
+    !text.includes("字号例外")
+  ) {
+    errors.push(`${file}: document the 11px specimen as a 字号例外`)
+  }
   for (const m of css.matchAll(
     /\b(font-size|font-weight|font)\s*:\s*([^;}\n]+)/g
   )) {

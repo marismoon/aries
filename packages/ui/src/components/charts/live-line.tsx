@@ -305,7 +305,7 @@ export function LiveLine({
             <text
               fill="var(--popover-foreground)"
               fontFamily="SF Mono, Menlo, Monaco, monospace"
-              fontSize="var(--text-micro)"
+              fontSize="var(--text-caption)"
               fontWeight={500}
               x={8}
               y={4}
