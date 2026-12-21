@@ -104,6 +104,19 @@
     outline-color: var(--ring);
   }
 
+  b,
+  strong,
+  th {
+    font-weight: 600;
+  }
+
+  th,
+  small,
+  sub,
+  sup {
+    font-size: var(--text-caption);
+  }
+
   :where(h1, h2, h3) {
     text-wrap: balance;
     scroll-margin-block-start: 1rem;
@@ -141,4 +154,15 @@
 
 @utility financial-number {
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Keep editable text at 16px to prevent focus zoom on mobile browsers. */
+@media (pointer: coarse), (width < 48rem) {
+  :root :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    textarea,
+    select
+  ) {
+    font-size: var(--text-section);
+  }
 }

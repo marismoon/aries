@@ -223,7 +223,7 @@ export function LoginPage() {
               </div>
 
               <div className="grid gap-2 border-t border-(--border-subtle) pt-3">
-                <span className="text-xs font-medium text-muted-foreground">
+                <span className="text-(length:--text-caption) font-medium text-muted-foreground">
                   {tl("演示身份")}
                 </span>
                 <ItemGroup className="gap-2">

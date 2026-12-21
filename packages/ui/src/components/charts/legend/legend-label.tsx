@@ -4,12 +4,12 @@ import { cn } from "cn"
 import { useLegendItem } from "./legend-context"
 
 export interface LegendLabelProps {
-  /** Label class name. Default: "text-sm font-medium" */
+  /** Label class name. Default: "text-(length:--text-micro) font-medium" */
   className?: string
 }
 
 export function LegendLabel({
-  className = "text-sm font-medium",
+  className = "text-(length:--text-micro) font-medium",
 }: LegendLabelProps) {
   const { item } = useLegendItem()
 

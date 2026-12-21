@@ -61,8 +61,8 @@ export function ChartStatFlow({
   formatOptions = defaultChartStatFlowFormat,
   prefix,
   suffix,
-  valueClassName = "text-2xl font-bold",
-  labelClassName = "text-xs",
+  valueClassName = "text-(length:--text-metric) font-semibold",
+  labelClassName = "text-(length:--text-caption)",
   icon,
 }: ChartStatFlowProps) {
   const staticValue = useMemo(

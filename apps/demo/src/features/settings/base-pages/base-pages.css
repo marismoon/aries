@@ -3,7 +3,7 @@
 .base-intro {
   padding-inline: var(--space-1);
   color: var(--muted-foreground);
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
 }
 
 .base-grid {
@@ -72,24 +72,24 @@
 
 .base-brand b {
   display: block;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
 }
 
 .base-brand small {
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 
 .base-heading h1 {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: var(--text-title);
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 
 .base-heading p {
   margin-top: 6px;
   color: var(--muted-foreground);
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   line-height: 1.6;
 }
 
@@ -98,8 +98,9 @@
 }
 
 .base-code {
+  /* 字号例外：异常页状态码是展示数字。 */
   font-size: 2.5rem;
-  font-weight: 760;
+  font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;
 }
@@ -126,7 +127,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.8125rem;
+  font-size: var(--text-control);
 }
 
 .base-tag {
@@ -139,7 +140,7 @@
   padding: 12px 14px;
   border-radius: var(--radius-control);
   background: var(--recess);
-  font-size: 0.8125rem;
+  font-size: var(--text-control);
 }
 
 .base-kv div {
@@ -157,7 +158,7 @@
   display: flex;
   justify-content: space-between;
   gap: 4px;
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
 }
 
 .base-steps li {
@@ -176,7 +177,7 @@
   border-radius: 999px;
   background: var(--muted);
   font-style: normal;
-  font-weight: 640;
+  font-weight: 600;
 }
 
 .base-steps [data-state="current"] {
@@ -218,7 +219,7 @@
   justify-items: center;
   gap: 6px;
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 
 .base-qr-key code,

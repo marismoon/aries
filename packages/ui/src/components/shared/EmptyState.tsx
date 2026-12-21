@@ -28,9 +28,11 @@ export function EmptyState({
       <div className="mb-1 grid size-12 place-items-center rounded-2xl bg-accent text-accent-foreground">
         <AppIcon icon={icon} aria-hidden="true" />
       </div>
-      <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+      <h3 className="text-(length:--text-body) font-semibold text-foreground">
+        {title}
+      </h3>
       {description && (
-        <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+        <p className="max-w-sm text-(length:--text-body) leading-relaxed text-muted-foreground">
           {description}
         </p>
       )}

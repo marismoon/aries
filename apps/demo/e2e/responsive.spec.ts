@@ -103,6 +103,27 @@ for (const { path, title } of routes) {
           return scrollWidth - clientWidth
         })
         expect(overflow, `${colorScheme} 模式页面横向溢出的像素数`).toBe(0)
+        if (path === "/bills" && (width === 390 || width === 1440)) {
+          await expect(
+            page.getByRole("searchbox", { name: "搜索账单" })
+          ).toHaveCSS("font-size", width === 390 ? "16px" : "13px")
+          const totals = page.locator(".bills-totals")
+          const amount = totals.locator(".settings-summary-value").first()
+          await expect(amount).toHaveCSS("font-size", "20px")
+          await expect(
+            totals.locator(".settings-summary-value").last()
+          ).toHaveCSS("font-size", "24px")
+          const textEnd = await amount.evaluate((node) => {
+            const range = document.createRange()
+            range.selectNodeContents(node)
+            return range.getBoundingClientRect().right
+          })
+          const chart = await totals
+            .locator(".settings-kpi-spark")
+            .first()
+            .boundingBox()
+          expect(chart?.x).toBeGreaterThan(textEnd)
+        }
       }
 
       expect(errors, "页面未捕获的 JavaScript 异常").toEqual([])
@@ -245,7 +266,8 @@ for (const [width, height] of [
       name: "月账单",
       exact: true,
     })
-    await expect(billsTitle).toHaveCSS("font-weight", "760")
+    await expect(billsTitle).toHaveCSS("font-size", "20px")
+    await expect(billsTitle).toHaveCSS("font-weight", "600")
     const billsTitleRect = await billsTitle.boundingBox()
     expect(billsTitleRect?.y).toBeCloseTo(titleRect.y, 0)
     const search = page.getByRole("searchbox", { name: "搜索账单" })

@@ -170,9 +170,11 @@ export function InfraInspectionPage() {
             {snapshots.map(({ key, label, counts, total }) => (
               <div key={key} className="grid gap-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <strong className="text-sm">{tl(label)}</strong>
+                  <strong className="text-(length:--text-body)">
+                    {tl(label)}
+                  </strong>
                   <span
-                    className="text-xs text-muted-foreground financial-number"
+                    className="text-(length:--text-caption) text-muted-foreground financial-number"
                     aria-label={bands
                       .map((b, i) => b.label + " " + counts[i])
                       .join(", ")}

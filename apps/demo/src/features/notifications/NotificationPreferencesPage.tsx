@@ -166,7 +166,7 @@ export function NotificationPreferencesPage() {
                 <small>{tl(row.description)}</small>
               </div>
               <div className="basic-row-control flex items-center gap-4">
-                <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                <label className="flex items-center gap-2 text-(length:--text-caption) text-muted-foreground">
                   <span>{tl("站内铃铛")}</span>
                   <Switch
                     checked={Boolean(preferences[row.inAppKey])}
@@ -176,7 +176,7 @@ export function NotificationPreferencesPage() {
                     aria-label={`${tl(row.title)} ${tl("站内铃铛")}`}
                   />
                 </label>
-                <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                <label className="flex items-center gap-2 text-(length:--text-caption) text-muted-foreground">
                   <span>{tl("邮件")}</span>
                   <Switch
                     checked={Boolean(preferences[row.emailKey])}

@@ -494,7 +494,7 @@ export function AuditLogPage() {
                 </section>
                 <section className="bill-drawer-section">
                   <h3>{tl("变更详情")}</h3>
-                  <p className="rounded-(--radius-control) bg-(--recess) p-3 text-xs leading-relaxed text-foreground">
+                  <p className="rounded-(--radius-control) bg-(--recess) p-3 text-(length:--text-caption) leading-relaxed text-foreground">
                     {selectedLog.detail}
                   </p>
                 </section>

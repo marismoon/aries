@@ -25,7 +25,7 @@ function Input({
       data-slot="input"
       data-embedded={embedded || undefined}
       className={cn(
-        "field-control w-full min-w-0 border border-transparent px-3 py-1 text-base file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground md:text-sm",
+        "field-control w-full min-w-0 border border-transparent px-3 py-1 text-(length:--text-control) file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-(length:--text-control) file:font-medium file:text-foreground",
         !embedded && "field-surface",
         controlSizes[controlSize],
         className

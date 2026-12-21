@@ -250,7 +250,7 @@ function ListItem({
     <li {...props}>
       <NavigationMenuLink asChild>
         <Link href={href}>
-          <div className="style-vega:text-sm style-nova:text-sm style-lyra:text-xs style-maia:text-sm style-mira:text-xs style-luma:text-sm flex flex-col gap-1">
+          <div className="style-vega:text-(length:--text-control) style-nova:text-(length:--text-control) style-lyra:text-(length:--text-control) style-maia:text-(length:--text-control) style-mira:text-(length:--text-control) style-luma:text-(length:--text-control) flex flex-col gap-1">
             <div className="style-sera:font-heading style-sera:tracking-wide style-sera:uppercase leading-none font-medium">
               {title}
             </div>

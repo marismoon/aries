@@ -30,7 +30,7 @@
   border-radius: 50%;
   background: var(--accent);
   color: var(--accent-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 
 .aries-todo-row {

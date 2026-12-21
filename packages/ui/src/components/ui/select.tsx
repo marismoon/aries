@@ -61,8 +61,8 @@ function SelectTrigger({
       className={cn(
         "flex w-fit min-w-0 items-center justify-between border px-3 whitespace-nowrap transition-[background-color,border-color,box-shadow] duration-150 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         dense
-          ? "field-surface gap-1 border-transparent py-0 text-xs *:data-[slot=select-value]:font-[630]"
-          : "gap-1.5 border-input bg-(--control) py-2 text-sm hover:border-ring focus-visible:border-ring aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+          ? "field-surface gap-1 border-transparent py-0 text-(length:--text-control) *:data-[slot=select-value]:font-semibold"
+          : "gap-1.5 border-input bg-(--control) py-2 text-(length:--text-control) hover:border-ring focus-visible:border-ring aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
         triggerSizes[size],
         className
       )}
@@ -131,7 +131,10 @@ function SelectLabel({
   return (
     <SelectPrimitive.Label
       data-slot="select-label"
-      className={cn("px-2 py-1 text-xs text-muted-foreground", className)}
+      className={cn(
+        "px-2 py-1 text-(length:--text-caption) text-muted-foreground",
+        className
+      )}
       {...props}
     />
   )
@@ -194,7 +197,7 @@ function SelectItemTooltip({
       ref={tooltip}
       role="tooltip"
       data-slot="select-item-tooltip"
-      className="pointer-events-none fixed z-[60] w-max max-w-[min(18rem,calc(100vw-16px))] rounded-xl bg-foreground px-3 py-1.5 text-xs wrap-anywhere text-background"
+      className="pointer-events-none fixed z-[60] w-max max-w-[min(18rem,calc(100vw-16px))] rounded-xl bg-foreground px-3 py-1.5 text-(length:--text-caption) wrap-anywhere text-background"
     >
       {text}
     </span>,
@@ -250,9 +253,9 @@ function SelectItem({
       data-slot="select-item"
       data-popper={popper || undefined}
       className={cn(
-        "relative w-full cursor-default items-center py-1.5 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "relative w-full cursor-default items-center py-1.5 text-(length:--text-control) outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         popper
-          ? "grid min-h-6 grid-cols-[minmax(0,1fr)_auto] px-2.5 py-0.5 text-[0.8125rem]"
+          ? "grid min-h-6 grid-cols-[minmax(0,1fr)_auto] px-2.5 py-0.5"
           : "flex min-h-7 gap-2 rounded-xl pr-2 pl-2 focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
       )}
@@ -293,7 +296,7 @@ function SelectItem({
         <span
           id={countId}
           data-slot="select-item-count"
-          className="col-start-2 row-start-1 text-right text-xs text-muted-foreground tabular-nums"
+          className="col-start-2 row-start-1 text-right text-(length:--text-caption) text-muted-foreground tabular-nums"
         >
           {count}
         </span>

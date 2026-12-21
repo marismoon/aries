@@ -14,8 +14,8 @@
 
 .workflow-header h2 {
   color: var(--foreground);
-  font-size: 0.9375rem;
-  font-weight: 690;
+  font-size: var(--text-body);
+  font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.015em;
 }
@@ -23,7 +23,7 @@
 .workflow-header p {
   margin-top: 3px;
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 
 .workflow-icon {
@@ -67,12 +67,12 @@
 .attention-count,
 .workflow-link {
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-control);
   white-space: nowrap;
 }
 
 .attention-count {
-  font-weight: 550;
+  font-weight: 500;
 }
 
 .workflow-link {
@@ -208,14 +208,14 @@
 .attention-copy h3,
 .activity-copy h3 {
   color: var(--foreground);
-  font-size: 0.8125rem;
-  font-weight: 640;
+  font-size: var(--text-body);
+  font-weight: 600;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
 .attention-copy h3 {
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -224,7 +224,7 @@
 .activity-copy p {
   margin-top: 2px;
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -234,7 +234,7 @@
   height: 28px;
   padding-inline: 8px;
   color: var(--accent-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-control);
 }
 
 .attention-dialog-context {
@@ -246,7 +246,7 @@
   border-radius: 12px;
   background: var(--muted);
   color: var(--muted-foreground);
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
 }
 
 .activity-card {
@@ -280,8 +280,8 @@
   padding-inline: 8px;
   border-radius: 999px;
   color: var(--muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 620;
+  font-size: var(--text-control);
+  font-weight: 600;
 }
 
 :lang(en) .activity-toolbar [data-slot="tabs-trigger"] {
@@ -335,7 +335,7 @@
   gap: 6px;
   margin-bottom: 5px;
   color: var(--muted-foreground);
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   white-space: nowrap;
 }
 
@@ -372,7 +372,7 @@
   /* One short line above the axis; never beside the chart. */
   line-height: 1.35;
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 
 @container attention (max-width: 29rem) {

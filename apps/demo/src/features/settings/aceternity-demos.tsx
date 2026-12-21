@@ -42,8 +42,12 @@ export function MovingBorderDemo() {
     >
       <div className="ace-moving-border w-full">
         <div className="ace-moving-border-body">
-          <p className="text-[13px] font-medium">采集通道 API 运行正常</p>
-          <p className="text-xs text-muted-foreground">最近同步 2 分钟前</p>
+          <p className="text-(length:--text-control) font-medium">
+            采集通道 API 运行正常
+          </p>
+          <p className="text-(length:--text-caption) text-muted-foreground">
+            最近同步 2 分钟前
+          </p>
         </div>
       </div>
     </Demo>
@@ -85,8 +89,10 @@ export function CardHoverEffectDemo() {
               )}
             </AnimatePresence>
             <div className="relative p-2">
-              <p className="text-[13px] font-semibold">{title}</p>
-              <p className="text-xs text-muted-foreground">{text}</p>
+              <p className="text-(length:--text-body) font-semibold">{title}</p>
+              <p className="text-(length:--text-caption) text-muted-foreground">
+                {text}
+              </p>
             </div>
           </div>
         ))}
@@ -102,7 +108,7 @@ function Words({ text }: { text: string }) {
       initial="hidden"
       animate="show"
       variants={{ show: { transition: { staggerChildren: 0.06 } } }}
-      className="text-[13px] leading-relaxed"
+      className="text-(length:--text-control) leading-relaxed"
     >
       {text.split("").map((char, index) => (
         <m.span
@@ -151,7 +157,7 @@ export function FlipWordsDemo() {
       title="Flip Words 词语翻转"
       usage="AnimatePresence mode=wait，旧词上移模糊退出、新词下方进入"
     >
-      <p className="text-lg font-semibold">
+      <p className="text-(length:--text-section) font-semibold">
         自动化
         <span className="relative ms-1 inline-block min-w-24 text-primary">
           <AnimatePresence mode="wait" initial={false}>
@@ -207,7 +213,7 @@ function PersonTip({ name, index }: { name: string; index: number }) {
             }}
             exit={{ opacity: 0, y: 12, scale: 0.7 }}
             style={{ x: shift, rotate }}
-            className="absolute -top-9 left-1/2 z-10 -translate-x-1/2 rounded-full bg-foreground px-3 py-1 text-xs whitespace-nowrap text-background shadow-(--floating-shadow)"
+            className="absolute -top-9 left-1/2 z-10 -translate-x-1/2 rounded-full bg-foreground px-3 py-1 text-(length:--text-caption) whitespace-nowrap text-background shadow-(--floating-shadow)"
           >
             {name}
           </m.span>
@@ -215,7 +221,7 @@ function PersonTip({ name, index }: { name: string; index: number }) {
       </AnimatePresence>
       <m.span
         whileHover={{ scale: 1.12, zIndex: 5 }}
-        className="grid size-9 place-items-center rounded-full border-2 border-popover bg-(--layout-control) text-xs font-semibold shadow-(--field-shadow)"
+        className="grid size-9 place-items-center rounded-full border-2 border-popover bg-(--layout-control) text-(length:--text-caption) font-semibold shadow-(--field-shadow)"
         style={{ color: `var(--chart-soft-${index + 1})` }}
       >
         {name[0]}
@@ -266,10 +272,10 @@ export function Card3DDemo() {
           style={{ rotateX: srx, rotateY: sry, transformStyle: "preserve-3d" }}
           className="ace-card3d"
         >
-          <p className="[transform:translateZ(20px)] text-xs text-muted-foreground">
+          <p className="[transform:translateZ(20px)] text-(length:--text-caption) text-muted-foreground">
             本期已出账
           </p>
-          <p className="[transform:translateZ(40px)] text-2xl font-semibold">
+          <p className="[transform:translateZ(40px)] text-(length:--text-metric) font-semibold">
             ¥128.64万
           </p>
         </m.div>
@@ -299,8 +305,12 @@ export function GlareCardDemo() {
           )
         }}
       >
-        <p className="relative text-sm font-semibold">企业版订阅</p>
-        <p className="relative text-xs opacity-80">64 个云账号 · 12 位成员</p>
+        <p className="relative text-(length:--text-body) font-semibold">
+          企业版订阅
+        </p>
+        <p className="relative text-(length:--text-caption) opacity-80">
+          64 个云账号 · 12 位成员
+        </p>
       </div>
     </Demo>
   )
@@ -324,8 +334,12 @@ export function InfiniteCardsDemo() {
         <div className="marquee-track" style={{ animationDuration: "22s" }}>
           {[...notices, ...notices].map(([title, note], index) => (
             <div key={index} className="ace-notice" aria-hidden={index >= 4}>
-              <p className="text-[13px] font-medium">{title}</p>
-              <p className="text-xs text-muted-foreground">{note}</p>
+              <p className="text-(length:--text-control) font-medium">
+                {title}
+              </p>
+              <p className="text-(length:--text-caption) text-muted-foreground">
+                {note}
+              </p>
             </div>
           ))}
         </div>
@@ -369,8 +383,10 @@ export function TracingBeamDemo() {
             {timeline.concat(timeline).map(([time, text], index) => (
               <li key={index} className="relative">
                 <span className="absolute -start-[22px] top-1.5 size-2 rounded-full bg-primary" />
-                <p className="text-xs text-muted-foreground">{time}</p>
-                <p className="text-[13px]">{text}</p>
+                <p className="text-(length:--text-caption) text-muted-foreground">
+                  {time}
+                </p>
+                <p className="text-(length:--text-control)">{text}</p>
               </li>
             ))}
           </ol>
@@ -399,7 +415,9 @@ export function MeteorsDemo() {
             }}
           />
         ))}
-        <p className="relative text-[13px] font-medium">暂无待处理告警</p>
+        <p className="relative text-(length:--text-control) font-medium">
+          暂无待处理告警
+        </p>
       </div>
     </Demo>
   )
@@ -440,7 +458,7 @@ export function PlaceholderInputDemo() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25 }}
-              className="pointer-events-none absolute inset-y-0 start-3 flex items-center text-[13px] text-muted-foreground"
+              className="pointer-events-none absolute inset-y-0 start-3 flex items-center text-(length:--text-control) text-muted-foreground"
             >
               {placeholders[index]}
             </m.span>
@@ -473,8 +491,10 @@ export function BentoGridDemo() {
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
             className={`ace-tile ${span}`}
           >
-            <p className="text-xs text-muted-foreground">{label}</p>
-            <p className="text-[15px] font-semibold">{value}</p>
+            <p className="text-(length:--text-caption) text-muted-foreground">
+              {label}
+            </p>
+            <p className="text-(length:--text-body) font-semibold">{value}</p>
           </m.div>
         ))}
       </div>

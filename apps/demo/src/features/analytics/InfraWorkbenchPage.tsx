@@ -76,7 +76,9 @@ function meterColor(value: number) {
 function WorkbenchMeter({ value }: { value: number }) {
   return (
     <div className="analytics-meter">
-      <span className="text-xs font-semibold financial-number">{value}%</span>
+      <span className="text-(length:--text-caption) font-semibold financial-number">
+        {value}%
+      </span>
       <MeterPlot value={value} label={`${value}%`} color={meterColor(value)} />
     </div>
   )
@@ -530,7 +532,7 @@ export function InfraWorkbenchPage() {
                           ? tl("繁忙")
                           : tl("水位预警")}
                   </StatusBadge>
-                  <span className="text-xs text-muted-foreground financial-number">
+                  <span className="text-(length:--text-caption) text-muted-foreground financial-number">
                     {selectedCluster.id}
                   </span>
                 </div>

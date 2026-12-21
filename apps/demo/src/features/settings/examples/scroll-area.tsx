@@ -38,10 +38,12 @@ function ScrollAreaVertical() {
     <Example title="Vertical">
       <ScrollArea className="style-lyra:rounded-none style-maia:rounded-2xl style-luma:rounded-2xl style-sera:rounded-none style-rhea:rounded-2xl mx-auto h-72 w-48 overflow-hidden rounded-md border">
         <div className="p-4">
-          <h4 className="mb-4 text-sm leading-none font-medium">Tags</h4>
+          <h4 className="mb-4 text-(length:--text-body) leading-none font-medium">
+            Tags
+          </h4>
           {tags.map((tag) => (
             <React.Fragment key={tag}>
-              <div className="text-sm">{tag}</div>
+              <div className="text-(length:--text-body)">{tag}</div>
               <Separator className="my-2" />
             </React.Fragment>
           ))}
@@ -67,7 +69,7 @@ function ScrollAreaHorizontal() {
                   height={400}
                 />
               </div>
-              <figcaption className="pt-2 text-xs text-muted-foreground">
+              <figcaption className="pt-2 text-(length:--text-caption) text-muted-foreground">
                 Photo by{" "}
                 <span className="font-semibold text-foreground">
                   {artwork.artist}

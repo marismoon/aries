@@ -533,7 +533,7 @@ export function AlertCenterPage({
                   <StatusBadge tone={statusMeta[detailAlert.status].tone}>
                     {tl(statusMeta[detailAlert.status].label)}
                   </StatusBadge>
-                  <span className="text-xs text-muted-foreground financial-number">
+                  <span className="text-(length:--text-caption) text-muted-foreground financial-number">
                     {detailAlert.id}
                   </span>
                 </div>

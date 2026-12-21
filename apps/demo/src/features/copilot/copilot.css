@@ -19,7 +19,7 @@
   box-shadow: var(--floating-shadow);
   backdrop-filter: blur(26px);
   transform-origin: bottom right;
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
 }
 
 .copilot-panel[data-transparent] {
@@ -62,8 +62,8 @@
 
 .copilot-title {
   flex: none;
-  font-size: 0.9375rem;
-  font-weight: 650;
+  font-size: var(--text-section);
+  font-weight: 600;
   line-height: 1.35;
 }
 
@@ -77,8 +77,8 @@
   padding: 1px 7px;
   background: var(--accent);
   color: var(--accent-foreground);
-  font-size: 0.6875rem;
-  font-weight: 650;
+  font-size: var(--text-caption);
+  font-weight: 600;
 }
 
 .copilot-header-actions {
@@ -126,8 +126,8 @@
 }
 
 .copilot-welcome h3 {
-  font-size: 1rem;
-  font-weight: 650;
+  font-size: var(--text-section);
+  font-weight: 600;
 }
 
 .copilot-welcome p,
@@ -151,7 +151,7 @@
   min-height: 36px;
   justify-content: space-between;
   padding-inline: var(--space-3);
-  font-size: 0.78125rem;
+  font-size: var(--text-control);
   text-align: start;
   white-space: normal;
 }
@@ -172,7 +172,7 @@
   height: 26px;
   border-radius: 999px;
   padding-inline: 10px;
-  font-size: 0.71875rem;
+  font-size: var(--text-control);
 }
 
 .copilot-messages {
@@ -216,7 +216,7 @@
 }
 
 .copilot-reply :is(h3, h4) {
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .copilot-reply ul {
@@ -256,7 +256,7 @@
 }
 
 .copilot-copy-notice {
-  font-size: var(--text-label);
+  font-size: var(--text-caption);
 }
 
 .copilot-composer {
@@ -265,6 +265,7 @@
 }
 
 .copilot-composer textarea {
+  font-size: var(--text-control);
   min-height: 1lh;
   max-height: 110px;
   resize: none;
@@ -301,10 +302,6 @@
   .copilot-copy,
   .copilot-error button {
     min-height: var(--control-size-touch);
-  }
-
-  .copilot-composer textarea {
-    font-size: 1rem;
   }
 }
 

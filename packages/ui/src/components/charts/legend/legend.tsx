@@ -35,7 +35,7 @@ export function Legend({
   hoveredIndex: controlledHoveredIndex,
   onHoverChange,
   title,
-  titleClassName = "text-sm font-semibold",
+  titleClassName = "text-(length:--text-body) font-semibold",
   className = "",
   children,
 }: LegendProps) {

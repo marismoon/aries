@@ -46,7 +46,7 @@ export function ChartLoadingLabel({
       }}
     >
       <ShimmeringText
-        className="text-sm font-medium tracking-normal whitespace-nowrap [--color:var(--muted-foreground)] [--shimmering-color:var(--foreground)]"
+        className="text-(length:--text-body) font-medium tracking-normal whitespace-nowrap [--color:var(--muted-foreground)] [--shimmering-color:var(--foreground)]"
         text={text}
       />
     </m.div>

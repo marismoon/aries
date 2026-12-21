@@ -215,7 +215,7 @@ export function AiInsightsPage() {
                         : tl("待评估")}
                   </StatusBadge>
                 </div>
-                <span className="text-xs text-muted-foreground financial-number">
+                <span className="text-(length:--text-caption) text-muted-foreground financial-number">
                   {tl("置信度")} {item.confidencePct}%
                 </span>
               </div>
@@ -233,7 +233,7 @@ export function AiInsightsPage() {
             </div>
 
             <div className="analytics-insight-foot">
-              <span className="text-xs text-muted-foreground financial-number">
+              <span className="text-(length:--text-caption) text-muted-foreground financial-number">
                 {item.detectedAt}
               </span>
               {item.status === "open" ? (
@@ -268,7 +268,7 @@ export function AiInsightsPage() {
                   </Button>
                 </div>
               ) : (
-                <span className="text-xs text-muted-foreground">
+                <span className="text-(length:--text-caption) text-muted-foreground">
                   {item.status === "adopted" ? tl("已采纳") : tl("已归档")}
                 </span>
               )}

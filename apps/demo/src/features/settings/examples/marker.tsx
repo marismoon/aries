@@ -259,7 +259,7 @@ function MarkerAccordion() {
             </Marker>
           </AccordionTrigger>
           <AccordionContent>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-(length:--text-body) text-muted-foreground">
               The user asked for a list of all the files in the current
               directory. The assistant responded with a list of all the files in
               the current directory.
@@ -297,7 +297,7 @@ function MarkerDrawer() {
               Files read while preparing the response.
             </DrawerDescription>
           </DrawerHeader>
-          <div className="grid gap-3 px-4 text-sm">
+          <div className="grid gap-3 px-4 text-(length:--text-body)">
             <div className="flex items-center justify-between gap-4 rounded-md border px-3 py-2">
               <span className="truncate">app/chat/page.tsx</span>
               <span className="text-muted-foreground">read</span>

@@ -292,7 +292,7 @@ function YAxisTickLabel({
   }, [container, axisId, plotY])
   return (
     <span
-      className="text-xs leading-none whitespace-nowrap text-chart-label financial-number"
+      className="text-(length:--text-micro) leading-none whitespace-nowrap text-chart-label financial-number"
       ref={ref}
       style={{ color, transition: "opacity 0.4s ease-in-out" }}
     >

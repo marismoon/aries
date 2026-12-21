@@ -57,7 +57,7 @@ export interface XAxisProps {
   nearbyLabelColor?: string
   /** `"highlight"`: distance (px) over which nearby labels blend. Default: 80 */
   highlightRadius?: number
-  /** Classes for each label `<span>` (base: `text-chart-label text-xs`). */
+  /** Classes for each label `<span>` (base: `text-chart-label text-(length:--text-micro)`). */
   labelClassName?: string
   /**
    * `"data"` — tick labels snap to data rows so crosshair and tooltip stay aligned (default).
@@ -113,7 +113,7 @@ const XAxisLabel = memo(function XAxisLabel({
     >
       <span
         className={cn(
-          "text-xs leading-none whitespace-nowrap text-chart-label financial-number",
+          "text-(length:--text-micro) leading-none whitespace-nowrap text-chart-label financial-number",
           className
         )}
         style={{

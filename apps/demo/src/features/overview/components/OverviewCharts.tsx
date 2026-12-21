@@ -630,7 +630,7 @@ function GaugeChart() {
             />
           </RingChart>
         </div>
-        <span className="text-xs text-muted-foreground financial-number">
+        <span className="text-(length:--text-caption) text-muted-foreground financial-number">
           {tl("已用 ¥{{used}} 万 / 预算 ¥{{budget}} 万", { used, budget })}
         </span>
       </div>

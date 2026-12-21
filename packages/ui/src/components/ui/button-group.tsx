@@ -50,7 +50,7 @@ function ButtonGroupText({
     <Comp
       data-slot="button-group-text"
       className={cn(
-        "flex h-(--control-size-dense) items-center gap-2 rounded-full border-0 bg-(--field-surface) px-3 text-[0.8125rem] font-medium shadow-(--field-shadow) [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+        "flex h-(--control-size-dense) items-center gap-2 rounded-full border-0 bg-(--field-surface) px-3 text-(length:--text-control) font-medium shadow-(--field-shadow) [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

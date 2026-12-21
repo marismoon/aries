@@ -93,13 +93,13 @@
   align-items: center;
   gap: 6px;
   min-width: 0;
-  font-size: 0.78125rem;
+  font-size: var(--text-caption);
   color: var(--muted-foreground);
 }
 
 .roles-inherit-meta strong {
   color: var(--foreground);
-  font-weight: 620;
+  font-weight: 600;
 }
 
 .roles-detail-scroll {
@@ -118,7 +118,7 @@
   gap: 8px;
   padding-block: 10px 12px;
   border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.78125rem;
+  font-size: var(--text-caption);
   line-height: 1.5;
   color: var(--muted-foreground);
 }
@@ -159,19 +159,19 @@
 }
 
 .roles-section-title h3 {
-  font-size: 0.8125rem;
-  font-weight: 660;
+  font-size: var(--text-section);
+  font-weight: 600;
   color: var(--foreground);
 }
 
 .roles-section-title p {
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   color: var(--muted-foreground);
 }
 
 .roles-section-count {
   flex: none;
-  font-size: 0.71875rem;
+  font-size: var(--text-caption);
   color: var(--muted-foreground);
 }
 
@@ -190,8 +190,8 @@
   padding: 1px 7px;
   background: var(--recess);
   color: var(--muted-foreground);
-  font-size: 0.6875rem;
-  font-weight: 560;
+  font-size: var(--text-caption);
+  font-weight: 500;
 }
 
 /* Assigned members tab: full-bleed .settings-register matching MembersPage */
@@ -319,8 +319,8 @@
   gap: 6px;
   flex: 1 1 auto;
   min-width: 0;
-  font-size: 0.8125rem;
-  font-weight: 630;
+  font-size: var(--text-control);
+  font-weight: 600;
   color: var(--foreground);
   cursor: pointer;
 }
@@ -351,13 +351,13 @@
 }
 
 .roles-perm-tree-leaf-text b {
-  font-size: 0.8125rem;
-  font-weight: 560;
+  font-size: var(--text-control);
+  font-weight: 500;
   color: var(--foreground);
 }
 
 .roles-perm-tree-leaf-text small {
-  font-size: 0.725rem;
+  font-size: var(--text-caption);
   line-height: 1.4;
   color: var(--muted-foreground);
 }
@@ -376,23 +376,23 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   color: var(--muted-foreground);
 }
 
 .roles-perm-dialog-summary strong {
   color: var(--foreground);
-  font-weight: 640;
+  font-weight: 600;
 }
 
 .roles-delta-add {
   color: var(--success);
-  font-weight: 640;
+  font-weight: 600;
 }
 
 .roles-delta-remove {
   color: var(--warning);
-  font-weight: 640;
+  font-weight: 600;
 }
 
 /* Matrix cells use the same shared DataTable chrome as monthly bills. */
@@ -475,7 +475,7 @@
 }
 
 .roles-matrix-role-sub {
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   font-weight: 500;
   color: var(--muted-foreground);
 }

@@ -3,6 +3,7 @@
 import * as m from "motion/react-m"
 import { memo, useCallback } from "react"
 import { cn } from "cn"
+import { chartLabelSize } from "../chart-label-size"
 import {
   defaultHeatmapColorScale,
   type HeatmapLevelStyles,
@@ -44,7 +45,7 @@ export interface HeatmapLegendProps {
   variant?: HeatmapLegendVariant
   /** Gradient bar width in swatch units when `variant="gradient"`. Default: 5 */
   gradientSpan?: number
-  /** Font size in pixels for side labels. */
+  /** Side labels snap to 11 or 12px. */
   fontSize?: number
   /** Additional class name for less/more labels. */
   labelClassName?: string
@@ -135,12 +136,13 @@ export const HeatmapLegend = memo(function HeatmapLegend({
     setHoveredLegendLevel(null)
   }, [isInteractive, setHoveredLegendLevel])
 
-  const labelStyle = fontSize == null ? undefined : { fontSize }
+  const labelStyle =
+    fontSize == null ? undefined : { fontSize: chartLabelSize(fontSize).css }
 
   return (
     <div
       className={cn(
-        "flex w-full items-center gap-1.5 text-xs text-chart-label",
+        "flex w-full items-center gap-1.5 text-(length:--text-micro) text-chart-label",
         align === "start" && "justify-start",
         align === "center" && "justify-center",
         align === "end" && "justify-end",

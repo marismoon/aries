@@ -38,8 +38,8 @@
   height: 28px;
   padding-inline: 12px;
   border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 580;
+  font-size: var(--text-control);
+  font-weight: 600;
   color: var(--muted-foreground);
   background: transparent;
   transition:
@@ -117,8 +117,8 @@
 
 .analytics-insight-title {
   margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 640;
+  font-size: var(--text-body);
+  font-weight: 600;
   line-height: 1.4;
   color: var(--foreground);
   text-wrap: balance;
@@ -126,7 +126,7 @@
 
 .analytics-insight-summary {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
   line-height: 1.5;
   color: var(--muted-foreground);
   text-wrap: pretty;
@@ -136,8 +136,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.78125rem;
-  font-weight: 620;
+  font-size: var(--text-caption);
+  font-weight: 600;
   color: var(--primary);
 }
 

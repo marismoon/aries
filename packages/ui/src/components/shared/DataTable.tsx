@@ -292,7 +292,7 @@ export function DataTable<TData extends RowData>({
             <PaginationContent>
               <PaginationItem>
                 <PaginationPrevious
-                  className="h-7 rounded-full px-2.5 text-xs pointer-coarse:h-10"
+                  className="h-7 rounded-full px-2.5 text-(length:--text-control) pointer-coarse:h-10"
                   disabled={!count || !table.getCanPreviousPage()}
                   onClick={() => table.previousPage()}
                   aria-label={labels.previousPage}
@@ -310,7 +310,7 @@ export function DataTable<TData extends RowData>({
                     <PaginationEllipsis className="size-7 pointer-coarse:size-10" />
                   ) : (
                     <PaginationLink
-                      className="size-7 rounded-full text-xs pointer-coarse:size-10"
+                      className="size-7 rounded-full text-(length:--text-control) pointer-coarse:size-10"
                       isActive={item === pageIndex + 1}
                       aria-label={labels.pageN(item)}
                       onClick={() => table.setPageIndex(item - 1)}
@@ -322,7 +322,7 @@ export function DataTable<TData extends RowData>({
               ))}
               <PaginationItem>
                 <PaginationNext
-                  className="h-7 rounded-full px-2.5 text-xs pointer-coarse:h-10"
+                  className="h-7 rounded-full px-2.5 text-(length:--text-control) pointer-coarse:h-10"
                   disabled={!count || !table.getCanNextPage()}
                   onClick={() => table.nextPage()}
                   aria-label={labels.nextPage}

@@ -79,7 +79,7 @@ function BarXAxisLabel({
               : "var(--chart-label)",
         }}
         className={cn(
-          "text-xs leading-none whitespace-nowrap financial-number",
+          "text-(length:--text-micro) leading-none whitespace-nowrap financial-number",
           !datePillPresent && isHoveredBar ? "font-medium" : "font-normal"
         )}
         initial={{ opacity: 1, color: "var(--chart-label)" }}

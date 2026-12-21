@@ -14,7 +14,7 @@
 [data-slot="select-item"][data-popper][data-state="checked"] {
   background-color: var(--option-selected);
   color: var(--option-foreground);
-  font-weight: 620;
+  font-weight: 600;
 }
 
 [data-slot="select-item"][data-popper][data-state="checked"][data-highlighted] {

@@ -45,7 +45,7 @@ function BarYAxisLabel({
           color: isHovered ? "var(--foreground)" : "var(--chart-label)",
         }}
         className={cn(
-          "truncate text-right text-xs leading-none whitespace-nowrap",
+          "truncate text-right text-(length:--text-micro) leading-none whitespace-nowrap",
           isHovered ? "font-medium" : "font-normal"
         )}
         initial={{

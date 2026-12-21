@@ -35,8 +35,8 @@
   align-items: center;
   gap: 2px;
   color: var(--muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 560;
+  font-size: var(--text-caption);
+  font-weight: 500;
 }
 
 .bill-drawer-amounts {
@@ -48,21 +48,19 @@
 
 .bill-drawer-amounts dt {
   color: var(--label-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 
 .bill-drawer-amounts dd {
   margin: 2px 0 0;
-  font-size: 1.25rem;
-  font-weight: 720;
+  font-size: var(--text-title);
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
 
 .bill-drawer-amounts > div:last-child dd {
   color: var(--muted-foreground);
-  font-size: 1rem;
-  font-weight: 650;
 }
 
 .bill-drawer-section h3 {
@@ -70,19 +68,19 @@
   align-items: baseline;
   gap: var(--space-2);
   margin-bottom: var(--space-1);
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: var(--text-section);
+  font-weight: 600;
 }
 
 .bill-drawer-section h3 span {
   color: var(--muted-foreground);
-  font-size: 0.6875rem;
-  font-weight: 450;
+  font-size: var(--text-caption);
+  font-weight: 400;
 }
 
 .bill-drawer-rows {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--text-control);
 }
 
 .bill-drawer-rows > div {
@@ -101,7 +99,7 @@
   margin: 0;
   overflow-wrap: anywhere;
   text-align: end;
-  font-weight: 560;
+  font-weight: 500;
 }
 
 .bill-drawer-pill {
@@ -110,8 +108,8 @@
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-foreground);
-  font-size: 0.75rem;
-  font-weight: 620;
+  font-size: var(--text-caption);
+  font-weight: 600;
 }
 
 .bill-drawer-stages {
@@ -131,8 +129,8 @@
   padding-inline: var(--space-3);
   border-radius: var(--radius-control);
   background: color-mix(in srgb, var(--muted) 55%, transparent);
-  font-size: 0.8125rem;
-  font-weight: 620;
+  font-size: var(--text-control);
+  font-weight: 600;
 }
 
 .bill-drawer-stage-state {
@@ -140,8 +138,8 @@
   align-items: center;
   gap: var(--space-2);
   color: var(--muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 450;
+  font-size: var(--text-caption);
+  font-weight: 400;
 }
 
 .bill-drawer-chain {
@@ -158,8 +156,8 @@
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-foreground);
-  font-size: 0.75rem;
-  font-weight: 620;
+  font-size: var(--text-caption);
+  font-weight: 600;
 }
 
 .bill-drawer-form {

@@ -21,7 +21,7 @@ export function Demo({
   return (
     <Card className="surface component-card">
       <div className="flex items-center justify-between gap-2">
-        <CardTitle className="text-sm">{title}</CardTitle>
+        <CardTitle className="text-(length:--text-body)">{title}</CardTitle>
         {onReplay && (
           <Button variant="outline" onClick={onReplay}>
             <SolarRefreshCcw data-icon="inline-start" />
@@ -33,7 +33,9 @@ export function Demo({
         <div className="flex min-h-28 min-w-0 flex-wrap items-center gap-3">
           {children}
         </div>
-        <p className="text-xs text-muted-foreground">用法：{usage}</p>
+        <p className="text-(length:--text-caption) text-muted-foreground">
+          用法：{usage}
+        </p>
       </CardContent>
     </Card>
   )

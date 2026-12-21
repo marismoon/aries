@@ -508,7 +508,7 @@ function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
     <Item size="xs" className="w-full p-0">
       <ItemContent className="gap-0 normal-case">
         <ItemTitle className="font-sans">{plan.name}</ItemTitle>
-        <ItemDescription className="text-xs font-normal tracking-normal">
+        <ItemDescription className="text-(length:--text-caption) font-normal tracking-normal">
           {plan.description}
         </ItemDescription>
       </ItemContent>

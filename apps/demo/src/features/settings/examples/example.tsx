@@ -33,7 +33,7 @@ export function Example({
       {...props}
     >
       {title && (
-        <div className="px-1.5 pt-1 text-xs font-medium text-muted-foreground">
+        <div className="px-1.5 pt-1 text-(length:--text-caption) font-medium text-muted-foreground">
           {title}
         </div>
       )}

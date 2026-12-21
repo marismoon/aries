@@ -40,8 +40,8 @@ export function MetricCard({
           className={cn(
             "flex items-center justify-between gap-2",
             compact
-              ? "text-(length:--metric-label-size) leading-(--metric-label-leading) font-(number:--metric-label-weight)"
-              : "min-h-8 text-sm font-medium text-muted-foreground"
+              ? "text-(length:--text-control) leading-(--leading-metric-label) font-semibold"
+              : "min-h-8 text-(length:--text-control) font-medium text-muted-foreground"
           )}
         >
           {label}
@@ -55,12 +55,12 @@ export function MetricCard({
           className={cn(
             "break-words tabular-nums",
             compact
-              ? "mt-1 text-(length:--metric-value-size) leading-(--metric-value-leading) font-(number:--metric-value-weight) tracking-(--metric-value-tracking)"
+              ? "mt-1 text-(length:--text-metric) leading-(--leading-metric) font-semibold tracking-(--tracking-metric)"
               : "mt-2 leading-tight font-semibold tracking-tight",
             !compact &&
               (featured
-                ? "text-3xl sm:text-4xl"
-                : "text-[clamp(1.35rem,2.1vw,1.85rem)]")
+                ? "text-(length:--text-metric)"
+                : "text-(length:--text-title) lg:text-(length:--text-metric)")
           )}
         >
           {value}
@@ -69,8 +69,8 @@ export function MetricCard({
           <dd
             className={cn(
               compact
-                ? "mt-1 text-(length:--metric-note-size) leading-(--metric-note-leading)"
-                : "mt-1.5 text-xs",
+                ? "mt-1 text-(length:--text-caption) leading-(--leading-metric-note)"
+                : "mt-1.5 text-(length:--text-caption)",
               compact && featured
                 ? "text-(--hero-muted)"
                 : "text-muted-foreground"

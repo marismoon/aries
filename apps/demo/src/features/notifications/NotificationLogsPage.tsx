@@ -461,7 +461,7 @@ export function NotificationLogsPage() {
                   <StatusBadge tone={statusMeta[detailLog.status].tone}>
                     {tl(statusMeta[detailLog.status].label)}
                   </StatusBadge>
-                  <span className="text-xs text-muted-foreground financial-number">
+                  <span className="text-(length:--text-caption) text-muted-foreground financial-number">
                     {detailLog.id}
                   </span>
                 </div>
