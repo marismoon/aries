@@ -39,8 +39,10 @@ import {
 import { useUiText } from "@/lib/i18n/use-ui-text"
 import { ShellLabelsBridge } from "@/lib/i18n/ShellLabelsBridge"
 import {
+  canRestoreDemoAdmin,
   hasWorkspacePermission,
   useWorkspaceStore,
+  workspaceActions,
 } from "@/shared/mocks/workspace-store"
 import { useWorkspaceNavigation } from "./use-workspace-navigation"
 import { workspacePages } from "./workspace-pages"
@@ -169,9 +171,19 @@ export function DemoShell() {
           {allowed ? (
             <Outlet />
           ) : (
-            <p role="status" className="p-6">
-              {tl("权限不足")}
-            </p>
+            <div className="grid content-start gap-3 p-6">
+              <p role="status">{tl("权限不足")}</p>
+              {canRestoreDemoAdmin(store) && (
+                <Button
+                  type="button"
+                  size="default"
+                  className="w-fit"
+                  onClick={() => workspaceActions.restoreDemoAdmin()}
+                >
+                  {tl("恢复演示管理员权限")}
+                </Button>
+              )}
+            </div>
           )}
         </AppShell>
       </ShellLabelsBridge>

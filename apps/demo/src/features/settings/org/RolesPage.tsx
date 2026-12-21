@@ -624,8 +624,10 @@ export function RolesPage() {
 
   const assignableMembers = useMemo(() => {
     if (!selectedRole || selectedRole.disabled) return []
-    return store.members.filter((m) => m.roleId !== selectedRole.id)
-  }, [selectedRole, store.members])
+    return store.members.filter(
+      (m) => m.roleId !== selectedRole.id && m.id !== store.session?.memberId
+    )
+  }, [selectedRole, store.members, store.session?.memberId])
 
   const hasMemberFilters =
     memberQuery.trim() !== "" || memberStatusFilter !== "all"
@@ -731,6 +733,7 @@ export function RolesPage() {
                     name: tl(row.original.name),
                   })}
                   title={tl("调整角色")}
+                  disabled={row.original.id === store.session?.memberId}
                 >
                   <AppIcon icon={SolarPen} size={16} />
                 </Button>
@@ -755,7 +758,7 @@ export function RolesPage() {
           ),
         }),
       ]),
-    [deptNameById, store.roles, tl]
+    [deptNameById, store.roles, store.session?.memberId, tl]
   )
 
   const membersTable = useDataTable({

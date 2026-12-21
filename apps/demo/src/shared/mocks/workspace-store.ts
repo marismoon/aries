@@ -22,6 +22,7 @@ import { isDemoPassword } from "./demo-password"
 
 const storageKey = "aries-demo-workspace-v1"
 const changeEvent = "aries-demo-workspace-change"
+const demoAdminId = "mem-01"
 
 export interface PermissionItemMeta {
   id: string
@@ -146,14 +147,14 @@ function createInitialState(): WorkspaceStoreState {
   return {
     session: {
       sessionId: "SES-20261125-01",
-      memberId: "mem-01",
+      memberId: demoAdminId,
       signedInAt: "2026-11-25 08:42",
       authMethod: "password+2fa",
       ip: "10.24.18.92",
     },
     members: [
       {
-        id: "mem-01",
+        id: demoAdminId,
         name: "张敏",
         initials: "张敏",
         email: "zhangmin@aries.example",
@@ -726,6 +727,19 @@ export function getUnlockedMemberId(state = loadState()) {
   return state.session?.locked ? null : (getCurrentMember(state)?.id ?? null)
 }
 
+// Older demos allowed the last administrator to reassign their own role.
+export function canRestoreDemoAdmin(state: WorkspaceStoreState) {
+  const member = getCurrentMember(state)
+  return (
+    member?.id === demoAdminId &&
+    member.status === "active" &&
+    !state.session?.locked &&
+    !state.members.some(
+      (m) => m.roleId === "role-admin" && m.status === "active"
+    )
+  )
+}
+
 type AuditEntry = Pick<
   AuditLog,
   "module" | "action" | "target" | "targetParams"
@@ -909,6 +923,28 @@ export const workspaceActions = {
     commitState(createInitialState())
   },
 
+  restoreDemoAdmin() {
+    const current = loadState()
+    const member = getCurrentMember(current)
+    if (!member || !canRestoreDemoAdmin(current)) return false
+    update(
+      (state) => ({
+        ...state,
+        members: state.members.map((m) =>
+          m.id === demoAdminId ? { ...m, roleId: "role-admin" } : m
+        ),
+      }),
+      {
+        module: "组织权限",
+        action: "更新成员属性",
+        target: "{{name}} ({{email}})",
+        targetParams: { name: member.name, email: member.email },
+        detail: "恢复演示管理员权限",
+      }
+    )
+    return true
+  },
+
   recordBasicInfoSave(sectionTitle: string) {
     if (!hasWorkspacePermission("system:config")) return
     update(
@@ -997,9 +1033,10 @@ export const workspaceActions = {
     )
       return false
     if (
-      patch.roleId &&
+      patch.roleId !== undefined &&
       patch.roleId !== target.roleId &&
-      (!hasWorkspacePermission("org:roles", current) ||
+      (current.session?.memberId === memberId ||
+        !hasWorkspacePermission("org:roles", current) ||
         !current.roles.some(
           (role) => role.id === patch.roleId && !role.disabled
         ))
@@ -1075,6 +1112,7 @@ export const workspaceActions = {
     if (!role || role.disabled) return 0
 
     const requested = new Set(memberIds)
+    if (current.session) requested.delete(current.session.memberId)
     const members = current.members.filter(
       (member) => requested.has(member.id) && member.roleId !== roleId
     )
