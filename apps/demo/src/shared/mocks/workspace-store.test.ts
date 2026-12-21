@@ -27,6 +27,7 @@ it("规范化邮箱后拒绝重复邀请，不改动成员、审计记录或登�
 })
 
 it("只读访客不能写入受保护的工作区数据或审计记录", () => {
+  workspaceActions.resetDemoData()
   workspaceActions.signIn({ memberId: "mem-04" })
   try {
     const key = "aries-demo-workspace-v1"
@@ -47,9 +48,29 @@ it("只读访客不能写入受保护的工作区数据或审计记录", () => {
     )
     workspaceActions.updateRolePermissions("role-viewer", ["org:roles"])
     workspaceActions.saveSecurityPolicy({ passwordRotateDays: 1 }, "测试")
-    workspaceActions.resetDemoData()
     expect(localStorage.getItem(key)).toBe(before)
   } finally {
+    workspaceActions.resetDemoData()
     workspaceActions.signIn({ memberId: "mem-01" })
+  }
+})
+
+it("不能通过成员管理移除当前账号的角色权限", () => {
+  workspaceActions.resetDemoData()
+  try {
+    expect(
+      workspaceActions.updateMember("mem-01", { roleId: "role-finance" })
+    ).toBe(false)
+    expect(
+      workspaceActions.assignMembersToRole(["mem-01"], "role-finance")
+    ).toBe(0)
+    const state = workspaceStoreSchema.parse(
+      JSON.parse(localStorage.getItem("aries-demo-workspace-v1") ?? "")
+    )
+    expect(state.members.find(({ id }) => id === "mem-01")?.roleId).toBe(
+      "role-admin"
+    )
+  } finally {
+    workspaceActions.resetDemoData()
   }
 })

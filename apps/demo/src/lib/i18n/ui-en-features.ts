@@ -1071,6 +1071,7 @@ export const uiEnFeatures: Record<string, string> = {
   已解决: "Resolved",
   已退出登录: "Signed out",
   已重置本地演示数据: "Local demo data reset",
+  恢复演示数据: "Restore demo data",
   "应用标识 / App ID": "App identifier / App ID",
   "建议不少于 10 位字符": "At least 10 characters recommended",
   当前账号菜单: "Current account menu",

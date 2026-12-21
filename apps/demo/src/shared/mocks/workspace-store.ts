@@ -905,7 +905,6 @@ export const workspaceActions = {
   },
 
   resetDemoData() {
-    if (!hasWorkspacePermission("org:roles")) return
     commitState(createInitialState())
   },
 
@@ -996,6 +995,7 @@ export const workspaceActions = {
       (patch.status === "disabled" && current.session?.memberId === memberId)
     )
       return false
+    if (patch.roleId && current.session?.memberId === memberId) return false
     if (
       patch.roleId &&
       patch.roleId !== target.roleId &&
@@ -1075,6 +1075,9 @@ export const workspaceActions = {
     if (!role || role.disabled) return 0
 
     const requested = new Set(memberIds)
+    if (current.session?.memberId && requested.has(current.session.memberId)) {
+      return 0
+    }
     const members = current.members.filter(
       (member) => requested.has(member.id) && member.roleId !== roleId
     )
