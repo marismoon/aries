@@ -46,12 +46,14 @@ const radii = [
 ]
 
 const type = [
-  { size: "0.6875rem", sample: "11 · 徽标与图表标注" },
-  { size: "0.75rem", sample: "12 · 标签、表头、辅助说明" },
-  { size: "0.8125rem", sample: "13 · 控件与表格正文" },
-  { size: "0.875rem", sample: "14 · 正文、菜单项" },
-  { size: "0.9375rem", sample: "15 · 卡片标题" },
-  { size: "1.25rem", sample: "20 · 页面标题" },
+  // 字号例外：仅样本本身按 11px 原尺寸展示。
+  { size: "var(--text-micro)", sample: "11px" },
+  { size: "var(--text-caption)", sample: "12px" },
+  { size: "var(--text-control)", sample: "13px" },
+  { size: "var(--text-body)", sample: "14px" },
+  { size: "var(--text-section)", sample: "16px" },
+  { size: "var(--text-title)", sample: "20px" },
+  { size: "var(--text-metric)", sample: "24px" },
 ]
 
 const swatches = [
@@ -149,7 +151,7 @@ export const specPreviews: PreviewItem[] = [
   {
     id: "spec-type",
     title: "字号",
-    description: "界面只使用这六档",
+    description: "11 / 12 / 13 / 14 / 16 / 20 / 24 px",
     stack: true,
     node: (
       <div className="spec-rows">

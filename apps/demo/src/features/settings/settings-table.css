@@ -72,8 +72,8 @@
 }
 
 .settings-kpi-period {
-  font-size: 0.6875rem;
-  font-weight: 560;
+  font-size: var(--text-caption);
+  font-weight: 500;
   color: var(--muted-foreground);
   white-space: nowrap;
 }
@@ -83,7 +83,7 @@
   align-items: center;
   border-radius: 9999px;
   padding: 2px 8px;
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   font-weight: 600;
   line-height: 1.3;
   white-space: nowrap;
@@ -123,6 +123,26 @@
   align-items: center;
   min-height: auto;
   gap: var(--space-3);
+}
+
+/* Currency totals share their row with a chart. The last card is a count. */
+.bills-totals > :not(:last-child) .settings-summary-value {
+  font-size: var(--text-title);
+}
+
+.bills-totals .settings-kpi-pill {
+  font-weight: 400;
+}
+
+@container workspace (64rem < width < 70rem) {
+  /* Keep the currency heading on one line without tightening the count or hover labels. */
+  .bills-totals > :not(:last-child) .settings-kpi-label-row:has(> .settings-kpi-pill) {
+    column-gap: var(--space-1);
+  }
+
+  .bills-totals .settings-summary-label {
+    font-weight: 400;
+  }
 }
 
 @media (max-width: 700px) {
@@ -182,9 +202,9 @@
 
 .settings-summary-label {
   color: var(--muted-foreground);
-  font-size: var(--metric-label-size);
-  font-weight: var(--metric-label-weight);
-  line-height: var(--metric-label-leading);
+  font-size: var(--text-control);
+  font-weight: 600;
+  line-height: var(--leading-metric-label);
 }
 
 .hero-surface .settings-summary-label {
@@ -194,17 +214,17 @@
 .settings-summary-value {
   margin-top: 4px;
   color: var(--foreground);
-  font-size: var(--metric-value-size);
-  font-weight: var(--metric-value-weight);
-  line-height: var(--metric-value-leading);
-  letter-spacing: var(--metric-value-tracking);
+  font-size: var(--text-metric);
+  font-weight: 600;
+  line-height: var(--leading-metric);
+  letter-spacing: var(--tracking-metric);
 }
 
 .settings-summary-note {
   margin-top: 4px;
   color: var(--muted-foreground);
-  font-size: var(--metric-note-size);
-  line-height: var(--metric-note-leading);
+  font-size: var(--text-caption);
+  line-height: var(--leading-metric-note);
 }
 
 .hero-surface .settings-summary-note {
@@ -236,7 +256,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
-  font-size: 0.71875rem;
+  font-size: var(--text-micro);
   color: var(--muted-foreground);
 }
 
@@ -252,7 +272,7 @@
 
 .settings-seg-legend strong {
   color: var(--foreground);
-  font-weight: 640;
+  font-weight: 600;
 }
 
 .settings-seg-dot {
@@ -286,8 +306,8 @@
 
 .settings-ring-text {
   fill: var(--foreground);
-  font-size: 0.6875rem;
-  font-weight: 680;
+  font-size: var(--text-caption);
+  font-weight: 600;
 }
 
 /* Mini horizontal distribution bars */
@@ -301,7 +321,7 @@
   grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr) 1.5rem;
   align-items: center;
   gap: 8px;
-  font-size: 0.71875rem;
+  font-size: var(--text-caption);
 }
 
 .settings-mini-bar-label {
@@ -328,7 +348,7 @@
 .settings-mini-bar-value {
   text-align: end;
   color: var(--foreground);
-  font-weight: 620;
+  font-weight: 600;
 }
 
 .settings-register {
@@ -440,12 +460,6 @@
   .settings-register[data-slot="card"] {
     /* Keep room for rows below the filters and export control in stacked cards. */
     --data-table-min-height: initial;
-  }
-}
-
-@container (max-width: 32rem) {
-  .settings-audit-table .bills-selects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

@@ -114,7 +114,7 @@ async function expectLeafSpacing(tree: Locator) {
   expect(rows.length).toBeGreaterThan(1)
   for (const [index, row] of rows.entries()) {
     expect(row.height).toBe(28)
-    expect(row.fontSize).toBe("12px")
+    expect(row.fontSize).toBe("13px")
     expect(Math.abs(row.branchOffset)).toBeLessThanOrEqual(0.5)
     if (row.badgeOffset !== null) {
       expect(Math.abs(row.badgeOffset)).toBeLessThanOrEqual(0.5)
@@ -441,7 +441,7 @@ test("浏览器前进、后退和刷新会恢复真实路由所属的导航状�
   const supplier = directory.getByRole("button", { name: /Cloudflare/ })
   await expect(suppliers).toHaveAttribute("aria-expanded", "true")
   await expect(suppliers).toHaveCSS("height", "32px")
-  await expect(suppliers).toHaveCSS("font-size", "13.5px")
+  await expect(suppliers).toHaveCSS("font-size", "13px")
   await expect(supplier).toBeDisabled()
   await expect(bills).toHaveCSS("border-radius", "9999px")
   await expect(bills).toHaveCSS("height", "28px")

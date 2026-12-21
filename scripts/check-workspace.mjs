@@ -3,6 +3,7 @@ import { existsSync, globSync, readFileSync } from "node:fs"
 import { join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
 import ts from "typescript"
+import { checkTypography } from "./check-typography.mjs"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
 const publishable = new Set([
@@ -105,6 +106,13 @@ for (const file of files) {
   const path = join(root, file)
   if (!existsSync(path)) continue
   const text = readFileSync(path, "utf8")
+  if (
+    /^(?:apps\/[^/]+|templates\/starter|packages\/(?:ui|shell))\/src\//.test(
+      file
+    )
+  ) {
+    errors.push(...checkTypography(file, text))
+  }
   // The Aceternity-style demos stay in apps/demo; their licence does not allow
   // redistributing them as templates or package source.
   if (
@@ -136,6 +144,6 @@ if (errors.length) {
   process.exitCode = 1
 } else {
   console.log(
-    "Workspace packages, starter configuration, public imports, demo-only examples and app layout guards passed."
+    "Workspace packages, typography, starter configuration, public imports, demo-only examples and app layout guards passed."
   )
 }

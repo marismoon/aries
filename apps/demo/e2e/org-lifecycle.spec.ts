@@ -50,6 +50,7 @@ test("已停用的角色无法添加成员，自定义角色可确认删除", as
   await page.getByRole("tab", { name: "关联成员" }).click()
   const add = page.getByRole("button", { name: "添加", exact: true })
   await expect(add).toBeDisabled()
+  await expect(add).toHaveAccessibleDescription("角色已停用，启用后可添加成员")
   await page.reload()
   await tree.getByRole("button", { name: /^超级管理员 \(副本\)/ }).click()
   await expect(

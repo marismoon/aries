@@ -78,7 +78,7 @@ function CardContentEdgeToEdge() {
           </CardDescription>
         </CardHeader>
         <CardContent className="-mb-(--card-spacing) px-0">
-          <div className="max-h-48 space-y-4 overflow-y-scroll border-t bg-muted/50 px-(--card-spacing) py-4 text-sm leading-relaxed">
+          <div className="max-h-48 space-y-4 overflow-y-scroll border-t bg-muted/50 px-(--card-spacing) py-4 text-(length:--text-body) leading-relaxed">
             <p>
               These terms govern your use of the workspace, including access to
               shared documents, project files, and collaboration tools.
@@ -142,7 +142,7 @@ function CardCustomSpacing() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="style-lyra:rounded-none style-sera:rounded-none grid gap-2 rounded-lg bg-muted/50 p-3 text-sm">
+            <div className="style-lyra:rounded-none style-sera:rounded-none grid gap-2 rounded-lg bg-muted/50 p-3 text-(length:--text-body)">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-muted-foreground">Checks passed</span>
                 <span className="font-medium">24 / 26</span>

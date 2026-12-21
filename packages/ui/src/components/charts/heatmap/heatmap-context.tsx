@@ -192,7 +192,9 @@ export function HeatmapInteractionBoundary({
   return (
     <div
       className={cn("size-full min-h-0 min-w-0", className)}
-      onPointerLeave={clearInteraction}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "touch") clearInteraction()
+      }}
     >
       {children}
     </div>

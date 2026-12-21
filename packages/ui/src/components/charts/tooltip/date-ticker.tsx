@@ -361,7 +361,7 @@ const DateTickerCompact = memo(function DateTickerCompact({
           style={{ x: "-50%" }}
         >
           <span
-            className="text-xs font-medium whitespace-nowrap financial-number"
+            className="text-(length:--text-caption) font-medium whitespace-nowrap financial-number"
             data-ticker-item
             ref={labelRef}
           >
@@ -466,7 +466,7 @@ const DateTickerInner = memo(function DateTickerInner({
                   data-ticker-item
                   key={segment.key}
                 >
-                  <span className="text-xs font-medium whitespace-nowrap financial-number">
+                  <span className="text-(length:--text-caption) font-medium whitespace-nowrap financial-number">
                     {segment.value}
                   </span>
                 </div>
@@ -490,7 +490,7 @@ const DateTickerInner = memo(function DateTickerInner({
                   data-ticker-item
                   key={segment.key}
                 >
-                  <span className="text-xs font-medium whitespace-nowrap financial-number">
+                  <span className="text-(length:--text-caption) font-medium whitespace-nowrap financial-number">
                     {segment.value}
                   </span>
                 </div>

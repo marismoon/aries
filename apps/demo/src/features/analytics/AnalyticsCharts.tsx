@@ -79,6 +79,7 @@ export function AnalyticsBarCard({
       </header>
       <div className="chart-plot" role="img" aria-label={title}>
         <RankingPlot
+          title={title}
           items={items.map((item) => ({ ...item, label: tl(item.label) }))}
           unit={unit}
         />

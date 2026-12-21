@@ -19,7 +19,9 @@ function LoadMeter({ value }: { value: number }) {
   const tone = value >= 85 ? "danger" : value >= 75 ? "warning" : undefined
   return (
     <div className="analytics-meter">
-      <span className="text-xs font-semibold financial-number">{value}%</span>
+      <span className="text-(length:--text-caption) font-semibold financial-number">
+        {value}%
+      </span>
       <MeterPlot
         value={value}
         label={`${value}%`}

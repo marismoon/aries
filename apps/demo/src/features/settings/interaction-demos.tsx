@@ -45,8 +45,10 @@ export function GlowingEffectDemo() {
               )
             }}
           >
-            <p className="relative text-[13px] font-semibold">{name}</p>
-            <p className="relative text-xs text-muted-foreground">
+            <p className="relative text-(length:--text-body) font-semibold">
+              {name}
+            </p>
+            <p className="relative text-(length:--text-caption) text-muted-foreground">
               移动鼠标查看边缘微光
             </p>
           </div>
@@ -157,7 +159,7 @@ export function FileUploadDemo() {
                 exit={{ opacity: 0, height: 0 }}
                 className="motion-bleed"
               >
-                <span className="flex items-center justify-between rounded-full bg-(--field-surface) px-3 py-1 text-xs shadow-(--field-shadow)">
+                <span className="flex items-center justify-between rounded-full bg-(--field-surface) px-3 py-1 text-(length:--text-caption) shadow-(--field-shadow)">
                   {name}
                   <button
                     type="button"
@@ -215,10 +217,10 @@ export function MultiStepLoaderDemo() {
                 x: active ? 4 : 0,
               }}
               transition={spring}
-              className="flex items-center gap-2 text-[13px]"
+              className="flex items-center gap-2 text-(length:--text-control)"
             >
               <span
-                className="grid size-5 place-items-center rounded-full text-[10px]"
+                className="grid size-5 place-items-center rounded-full text-(length:--text-caption)"
                 data-state={done ? "done" : active ? "active" : "todo"}
                 style={{
                   background: done ? "var(--chart-soft-2)" : "var(--recess)",
@@ -320,7 +322,7 @@ export function RowReorderDemo() {
                 transition={{ duration: 0.2 }}
                 className="motion-bleed"
               >
-                <div className="flex items-center justify-between rounded-full bg-(--field-surface) px-3 py-1.5 text-[13px] shadow-(--field-shadow)">
+                <div className="flex items-center justify-between rounded-full bg-(--field-surface) px-3 py-1.5 text-(length:--text-control) shadow-(--field-shadow)">
                   BL-2610-{String(id).padStart(2, "0")}
                   <button
                     type="button"
@@ -371,8 +373,10 @@ export function SlideOverDemo() {
                 exit={{ x: "110%" }}
                 transition={{ type: "spring", stiffness: 340, damping: 34 }}
               >
-                <p className="text-[13px] font-semibold">BL-2610-01</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-(length:--text-body) font-semibold">
+                  BL-2610-01
+                </p>
+                <p className="text-(length:--text-caption) text-muted-foreground">
                   阿里云 · 生产账号
                 </p>
                 <Button
@@ -408,7 +412,7 @@ export function StatusPulseDemo() {
         {items.map(([label, tone]) => (
           <li
             key={label}
-            className="inline-flex items-center gap-2 rounded-full bg-(--field-surface) px-3 py-1 text-xs shadow-(--field-shadow)"
+            className="inline-flex items-center gap-2 rounded-full bg-(--field-surface) px-3 py-1 text-(length:--text-caption) shadow-(--field-shadow)"
           >
             <span
               className="status-dot"
@@ -440,7 +444,7 @@ export function SidebarCollapseDemo() {
           {items.map((label, index) => (
             <span
               key={label}
-              className="flex h-8 items-center gap-2 rounded-full bg-(--field-surface) ps-2 text-xs shadow-(--field-shadow)"
+              className="flex h-8 items-center gap-2 rounded-full bg-(--field-surface) ps-2 text-(length:--text-caption) shadow-(--field-shadow)"
             >
               <span
                 className="size-4 shrink-0 rounded-full"
@@ -502,7 +506,7 @@ export function VanishInputDemo() {
                 initial={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 animate={{ opacity: 0, y: -14, filter: "blur(8px)" }}
                 transition={{ duration: 0.6 }}
-                className="pointer-events-none absolute inset-y-0 start-3 flex items-center text-[13px]"
+                className="pointer-events-none absolute inset-y-0 start-3 flex items-center text-(length:--text-control)"
               >
                 {sent}
               </m.span>

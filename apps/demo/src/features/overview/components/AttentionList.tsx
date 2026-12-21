@@ -245,7 +245,7 @@ export function AttentionList({
               <DialogHeader className="pr-8">
                 <DialogTitle>{tl.parts(selected.title)}</DialogTitle>
                 <DialogDescription>{tl(selected.details)}</DialogDescription>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-(length:--text-caption) text-muted-foreground">
                   {tl("处理结果在本次演示会话内保留。月账单展示原始采集快照。")}
                 </p>
               </DialogHeader>

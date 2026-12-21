@@ -106,7 +106,7 @@ export function SkeletonDemo() {
                   <span className="aries-avatar" aria-hidden="true">
                     {row.slice(0, 1)}
                   </span>
-                  <span className="text-[13px]">{row}</span>
+                  <span className="text-(length:--text-control)">{row}</span>
                 </m.div>
               ))}
         </div>
@@ -124,13 +124,15 @@ export function ProgressDemo() {
     >
       <div className="grid w-full gap-3">
         <div className="grid gap-1.5">
-          <span className="text-xs text-muted-foreground">
+          <span className="text-(length:--text-caption) text-muted-foreground">
             采集进度 {value}%
           </span>
           <Progress value={value} aria-label="采集进度" />
         </div>
         <div className="grid gap-1.5">
-          <span className="text-xs text-muted-foreground">正在解析账单…</span>
+          <span className="text-(length:--text-caption) text-muted-foreground">
+            正在解析账单…
+          </span>
           <Progress value={null} aria-label="正在解析账单" />
         </div>
         <div className="flex gap-2">
@@ -189,7 +191,9 @@ export function TodoListDemo() {
                 transition={contentEntry.transition}
                 exit={rowExit}
               >
-                <span className="text-[13px]">{todo.title}</span>
+                <span className="text-(length:--text-control)">
+                  {todo.title}
+                </span>
                 <Button
                   variant="outline"
                   size="xs"
@@ -257,12 +261,12 @@ export function CommandFilterDemo() {
             <ul className="aries-command-results">
               {matches.map((item) => (
                 <li key={item} className="aries-list-row">
-                  <span className="text-[13px]">{item}</span>
+                  <span className="text-(length:--text-control)">{item}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="aries-command-empty text-xs text-muted-foreground">
+            <p className="aries-command-empty text-(length:--text-caption) text-muted-foreground">
               没有匹配的页面
             </p>
           )}
@@ -347,7 +351,7 @@ export function ThemeRevealDemo() {
       usage="ThemeSwitcher：View Transitions 从按钮中心圆形揭示新主题（460ms）；不支持或减弱动效时直接切换。Shift+点击跟随系统"
     >
       <ThemeSwitcher />
-      <span className="text-xs text-muted-foreground">
+      <span className="text-(length:--text-caption) text-muted-foreground">
         点击左侧按钮，观察整页从按钮处展开
       </span>
     </Demo>
@@ -415,13 +419,13 @@ export function TabGlideDemo() {
           <TabsTrigger value="quarter">本季</TabsTrigger>
           <TabsTrigger value="year">本年度</TabsTrigger>
         </TabsList>
-        <TabsContent value="month" className="text-[13px]">
+        <TabsContent value="month" className="text-(length:--text-control)">
           本月已出账 ¥128.6 万
         </TabsContent>
-        <TabsContent value="quarter" className="text-[13px]">
+        <TabsContent value="quarter" className="text-(length:--text-control)">
           本季已出账 ¥372.4 万
         </TabsContent>
-        <TabsContent value="year" className="text-[13px]">
+        <TabsContent value="year" className="text-(length:--text-control)">
           本年度已出账 ¥1,097 万
         </TabsContent>
       </Tabs>

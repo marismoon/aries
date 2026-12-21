@@ -152,7 +152,7 @@ export function RadarGrid({
             <text
               dominantBaseline="middle"
               fill={radarCssVars.foregroundMuted}
-              fontSize={9}
+              fontSize="var(--text-micro)"
               textAnchor="start"
               x={4}
               y={-((i + 1) * radius) / levels}

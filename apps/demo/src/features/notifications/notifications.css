@@ -89,20 +89,20 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.78125rem;
-  font-weight: 630;
+  font-size: var(--text-body);
+  font-weight: 600;
   color: var(--primary);
 }
 
 .alert-ai-box p {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
   line-height: 1.5;
   color: var(--foreground);
 }
 
 .alert-ai-box small {
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   line-height: 1.45;
   color: var(--muted-foreground);
 }
@@ -148,13 +148,13 @@
 }
 
 .oncall-shift-meta strong {
-  font-size: 0.875rem;
-  font-weight: 620;
+  font-size: var(--text-body);
+  font-weight: 600;
   color: var(--foreground);
 }
 
 .oncall-shift-meta small {
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   color: var(--muted-foreground);
 }
 
@@ -176,8 +176,8 @@
   border-radius: 9999px;
   background: var(--destructive);
   color: var(--destructive-foreground);
-  font-size: 0.5rem;
-  font-weight: 700;
+  font-size: var(--text-micro);
+  font-weight: 600;
   line-height: 1;
   pointer-events: none;
   box-shadow: 0 0 0 1.5px var(--background);
@@ -205,8 +205,8 @@
 }
 
 .user-inbox-title strong {
-  font-size: 0.9375rem;
-  font-weight: 640;
+  font-size: var(--text-section);
+  font-weight: 600;
 }
 
 .user-inbox-tabs {
@@ -221,8 +221,8 @@
   height: 26px;
   padding-inline: 10px;
   border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 560;
+  font-size: var(--text-control);
+  font-weight: 500;
   color: var(--muted-foreground);
   background: transparent;
   transition:
@@ -298,7 +298,7 @@
 }
 
 .user-inbox-item-top strong {
-  font-size: 0.8125rem;
+  font-size: var(--text-control);
   font-weight: 600;
   color: var(--foreground);
   overflow: hidden;
@@ -319,13 +319,13 @@
 
 .user-inbox-item-time {
   flex: none;
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   color: var(--muted-foreground);
 }
 
 .user-inbox-item-desc {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   line-height: 1.45;
   color: var(--muted-foreground);
   display: -webkit-box;

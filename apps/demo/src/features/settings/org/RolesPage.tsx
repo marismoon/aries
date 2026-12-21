@@ -36,7 +36,7 @@ import {
   SolarUsersGroupRounded,
   SolarVerifiedCheck,
 } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -523,6 +523,7 @@ export function RolesPage() {
   const reducedMotion = Boolean(useReducedMotion())
   const roleSearchId = useId()
   const memberSearchId = useId()
+  const addMemberHintId = useId()
   const permSearchId = useId()
   const roleTreeRef = useRef<HTMLDivElement>(null)
 
@@ -1487,7 +1488,15 @@ export function RolesPage() {
                                 />
                               </div>
 
-                              <div className="bills-selects">
+                              <DataTableFilters
+                                active={hasMemberFilters}
+                                clearLabel={tl("清除筛选")}
+                                onClear={() => {
+                                  setMemberQuery("")
+                                  setMemberStatusFilter("all")
+                                  membersTable.firstPage()
+                                }}
+                              >
                                 <Select
                                   value={memberStatusFilter}
                                   onValueChange={(value) => {
@@ -1529,30 +1538,18 @@ export function RolesPage() {
                                     </SelectItem>
                                   </SelectContent>
                                 </Select>
-                              </div>
-
-                              {hasMemberFilters && (
-                                <Button
-                                  className="bills-reset"
-                                  type="button"
-                                  variant="outline"
-                                  size="dense"
-                                  shape="workspace"
-                                  onClick={() => {
-                                    setMemberQuery("")
-                                    setMemberStatusFilter("all")
-                                    membersTable.firstPage()
-                                  }}
-                                >
-                                  {tl("清除筛选")}
-                                </Button>
-                              )}
+                              </DataTableFilters>
 
                               <div className="bills-toolbar-actions">
                                 <Button
                                   type="button"
                                   size="small"
                                   disabled={assignableMembers.length === 0}
+                                  aria-describedby={
+                                    assignableMembers.length === 0
+                                      ? addMemberHintId
+                                      : undefined
+                                  }
                                   onClick={() => {
                                     setMembersToAssign([])
                                     setAssignOpen(true)
@@ -1568,6 +1565,16 @@ export function RolesPage() {
                                 {exportButton}
                               </div>
                             </div>
+                            {assignableMembers.length === 0 && (
+                              <p
+                                id={addMemberHintId}
+                                className="text-(length:--text-caption) text-muted-foreground"
+                              >
+                                {selectedRole.disabled
+                                  ? tl("角色已停用，启用后可添加成员")
+                                  : tl("暂无可添加的成员")}
+                              </p>
+                            )}
                           </div>
                         )}
                         exportable

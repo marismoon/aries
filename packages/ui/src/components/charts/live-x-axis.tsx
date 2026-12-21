@@ -115,7 +115,7 @@ const LiveXAxisInner = memo(function LiveXAxisInner({
             animate={{
               opacity: labelFadeOpacity(l.x, crosshairX, isHovering),
             }}
-            className="text-xs whitespace-nowrap text-chart-label"
+            className="text-(length:--text-micro) whitespace-nowrap text-chart-label"
             transition={{ duration: 0.15, ease: "easeOut" }}
           >
             {l.label}
@@ -134,7 +134,7 @@ const LiveXAxisInner = memo(function LiveXAxisInner({
           }}
         >
           <div className="overflow-hidden rounded-full border border-border bg-popover px-4 py-1 text-popover-foreground shadow-(--floating-shadow)">
-            <span className="text-sm font-medium whitespace-nowrap">
+            <span className="text-(length:--text-caption) font-medium whitespace-nowrap">
               {pillLabel}
             </span>
           </div>

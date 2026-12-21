@@ -20,7 +20,7 @@
 
 .basic-toolbar p {
   color: var(--muted-foreground);
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
 }
 
 .basic-card {
@@ -48,8 +48,8 @@
 }
 
 .basic-card-header h2 {
-  font-size: 0.9375rem;
-  font-weight: 690;
+  font-size: var(--text-body);
+  font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.015em;
 }
@@ -57,7 +57,7 @@
 .basic-card-header p {
   margin-top: 1px;
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 
 .basic-card-actions {
@@ -94,13 +94,13 @@
 }
 
 .basic-row-text b {
-  font-size: 0.8125rem;
-  font-weight: 620;
+  font-size: var(--text-control);
+  font-weight: 600;
 }
 
 .basic-row-text small {
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   line-height: 1.45;
 }
 
@@ -149,8 +149,8 @@
   border-radius: var(--radius-control);
   background: var(--primary);
   color: var(--primary-foreground);
-  font-size: 1.25rem;
-  font-weight: 720;
+  font-size: var(--text-title);
+  font-weight: 600;
 }
 
 .basic-identity-text {
@@ -161,14 +161,14 @@
 .basic-identity-text strong {
   display: block;
   overflow: hidden;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .basic-identity-text span {
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 
 @container basic (max-width: 600px) {

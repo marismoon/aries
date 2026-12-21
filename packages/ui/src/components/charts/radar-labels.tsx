@@ -12,7 +12,10 @@ import { radarCssVars, useRadarStable } from "./radar-context"
 export interface RadarLabelsProps {
   /** Distance from the chart edge. Default: 24 */
   offset?: number
-  /** Font size for labels. Default: 11 */
+  /**
+   * @deprecated Retained for compatibility and ignored when rendering.
+   * Dimension names always use --text-caption (12px).
+   */
   fontSize?: number
   /** Enable interactive hover on labels. Default: false */
   interactive?: boolean
@@ -22,7 +25,6 @@ export interface RadarLabelsProps {
 
 export function RadarLabels({
   offset = 24,
-  fontSize = 11,
   interactive = false,
   className = "",
 }: RadarLabelsProps) {
@@ -65,7 +67,7 @@ export function RadarLabels({
                   : ""
               }
               dominantBaseline="middle"
-              fontSize={fontSize}
+              fontSize="var(--text-caption)"
               fontWeight={500}
               opacity={interactive ? 0.8 : 1}
               style={{ fill: radarCssVars.label }}

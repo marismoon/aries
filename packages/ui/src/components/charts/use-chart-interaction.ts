@@ -14,6 +14,7 @@ import {
   type TooltipData,
 } from "./chart-context"
 import { localPoint } from "./local-point"
+import { useTooltipDismiss } from "./tooltip/use-tooltip-dismiss"
 import { useScheduledTooltip } from "./use-scheduled-tooltip"
 import { normalizeYAxisId } from "./y-axis-scales"
 
@@ -54,9 +55,11 @@ interface ChartInteractionResult {
   hoverStore: ChartHoverStore
   interactionHandlers: {
     onMouseMove?: (event: React.MouseEvent<SVGGElement>) => void
-    onMouseLeave?: () => void
-    onMouseDown?: (event: React.MouseEvent<SVGGElement>) => void
-    onMouseUp?: () => void
+    onPointerEnter?: () => void
+    onPointerLeave?: (event: React.PointerEvent) => void
+    onPointerCancel?: () => void
+    onPointerDown?: (event: React.PointerEvent<SVGGElement>) => void
+    onPointerUp?: () => void
     onTouchStart?: (event: React.TouchEvent<SVGGElement>) => void
     onTouchMove?: (event: React.TouchEvent<SVGGElement>) => void
     onTouchEnd?: () => void
@@ -231,17 +234,18 @@ export function useChartInteraction({
     ]
   )
 
-  const handleMouseLeave = useCallback(() => {
+  const dismiss = useTooltipDismiss(() => {
     lastHoveredXRef.current = null
     clearTooltip()
-    if (isDraggingRef.current) {
-      isDraggingRef.current = false
-    }
+    isDraggingRef.current = false
     setSelection(null)
-  }, [clearTooltip, setSelection])
+  })
 
-  const handleMouseDown = useCallback(
-    (event: React.MouseEvent<SVGGElement>) => {
+  const handlePointerDown = useCallback(
+    (event: React.PointerEvent<SVGGElement>) => {
+      // A tap also emits a compatibility mousedown, which would start a drag
+      // and clear the reading just produced by the touch handlers.
+      if (event.pointerType === "touch") return
       const chartX = getChartX(event)
       if (chartX === null) {
         return
@@ -257,7 +261,7 @@ export function useChartInteraction({
     [getChartX, clearTooltip, setSelection]
   )
 
-  const handleMouseUp = useCallback(() => {
+  const handlePointerUp = useCallback(() => {
     if (isDraggingRef.current) {
       isDraggingRef.current = false
     }
@@ -349,9 +353,8 @@ export function useChartInteraction({
   )
 
   const handleTouchEnd = useCallback(() => {
-    clearTooltip()
     setSelection(null)
-  }, [clearTooltip, setSelection])
+  }, [setSelection])
 
   // Re-anchor tooltip/crosshair when x-scale or visible data changes (e.g. brush zoom commit).
   useEffect(() => {
@@ -369,9 +372,9 @@ export function useChartInteraction({
   const interactionHandlers = canInteract
     ? {
         onMouseMove: handleMouseMove,
-        onMouseLeave: handleMouseLeave,
-        onMouseDown: handleMouseDown,
-        onMouseUp: handleMouseUp,
+        ...dismiss,
+        onPointerDown: handlePointerDown,
+        onPointerUp: handlePointerUp,
         onTouchStart: handleTouchStart,
         onTouchMove: handleTouchMove,
         onTouchEnd: handleTouchEnd,

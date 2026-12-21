@@ -1,5 +1,12 @@
 /** English translations for the shared UI and shell. Chinese uses the source text. */
 export const uiEn: Record<string, string> = {
+  当前页没有可导出的记录: "No records to export on this page.",
+  数据加载完成后可导出: "Export will be available when loading finishes.",
+  请输入文件名: "Enter a file name.",
+  请至少选择一个导出字段: "Select at least one column.",
+  "正在生成文件…": "Preparing file…",
+  已发起下载: "Download started",
+  "无法生成文件，请重试": "Could not create the file. Try again.",
   导出: "Export",
   表格导出配置: "Table export settings",
   文件名: "File name",

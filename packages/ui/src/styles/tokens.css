@@ -108,17 +108,17 @@
     var(--space-4),
     env(safe-area-inset-bottom, 0px)
   );
-  --text-label: 0.75rem;
+  --text-micro: 0.6875rem;
+  --text-caption: 0.75rem;
+  --text-control: 0.8125rem;
   --text-body: 0.875rem;
-  --metric-label-size: 0.8125rem;
-  --metric-label-weight: 700;
-  --metric-label-leading: 1.3;
-  --metric-value-size: 1.5rem;
-  --metric-value-weight: 720;
-  --metric-value-leading: 1.1;
-  --metric-value-tracking: -0.042em;
-  --metric-note-size: 0.6875rem;
-  --metric-note-leading: var(--text-sm--line-height);
+  --text-section: 1rem;
+  --text-title: 1.25rem;
+  --text-metric: 1.5rem;
+  --leading-metric-label: 1.3;
+  --leading-metric: 1.1;
+  --leading-metric-note: 1.428571;
+  --tracking-metric: -0.042em;
   --card-inset: 1rem;
   --metric-card-inset: var(--card-inset);
   --control-size-small: 1.75rem;

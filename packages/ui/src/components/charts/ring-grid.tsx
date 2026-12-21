@@ -3,6 +3,7 @@
 import { useReducedMotion } from "motion/react"
 import * as m from "motion/react-m"
 import { memo, useMemo } from "react"
+import { chartLabelSize } from "./chart-label-size"
 import {
   GRID_ANGLE_LABEL_FADE_S,
   GRID_ANGLE_LABEL_STAGGER_S,
@@ -39,7 +40,7 @@ export interface RingGridProps {
   tickLength?: number
   /** Tick label color. Default: var(--chart-label) */
   labelColor?: string
-  /** Tick label font size, px. Default: scales with the chart (9–12) */
+  /** Tick label font size, px. Default: scales with the chart (11 or 12) */
   fontSize?: number
   /** Gap between the spoke end and its label, px. Default: 4 */
   labelOffset?: number
@@ -99,7 +100,9 @@ export const RingGrid = memo(function RingGrid({
   const reducedMotion = useReducedMotion() ?? false
   const isStatic = reducedMotion || geometryScrubbing
 
-  const fontSize = fontSizeProp ?? Math.min(12, Math.max(9, size / 26))
+  const { px: fontSize, css: labelSize } = chartLabelSize(
+    fontSizeProp ?? size / 26
+  )
   const ringCount = data.length
 
   const geometry = useMemo(() => {
@@ -179,7 +182,7 @@ export const RingGrid = memo(function RingGrid({
     <g
       className="font-mono tabular-nums"
       fill={labelColor}
-      fontSize={fontSize}
+      fontSize={labelSize}
       style={{ fill: labelColor }}
     >
       {geometry.map((t, i) => {

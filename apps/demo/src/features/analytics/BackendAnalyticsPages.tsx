@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from "react"
 
 import { AppIcon, SolarCloud, SolarSearch } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -307,6 +307,14 @@ export function BackendApiPage() {
                     placeholder={tl("搜索接口路径或微服务名称")}
                   />
                 </div>
+                <DataTableFilters
+                  active={query.trim() !== ""}
+                  clearLabel={tl("清除筛选")}
+                  onClear={() => {
+                    setQuery("")
+                    table.firstPage()
+                  }}
+                />
                 {exportButton}
               </div>
             </div>

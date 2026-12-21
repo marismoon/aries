@@ -11,7 +11,7 @@ import {
   SolarSearch,
   SolarUsersGroupRounded,
 } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -526,7 +526,11 @@ export function MembersPage() {
                     />
                   </div>
 
-                  <div className="bills-selects">
+                  <DataTableFilters
+                    active={hasFilters}
+                    clearLabel={tl("清除筛选")}
+                    onClear={handleReset}
+                  >
                     <Select
                       value={roleFilter}
                       onValueChange={(value) => {
@@ -580,20 +584,7 @@ export function MembersPage() {
                         <SelectItem value="disabled">{tl("已禁用")}</SelectItem>
                       </SelectContent>
                     </Select>
-                  </div>
-
-                  {hasFilters && (
-                    <Button
-                      className="bills-reset"
-                      type="button"
-                      variant="outline"
-                      size="dense"
-                      shape="workspace"
-                      onClick={handleReset}
-                    >
-                      {tl("清除筛选")}
-                    </Button>
-                  )}
+                  </DataTableFilters>
                   {exportButton}
                 </div>
               </div>

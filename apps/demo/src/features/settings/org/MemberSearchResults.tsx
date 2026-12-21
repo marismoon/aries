@@ -34,7 +34,7 @@ export function MemberSearchResults() {
           >
             <span className="grid min-w-0 gap-0.5">
               <span>{tl(member.name)}</span>
-              <span className="text-xs [overflow-wrap:anywhere] text-muted-foreground">
+              <span className="text-(length:--text-caption) [overflow-wrap:anywhere] text-muted-foreground">
                 {member.email}
               </span>
             </span>

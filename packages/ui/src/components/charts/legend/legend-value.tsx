@@ -5,11 +5,11 @@ import { intFmt } from "../chart-formatters"
 import { useLegendItem } from "./legend-context"
 
 export interface LegendValueProps {
-  /** Value class name. Default: "text-sm tabular-nums" */
+  /** Value class name. Default: "text-(length:--text-micro) tabular-nums" */
   className?: string
   /** Show percentage alongside value. Default: false */
   showPercentage?: boolean
-  /** Percentage class name. Default: "text-xs tabular-nums" */
+  /** Percentage class name. Default: "text-(length:--text-micro) tabular-nums" */
   percentageClassName?: string
   /** Format function for the value. Default: toLocaleString() */
   formatValue?: (value: number) => string
@@ -18,9 +18,9 @@ export interface LegendValueProps {
 }
 
 export function LegendValue({
-  className = "text-sm tabular-nums",
+  className = "text-(length:--text-micro) tabular-nums",
   showPercentage = false,
-  percentageClassName = "text-xs tabular-nums",
+  percentageClassName = "text-(length:--text-micro) tabular-nums",
   formatValue = intFmt,
   formatPercentage = (p) => `${p.toFixed(0)}%`,
 }: LegendValueProps) {

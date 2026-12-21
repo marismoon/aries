@@ -96,7 +96,7 @@ function BklitDemoCard({
   return (
     <Card className="surface component-card" data-wide={wide ? "" : undefined}>
       <div className="flex items-center justify-between gap-2">
-        <CardTitle className="text-sm">{tl(title)}</CardTitle>
+        <CardTitle className="text-(length:--text-body)">{tl(title)}</CardTitle>
         <Button variant="outline" onClick={onReplay}>
           <SolarRefreshCcw data-icon="inline-start" />
           {tl("重播")}
@@ -104,7 +104,7 @@ function BklitDemoCard({
       </div>
       <CardContent className="grid grid-cols-[minmax(0,1fr)] gap-3 p-0">
         <div className="min-w-0">{children}</div>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-(length:--text-caption) text-muted-foreground">
           {tl("用法：")}
           {tl(usage)}
         </p>
@@ -590,10 +590,10 @@ export function BklitSparklineDemo() {
       <div className="divide-y divide-border/60">
         <div className="flex items-center justify-between gap-4 py-2.5 first:pt-0">
           <div className="min-w-28">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-(length:--text-control) text-muted-foreground">
               {tl("日活用户")} · {dauPoint.label}
             </p>
-            <p className="text-base font-semibold tabular-nums">
+            <p className="text-(length:--text-metric) font-semibold tabular-nums">
               {dauPoint.value.toLocaleString("en-US")}
             </p>
           </div>
@@ -611,10 +611,10 @@ export function BklitSparklineDemo() {
 
         <div className="flex items-center justify-between gap-4 py-2.5">
           <div className="min-w-28">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-(length:--text-control) text-muted-foreground">
               {tl("网关 QPS")} · {qpsPoint.label}
             </p>
-            <p className="text-base font-semibold tabular-nums">
+            <p className="text-(length:--text-metric) font-semibold tabular-nums">
               {qpsPoint.value.toLocaleString("en-US")}
             </p>
           </div>
@@ -632,10 +632,10 @@ export function BklitSparklineDemo() {
 
         <div className="flex items-center justify-between gap-4 py-2.5 last:pb-0">
           <div className="min-w-28">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-(length:--text-control) text-muted-foreground">
               {tl("异常告警")} · {tl(errPoint.label)}
             </p>
-            <p className="text-base font-semibold tabular-nums">
+            <p className="text-(length:--text-metric) font-semibold tabular-nums">
               {tl("{{count}} 次", { count: errPoint.value })}
             </p>
           </div>
@@ -679,14 +679,14 @@ export function BklitSparklineKpiCardsDemo() {
       <Card className="surface component-card">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-(length:--text-control) text-muted-foreground">
               {tl("日活用户")} · {dauPoint.label}
             </p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">
+            <p className="mt-1 text-(length:--text-metric) font-semibold tracking-tight tabular-nums">
               {dauPoint.value.toLocaleString("en-US")}
             </p>
           </div>
-          <span className="rounded-full bg-(--success-bg) px-2 py-0.5 text-xs font-medium text-(--success) tabular-nums">
+          <span className="rounded-full bg-(--success-bg) px-2 py-0.5 text-(length:--text-caption) font-medium text-(--success) tabular-nums">
             +14.2%
           </span>
         </div>
@@ -702,14 +702,14 @@ export function BklitSparklineKpiCardsDemo() {
       <Card className="surface component-card">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-(length:--text-control) text-muted-foreground">
               {tl("网关吞吐 QPS")} · {qpsPoint.label}
             </p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">
+            <p className="mt-1 text-(length:--text-metric) font-semibold tracking-tight tabular-nums">
               {qpsPoint.value.toLocaleString("en-US")}
             </p>
           </div>
-          <span className="rounded-full bg-(--info-bg) px-2 py-0.5 text-xs font-medium text-(--info) tabular-nums">
+          <span className="rounded-full bg-(--info-bg) px-2 py-0.5 text-(length:--text-caption) font-medium text-(--info) tabular-nums">
             +8.6%
           </span>
         </div>
@@ -725,14 +725,14 @@ export function BklitSparklineKpiCardsDemo() {
       <Card className="surface component-card">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-(length:--text-control) text-muted-foreground">
               {tl("每日异常告警")} · {tl(errPoint.label)}
             </p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">
+            <p className="mt-1 text-(length:--text-metric) font-semibold tracking-tight tabular-nums">
               {errPoint.value}
             </p>
           </div>
-          <span className="rounded-full bg-(--success-bg) px-2 py-0.5 text-xs font-medium text-(--success) tabular-nums">
+          <span className="rounded-full bg-(--success-bg) px-2 py-0.5 text-(length:--text-caption) font-medium text-(--success) tabular-nums">
             -33.3%
           </span>
         </div>
@@ -788,10 +788,10 @@ export function BklitLiveLineDemo() {
     <Card className="surface component-card" data-wide="">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <CardTitle className="text-sm">
+          <CardTitle className="text-(length:--text-body)">
             {tl("实时流折线图 Live Line")}
           </CardTitle>
-          <span className="rounded-full bg-(--success-bg) px-2 py-0.5 text-xs font-medium text-(--success) tabular-nums">
+          <span className="rounded-full bg-(--success-bg) px-2 py-0.5 text-(length:--text-caption) font-medium text-(--success) tabular-nums">
             {paused ? tl("已暂停") : `${latestValue.toFixed(1)} ms`}
           </span>
         </div>
@@ -822,7 +822,7 @@ export function BklitLiveLineDemo() {
             />
           </LiveLineChart>
         </div>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-(length:--text-caption) text-muted-foreground">
           {tl("用法：")}
           {tl(
             "Bklit LiveLineChart + LiveLine + LiveXAxis / LiveYAxis；30 秒滑动时间窗、实时脉动端点与暂停巡检"

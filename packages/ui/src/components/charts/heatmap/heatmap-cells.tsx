@@ -490,7 +490,9 @@ const HeatmapMotionCell = memo(function HeatmapMotionCell({
         onPointerEnter={() =>
           onEnter(cell.column, cell.row, bin, cell.x, cell.y)
         }
-        onPointerLeave={onLeave}
+        onPointerLeave={(event) => {
+          if (event.pointerType !== "touch") onLeave()
+        }}
         ref={dataRectRef}
         style={{
           cursor: interactive ? "pointer" : undefined,

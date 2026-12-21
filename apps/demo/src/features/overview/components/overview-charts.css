@@ -17,8 +17,8 @@
 }
 
 .chart-card-header h2 {
-  font-size: 0.9375rem;
-  font-weight: 690;
+  font-size: var(--text-body);
+  font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.015em;
 }
@@ -27,7 +27,7 @@
   margin-top: 2px;
   overflow: hidden;
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -49,7 +49,7 @@
   display: grid;
   min-width: 108px;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 
 .overview-donut-list > li {
@@ -75,7 +75,7 @@
 
 .overview-donut-list strong {
   color: var(--foreground);
-  font-weight: 620;
+  font-weight: 600;
 }
 
 .overview-gauge-layout {
@@ -99,7 +99,7 @@
   height: 100%;
   max-width: 15rem;
   margin-inline: auto;
-  font-size: var(--text-label);
+  font-size: var(--text-caption);
   color: var(--muted-foreground);
 }
 
@@ -128,14 +128,13 @@
   gap: 4px 12px;
   overflow: hidden;
   color: var(--muted-foreground);
-  font-size: 0.6875rem;
+  font-size: var(--text-micro);
   white-space: nowrap;
 }
 
 :lang(en) .chart-legend {
   /* English series names are longer; stay on one line inside the card. */
   gap: 4px 9px;
-  font-size: 0.625rem;
 }
 
 .chart-legend li {

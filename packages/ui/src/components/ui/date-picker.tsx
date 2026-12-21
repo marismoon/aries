@@ -89,7 +89,7 @@ function TimeColumn({
           aria-selected={item === value}
           onClick={() => onSelect(item)}
           className={cn(
-            "h-7 rounded-full text-[0.8125rem] font-medium tabular-nums transition-colors hover:bg-(--sidebar-item-hover)",
+            "h-7 rounded-full text-(length:--text-control) font-medium tabular-nums transition-colors hover:bg-(--sidebar-item-hover)",
             item === value &&
               "bg-primary text-primary-foreground shadow-(--field-shadow) hover:bg-primary"
           )}

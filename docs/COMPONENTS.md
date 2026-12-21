@@ -111,6 +111,12 @@ const table = useDataTable({
 
 规则：列宽用 `--column-fraction`；行内操作用 `data-column="actions"` 的文字按钮并打开抽屉；筛选生效的控件加 `.data-table-filter[data-active]`；不做排序控件；金额与数字不做动画。
 
+在 `renderToolbar` 中，搜索框后使用同一入口导出的 `DataTableFilters` 包裹下拉筛选项，导出及其他操作放在组外靠右。仅搜索的表格可省略子元素。传入本地化的 `clearLabel`，当搜索词去掉首尾空白后非空或有非默认筛选时设 `active`。组末显示主色文字按钮，窄屏随组换行。`onClear` 应还原搜索及全部表格筛选，并调用 `table.firstPage()`，保留当前页面或部门范围。
+
+导出不可用时在表格上方说明原因，文件名和字段校验在导出弹窗内展示。生成中禁止重复提交，失败后保留配置供重试。宿主通过 `UiLabels.exportFeedback` 提供翻译，并挂载 `@marismoon/ui/ui/sonner` 的 `Toaster`。成功提示只表示已请求浏览器下载，文件的实际保存由浏览器管理。
+
+业务图表的浮层使用 `ChartTooltip` 与 `TooltipContent`，标题展示时间或指标，正文展示系列、数值和单位。热力图用 `HeatmapTooltip` 展示日期和任务数。标题、数值统一使用 12px/600，系列名和辅助信息使用 12px/400。百分号紧跟数值，金额和耗时单位用不换行空格分隔。趋势图、柱状图和热力图在鼠标离开后收起提示，触屏点按后保留约 2 秒，再自动收起。
+
 ### 主题与偏好控件
 
 | 组件 | 说明 |

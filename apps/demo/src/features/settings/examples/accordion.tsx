@@ -140,10 +140,10 @@ function AccordionWithBorders() {
             value={item.value}
             className="style-vega:rounded-lg style-vega:border style-nova:rounded-lg style-nova:border style-lyra:border"
           >
-            <AccordionTrigger className="style-vega:px-4 style-vega:text-sm style-nova:px-2.5 style-nova:text-sm style-lyra:px-2 style-lyra:text-xs style-maia:text-sm style-mira:text-xs style-luma:text-sm font-medium">
+            <AccordionTrigger className="style-vega:px-4 style-vega:text-(length:--text-control) style-nova:px-2.5 style-nova:text-(length:--text-control) style-lyra:px-2 style-lyra:text-(length:--text-control) style-maia:text-(length:--text-control) style-mira:text-(length:--text-control) style-luma:text-(length:--text-control) font-medium">
               {item.trigger}
             </AccordionTrigger>
-            <AccordionContent className="style-vega:px-4 style-nova:px-2.5 style-nova:text-sm style-lyra:px-2 style-lyra:text-xs style-maia:px-0 style-mira:px-0 style-luma:px-0 text-muted-foreground">
+            <AccordionContent className="style-vega:px-4 style-nova:px-2.5 style-nova:text-(length:--text-body) style-lyra:px-2 style-lyra:text-(length:--text-caption) style-maia:px-0 style-mira:px-0 style-luma:px-0 text-muted-foreground">
               {item.content}
             </AccordionContent>
           </AccordionItem>

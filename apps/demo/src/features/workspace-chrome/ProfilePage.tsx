@@ -17,7 +17,7 @@ export function ProfilePage() {
   return (
     <FrostCard className="p-6">
       <h2 className="font-semibold">{tl(member.name)}</h2>
-      <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
+      <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-(length:--text-body)">
         <dt>{tl("邮箱")}</dt>
         <dd>{member.email}</dd>
         <dt>{tl("角色")}</dt>

@@ -589,9 +589,9 @@ function DropdownMenuWithAvatar() {
                 <AvatarImage src="https://github.com/shadcn.png" alt="Shadcn" />
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>
-              <div className="grid flex-1 text-left text-sm leading-tight">
+              <div className="grid flex-1 text-left text-(length:--text-body) leading-tight">
                 <span className="truncate font-semibold">shadcn</span>
-                <span className="truncate text-xs text-muted-foreground">
+                <span className="truncate text-(length:--text-caption) text-muted-foreground">
                   shadcn@example.com
                 </span>
               </div>

@@ -8,6 +8,15 @@ export function UiLabelsBridge({ children }: { children: ReactNode }) {
   const tl = useUiText()
   // Rebuilt on every render of the bridge, which follows the language.
   const labels: UiLabels = {
+    exportFeedback: {
+      empty: tl("当前页没有可导出的记录"),
+      loading: tl("数据加载完成后可导出"),
+      missingName: tl("请输入文件名"),
+      missingColumns: tl("请至少选择一个导出字段"),
+      preparing: tl("正在生成文件…"),
+      started: tl("已发起下载"),
+      failed: tl("无法生成文件，请重试"),
+    },
     tableExport: {
       trigger: tl("导出"),
       title: tl("表格导出配置"),

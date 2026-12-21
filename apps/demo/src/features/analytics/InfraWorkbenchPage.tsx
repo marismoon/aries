@@ -10,7 +10,7 @@ import {
   SolarSearch,
   SolarShieldAlert,
 } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -76,7 +76,9 @@ function meterColor(value: number) {
 function WorkbenchMeter({ value }: { value: number }) {
   return (
     <div className="analytics-meter">
-      <span className="text-xs font-semibold financial-number">{value}%</span>
+      <span className="text-(length:--text-caption) font-semibold financial-number">
+        {value}%
+      </span>
       <MeterPlot value={value} label={`${value}%`} color={meterColor(value)} />
     </div>
   )
@@ -396,7 +398,11 @@ export function InfraWorkbenchPage() {
                   />
                 </div>
 
-                <div className="bills-selects">
+                <DataTableFilters
+                  active={hasFilters}
+                  clearLabel={tl("清除筛选")}
+                  onClear={resetFilters}
+                >
                   <Select
                     value={regionFilter}
                     onValueChange={(value) => {
@@ -450,20 +456,7 @@ export function InfraWorkbenchPage() {
                       <SelectItem value="healthy">{tl("健康")}</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
-
-                {hasFilters && (
-                  <Button
-                    className="bills-reset"
-                    type="button"
-                    variant="outline"
-                    size="dense"
-                    shape="workspace"
-                    onClick={resetFilters}
-                  >
-                    {tl("清除筛选")}
-                  </Button>
-                )}
+                </DataTableFilters>
                 {exportButton}
               </div>
             </div>
@@ -482,17 +475,6 @@ export function InfraWorkbenchPage() {
               icon={SolarCloud}
               title={tl("没有匹配的集群")}
               description={tl("更换集群名称、区域或状态再试。")}
-              action={
-                hasFilters ? (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={resetFilters}
-                  >
-                    {tl("清除筛选")}
-                  </Button>
-                ) : null
-              }
             />
           }
         />
@@ -530,7 +512,7 @@ export function InfraWorkbenchPage() {
                           ? tl("繁忙")
                           : tl("水位预警")}
                   </StatusBadge>
-                  <span className="text-xs text-muted-foreground financial-number">
+                  <span className="text-(length:--text-caption) text-muted-foreground financial-number">
                     {selectedCluster.id}
                   </span>
                 </div>

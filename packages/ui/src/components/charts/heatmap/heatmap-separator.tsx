@@ -164,7 +164,7 @@ export const HeatmapSeparator = memo(function HeatmapSeparator({
             >
               <span
                 className={cn(
-                  "text-xs whitespace-nowrap text-chart-label",
+                  "text-(length:--text-micro) whitespace-nowrap text-chart-label",
                   labelClassName
                 )}
               >

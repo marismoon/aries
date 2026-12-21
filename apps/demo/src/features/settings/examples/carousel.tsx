@@ -18,6 +18,7 @@ export default function CarouselExample() {
   )
 }
 
+// 字号例外：轮播示例用 36px 和 30px 的大号序号展示不同卡片尺寸。
 function CarouselBasic() {
   return (
     <Example title="Basic">
@@ -81,7 +82,9 @@ function CarouselWithGap() {
               <div className="style-luma:p-2.5 p-1">
                 <Card>
                   <CardContent className="flex aspect-square items-center justify-center p-6">
-                    <span className="text-2xl font-semibold">{index + 1}</span>
+                    <span className="text-(length:--text-metric) font-semibold">
+                      {index + 1}
+                    </span>
                   </CardContent>
                 </Card>
               </div>

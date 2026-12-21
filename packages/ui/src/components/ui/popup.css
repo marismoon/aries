@@ -60,7 +60,7 @@
   /* A pill at every row height (the 12px it used to be only closed a 24px
      row), so the highlight matches the pill controls that open the list. */
   border-radius: 9999px;
-  font-size: 0.8125rem;
+  font-size: var(--text-control);
   transition: background-color var(--duration-feedback) var(--ease-feedback);
 }
 
@@ -113,7 +113,7 @@
   border-block: 1px solid transparent;
   background-clip: padding-box;
   padding: 0.375rem 0.5rem;
-  font-size: 0.8125rem;
+  font-size: var(--text-control);
 }
 
 :is(
@@ -144,7 +144,7 @@
   [data-slot="select-label"],
   [data-slot="combobox-label"]
 ) {
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   font-weight: 600;
   color: var(--muted-foreground);
 }
@@ -155,7 +155,7 @@
   button {
   height: var(--control-size-small);
   padding-inline: 0.625rem;
-  font-size: 0.75rem;
+  font-size: var(--text-control);
 }
 
 @media (pointer: coarse) {

@@ -9,7 +9,7 @@ import {
   SolarRefreshCcw,
   SolarSearch,
 } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -354,7 +354,16 @@ export function NotificationLogsPage() {
                   />
                 </div>
 
-                <div className="bills-selects">
+                <DataTableFilters
+                  active={hasFilters}
+                  clearLabel={tl("清除筛选")}
+                  onClear={() => {
+                    setQuery("")
+                    setChannelFilter("all")
+                    setStatusFilter("all")
+                    table.firstPage()
+                  }}
+                >
                   <Select
                     value={channelFilter}
                     onValueChange={(value) => {
@@ -408,25 +417,7 @@ export function NotificationLogsPage() {
                       <SelectItem value="throttled">{tl("已抑制")}</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
-
-                {hasFilters && (
-                  <Button
-                    className="bills-reset"
-                    type="button"
-                    variant="outline"
-                    size="dense"
-                    shape="workspace"
-                    onClick={() => {
-                      setQuery("")
-                      setChannelFilter("all")
-                      setStatusFilter("all")
-                      table.firstPage()
-                    }}
-                  >
-                    {tl("清除筛选")}
-                  </Button>
-                )}
+                </DataTableFilters>
                 {exportButton}
               </div>
             </div>
@@ -461,7 +452,7 @@ export function NotificationLogsPage() {
                   <StatusBadge tone={statusMeta[detailLog.status].tone}>
                     {tl(statusMeta[detailLog.status].label)}
                   </StatusBadge>
-                  <span className="text-xs text-muted-foreground financial-number">
+                  <span className="text-(length:--text-caption) text-muted-foreground financial-number">
                     {detailLog.id}
                   </span>
                 </div>

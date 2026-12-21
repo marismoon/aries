@@ -157,7 +157,7 @@ function TooltipOnLink() {
         <TooltipTrigger asChild>
           <a
             href="#"
-            className="w-fit text-sm text-primary underline-offset-4 hover:underline"
+            className="w-fit text-(length:--text-body) text-primary underline-offset-4 hover:underline"
             onClick={(e) => e.preventDefault()}
           >
             Learn more
@@ -183,7 +183,9 @@ function TooltipFormatted() {
         <TooltipContent>
           <div className="flex flex-col gap-1">
             <p className="font-semibold">Active</p>
-            <p className="text-xs opacity-80">Last updated 2 hours ago</p>
+            <p className="text-(length:--text-caption) opacity-80">
+              Last updated 2 hours ago
+            </p>
           </div>
         </TooltipContent>
       </Tooltip>

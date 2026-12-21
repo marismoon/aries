@@ -15,7 +15,7 @@ function Textarea({
       className={cn(
         "field-control w-full min-w-0",
         !embedded &&
-          "field-surface min-h-16 border border-transparent px-3 py-2 text-sm",
+          "field-surface min-h-16 border border-transparent px-3 py-2 text-(length:--text-control)",
         className
       )}
       {...props}

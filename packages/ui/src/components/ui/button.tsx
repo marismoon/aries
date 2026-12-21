@@ -4,7 +4,7 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,scale] duration-150 ease-(--ease-feedback) select-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),var(--field-shadow)] motion-safe:active:not-aria-[haspopup]:scale-[0.97] [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "group/button inline-flex shrink-0 items-center justify-center text-(length:--text-control) font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,scale] duration-150 ease-(--ease-feedback) select-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),var(--field-shadow)] motion-safe:active:not-aria-[haspopup]:scale-[0.97] [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -32,8 +32,8 @@ const buttonVariants = cva(
           "h-(--control-size-dense) gap-1.5 px-2.5 [&_svg[data-icon]]:size-4",
         // Small floating cards (small alert dialogs, popovers, toasts).
         small:
-          "h-(--control-size-small) gap-1 px-2.5 text-xs pointer-coarse:h-10 [&_svg[data-icon]]:size-3.5",
-        xs: "h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 pointer-coarse:h-9",
+          "h-(--control-size-small) gap-1 px-2.5 pointer-coarse:h-10 [&_svg[data-icon]]:size-3.5",
+        xs: "h-6 gap-1 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 pointer-coarse:h-9",
         sm: "h-(--control-size-compact) gap-1.5 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg[data-icon]]:size-4",
         lg: "h-(--control-size-touch) gap-2 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3 [&_svg[data-icon]]:size-5",
         icon: "size-(--control-size-dense) [&_svg[data-icon]]:size-4",

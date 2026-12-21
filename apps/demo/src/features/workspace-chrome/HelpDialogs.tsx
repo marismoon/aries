@@ -121,7 +121,7 @@ export function SetupGuideDrawer({
         >
           <Item variant="muted" size="sm" className="mb-3">
             <ItemContent className="gap-2">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between text-(length:--text-caption)">
                 <ItemTitle>{tl("初始化进度")}</ItemTitle>
                 <span className="text-muted-foreground financial-number">
                   {completed} / {steps.length}（{percent}%）
@@ -138,7 +138,7 @@ export function SetupGuideDrawer({
                   {step.done ? (
                     <AppIcon icon={SolarCheck} size={15} aria-hidden />
                   ) : (
-                    <span className="text-xs font-semibold financial-number">
+                    <span className="text-(length:--text-caption) font-semibold financial-number">
                       {index + 1}
                     </span>
                   )}
@@ -261,7 +261,7 @@ export function SupportDialog({
                   size="small"
                   className="self-end"
                 />
-                <pre className="overflow-x-auto text-[11px] leading-relaxed text-muted-foreground financial-number">
+                <pre className="overflow-x-auto text-(length:--text-caption) leading-relaxed text-muted-foreground financial-number">
                   {diagnostics}
                 </pre>
               </ItemContent>
@@ -323,7 +323,7 @@ export function SupportDialog({
 
         {store.supportTickets.length > 0 && (
           <div className="grid gap-2 border-t border-(--border-subtle) pt-3">
-            <span className="text-xs font-medium text-muted-foreground">
+            <span className="text-(length:--text-caption) font-medium text-muted-foreground">
               {tl("最近工单")}
             </span>
             <ItemGroup className="gap-1.5">

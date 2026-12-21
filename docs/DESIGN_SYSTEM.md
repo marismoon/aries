@@ -112,10 +112,28 @@ shadcn `Sidebar` 组件的 `--sidebar*` 颜色令牌是语义令牌的别名（`
 | 间距 | `--space-1`…`--space-6`（0.25rem 至 1.5rem，每级 +0.25rem）、`--card-inset`（1rem）、`--workspace-safe-inline-end`、`--workspace-safe-block-end` |
 | 控件高度 | `--control-size-small` 1.75rem（28px，Button `small`）、`--control-size-dense` 2rem（32px，默认）、`--control-size-compact` 2.25rem（36px，Button `sm`）、`--control-size` 2.5rem（40px，Button `default`）、`--control-size-touch` 2.75rem（Button `lg`）；`pointer: coarse` 下 dense、compact 放大到 2.5rem，`--control-size` 放大到 2.75rem |
 | 圆角 | `--radius` 1rem、`--radius-control` 1rem、`--radius-workspace-control` 1.125rem、`--radius-panel` 1.5rem；Tailwind 的 `rounded-lg` → `--radius-control`，`rounded-2xl` → `--radius-panel` |
-| 字号 | 阶梯 11 / 12 / 13 / 14 / 15 / 20px；指标数值 `--metric-value-size`（24px）是唯一例外；`--text-label` 0.75rem、`--text-body` 0.875rem、`--metric-label-size` 0.8125rem、`--metric-value-size` 1.5rem（字重 720、字距 -0.042em）、`--metric-note-size` 0.6875rem |
+| 字号 | 明暗主题共用下表七档字号，按浏览器默认根字号 16px 换算。 |
 | 字体 | `Inter Variable`、`Noto Sans SC Variable`、`system-ui`；金额/数字使用 `financial-number`（`tabular-nums lining-nums`）。**不设置** `-webkit-font-smoothing: antialiased`：macOS 的灰度平滑会让 12–13px 的中文笔画变细发虚，保留平台默认平滑。小号中文标签不要同时用 400 字重与次级灰，改用 `--label-foreground` |
 
-控件与表格正文 13px，表头与标签 12px，字重 620 用于分段胶囊选项。
+| 变量 | rem | px | 用途 |
+| --- | ---: | ---: | --- |
+| `--text-micro` | 0.6875 | 11 | 仅角标、图表刻度和图例 |
+| `--text-caption` | 0.75 | 12 | 表头、标签、辅助说明、指标单位与备注、雷达图维度名、实时图端点读数、账单账期与币种角标 |
+| `--text-control` | 0.8125 | 13 | 菜单、控件、表格正文（含账单明细表金额）、指标标题 |
+| `--text-body` | 0.875 | 14 | 正文和卡片标题 |
+| `--text-section` | 1 | 16 | 弹窗、区块、模块标题和移动端输入框 |
+| `--text-title` | 1.25 | 20 | 页面标题。账单金额中仅汇总金额和详情主金额使用此档 |
+| `--text-metric` | 1.5 | 24 | KPI 核心数值 |
+
+阅读文字至少 12px。字重只用 400（常规）、500（中等）和 600（强调）。KPI 按可用空间选择 20 或 24px，图表刻度选择 11 或 12px。
+
+字号例外须限定到以下元素：
+
+- 异常页状态码和轮播示例序号可使用 30–40px，须在源码注明原因。
+- 组件规范的字号预览允许用 11px 显示「11px」样本，说明文字仍须至少 12px。
+- 第三方 `input-otp` 在透明原生输入层按槽位高度计算出 32px，仅该层豁免。实际显示数字的 `[data-slot="input-otp-slot"]` 在粗指针或视口宽度小于 48rem 时使用 16px，其他情况使用 13px。由 `apps/demo/e2e/typography.spec.ts` 验证透明度和两层字号。
+
+在 CSS 中写 `font-size: var(--text-control)`，在 Tailwind 中写 `text-(length:--text-control)`。显式声明长度可避免 `cn()` 把字号和文字颜色合并。保留 Tailwind 默认值。运行 `pnpm check:workspace` 检查字号与字重。
 
 ## 4. 卡片规则
 
@@ -134,7 +152,7 @@ shadcn `Sidebar` 组件的 `--sidebar*` 颜色令牌是语义令牌的别名（`
 - 表单控件（`Input`、`SelectTrigger`、`InputGroup`、`NativeSelect`、`Combobox`、`InputOTP`）统一 `field-surface`；聚焦为 `--field-glow-line` 1px 渐变边（横向渐变，首尾都是主色，所以左右两条边和四角同色；`--glow-line` 以浅蓝收尾，只用于 AI 助手输入框的流光环），错误态为 destructive 描边；暗色静止边框见 §2.4。放进 `InputGroup` 的 `Input` 与 `Textarea` 都以 `embedded` 渲染：底色、阴影和聚焦边只由外层的组画一次，内层控件透明、无圆角。
 - 控件材质：有底色的控件带一点受光，但刻意压得很轻：按钮是一屏里反复出现的小控件，受光要比它所在的卡片弱。底色仍只来自语义令牌，再叠 `--control-sheen`（`bg-(image:--control-sheen)`）：顶部白 7%（暗色 4%），到高度 24% 处消失，下方不加暗化（会让浅色底发灰），文字（小到 20px 键帽里的字）落在令牌原色上，对比度与不叠时相同；改动停靠点前先按 §2.5 复核。内描边 `--control-rim` 与主色投影 `--primary-shadow`（扩散层主色 16%，略低于卡片自身的 18%）只给主按钮；次按钮沿用 `--field-shadow`，危险按钮与 `Kbd` 只叠渐变。`Badge`、`Avatar`、`Progress`、`Empty` 不叠控件材质，保持纯色。基础 `Card` 用 `--card-shadow` 加 `--glass-edge` 描边，`Alert` 用 `--surface-inset-shadow`，都不再画灰色边框。clean 暗色下渐变与高光关闭，按钮回到 `--field-shadow` 发丝线环，`Card`、`Alert` 各保留一条发丝线。
 - 单行控件是全圆胶囊，任何高度两端都是半圆：`Button`、`SelectTrigger` 用 `rounded-full`；`Input` 与包着内嵌输入框的容器（命令面板搜索框、账单搜索框）由 `text-field.css` 的 `.field-surface:is(input, button, :has(> input))` 统一处理。`--radius-workspace-control`（18px）只够 36px 以下的控件闭合成胶囊，40px 以上的控件（以及粗指针下放大后的全部控件）会露出直边，所以它只留给多行控件：`Textarea` 和包着文本框的容器（AI 助手输入框）。`ButtonGroup` 横向的末端同为全圆、相接的一侧拉直（输入框也一样：`text-field.css` 的圆角放在 `components` 层，低于工具类，容器才能把接缝拉直），纵向两端用 `--radius-workspace-control`；组内的文字段 `ButtonGroupText` 同为全圆。第二列导航项与选中/悬停底板（`--sidebar-item-radius`）、导航计数角标也是全圆。
-- 分段胶囊族（Tabs、ToggleGroup、Menubar）：`--recess` 胶囊、内边距 3px、选项 28px 高、12px 字、字重 620；悬停 `--sidebar-item-hover`，选中为 `--layout-control` 浮起胶囊。
+- 分段胶囊族（Tabs、ToggleGroup、Menubar）：`--recess` 胶囊、内边距 3px、选项 28px 高、13px 字、字重 600；悬停 `--sidebar-item-hover`，选中为 `--layout-control` 浮起胶囊。
 - 浮层统一 `components/ui/popup.css`（玻璃底、圆角、最小 26px 高的全圆胶囊行、悬停强调色）；下拉用 `SelectContent position="popper"`。选项行（Select、DropdownMenu、ContextMenu、Menubar、Combobox、Command 的项与子菜单触发器）的圆角只在 `popup.css` 一处定义，任何行高都是全圆；命令面板结果行（`.command-result`）同此规则。相邻两行之间留 2px，悬停底与选中底不相接：间距加在「跟在另一行后面的那一行」的上边距上，不要给每行上下各写 1px（块级行之间外边距会折叠成 1px）。`NavigationMenu` 弹层里的链接按同一规格（13px 字、6px/8px 内边距、单行 31px 高），它的列表常用 `<li>` 包裹或网格，所以 2px 间距用透明的 1px 上下边加 `background-clip: padding-box` 实现；多行的链接卡片保持 20px 圆角，不做全圆。表格行、Accordion 展开项、日历范围的中间格是通栏色带，不做圆角。
 - 日历（`Calendar`）：日期格的底色一律是比格子小 4px 的正圆（格子留 2px 内边距），选中、今天、悬停、聚焦同一个尺寸，相邻两天的圆之间留 4px，聚焦环不压到邻格；行首行尾不再单独改圆角。范围选择是与圆等高的强调色带，由日期格的 `::before` 绘制：两端只画靠内的半格，在一周的行首行尾收成半圆。今天的标记用 `::after`，不与色带抢 `::before`。
 - 选项行的尾部元素（Select、DropdownMenu、ContextMenu、Menubar、Combobox、Command 共用）：

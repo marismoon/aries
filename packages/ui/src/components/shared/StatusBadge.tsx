@@ -30,7 +30,7 @@ export function StatusBadge({
   return (
     <Badge
       className={cn(
-        "h-6 gap-1.5 rounded-full border-[color:var(--status-badge-edge,transparent)] px-2 text-xs font-medium",
+        "h-6 gap-1.5 rounded-full border-[color:var(--status-badge-edge,transparent)] px-2 text-(length:--text-caption) font-medium",
         className
       )}
       style={{ color: `var(${color})`, backgroundColor: `var(${background})` }}

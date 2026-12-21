@@ -20,8 +20,10 @@ export function BorderBeamDemo() {
     >
       <div className="glow-ring w-full rounded-(--radius-control)">
         <div className="beam-card">
-          <p className="text-[13px] font-medium">本月采集完成率 85.7%</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-(length:--text-control) font-medium">
+            本月采集完成率 85.7%
+          </p>
+          <p className="text-(length:--text-caption) text-muted-foreground">
             适合 AI 输入框、重点指标卡与主操作区域。
           </p>
         </div>
@@ -51,7 +53,9 @@ export function SpotlightDemo() {
           )
         }}
       >
-        <span className="relative text-[13px]">移动鼠标查看聚光</span>
+        <span className="relative text-(length:--text-control)">
+          移动鼠标查看聚光
+        </span>
       </div>
     </Demo>
   )
@@ -83,7 +87,7 @@ export function MagneticDemo() {
         <m.button
           type="button"
           style={{ x: sx, y: sy }}
-          className="rounded-full bg-primary px-5 py-2 text-[13px] font-medium text-primary-foreground shadow-(--field-shadow)"
+          className="rounded-full bg-primary px-5 py-2 text-(length:--text-control) font-medium text-primary-foreground shadow-(--field-shadow)"
         >
           靠近我
         </m.button>
@@ -100,7 +104,7 @@ export function ShimmerDemo() {
       usage="给文字加 .shimmer-text、给占位块加 .shimmer-block，纯 CSS 背景位移"
     >
       <div className="grid w-full gap-2">
-        <span className="shimmer-text text-sm font-semibold">
+        <span className="shimmer-text text-(length:--text-body) font-semibold">
           正在解析账单…
         </span>
         <div className="shimmer-block h-3 w-3/4 rounded-full" />
@@ -128,7 +132,7 @@ function Typing() {
   }, [])
 
   return (
-    <p className="text-[13px]" aria-label={typewriterText}>
+    <p className="text-(length:--text-control)" aria-label={typewriterText}>
       <span aria-hidden>{typewriterText.slice(0, count)}</span>
       <span aria-hidden className="typewriter-caret" />
     </p>
@@ -227,10 +231,12 @@ export function ScrollStoryDemo() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25 }}
             >
-              <p className="text-sm font-semibold">
+              <p className="text-(length:--text-body) font-semibold">
                 {step + 1}. {steps[step]![0]}
               </p>
-              <p className="text-xs text-muted-foreground">{steps[step]![1]}</p>
+              <p className="text-(length:--text-caption) text-muted-foreground">
+                {steps[step]![1]}
+              </p>
             </m.div>
           </div>
         </div>
@@ -293,7 +299,9 @@ export function EasingDemo() {
       <div className="grid w-full gap-2" key={run}>
         {easings.map(([label, ease]) => (
           <div key={label} className="flex items-center gap-3">
-            <span className="w-16 text-xs text-muted-foreground">{label}</span>
+            <span className="w-16 text-(length:--text-caption) text-muted-foreground">
+              {label}
+            </span>
             <div className="relative h-5 flex-1 rounded-full bg-(--recess)">
               <m.span
                 initial={{ left: "0%" }}

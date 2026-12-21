@@ -230,7 +230,7 @@ const LiveYAxisInner = memo(function LiveYAxisInner({
               }}
               transition={tickSpring}
             >
-              <span className="font-mono text-xs whitespace-nowrap text-chart-label">
+              <span className="font-mono text-(length:--text-micro) whitespace-nowrap text-chart-label">
                 {tick.label}
               </span>
             </m.div>

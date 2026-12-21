@@ -12,7 +12,7 @@ import {
   SolarShieldAlert,
   SolarSparkles,
 } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -414,7 +414,16 @@ export function AlertCenterPage({
                   />
                 </div>
 
-                <div className="bills-selects">
+                <DataTableFilters
+                  active={hasFilters}
+                  clearLabel={tl("清除筛选")}
+                  onClear={() => {
+                    setQuery("")
+                    setSeverityFilter("all")
+                    setStatusFilter("all")
+                    table.firstPage()
+                  }}
+                >
                   {preset !== "critical" && preset !== "normal" && (
                     <Select
                       value={severityFilter}
@@ -473,25 +482,7 @@ export function AlertCenterPage({
                       </SelectContent>
                     </Select>
                   )}
-                </div>
-
-                {hasFilters && (
-                  <Button
-                    className="bills-reset"
-                    type="button"
-                    variant="outline"
-                    size="dense"
-                    shape="workspace"
-                    onClick={() => {
-                      setQuery("")
-                      setSeverityFilter("all")
-                      setStatusFilter("all")
-                      table.firstPage()
-                    }}
-                  >
-                    {tl("清除筛选")}
-                  </Button>
-                )}
+                </DataTableFilters>
                 {exportButton}
               </div>
             </div>
@@ -533,7 +524,7 @@ export function AlertCenterPage({
                   <StatusBadge tone={statusMeta[detailAlert.status].tone}>
                     {tl(statusMeta[detailAlert.status].label)}
                   </StatusBadge>
-                  <span className="text-xs text-muted-foreground financial-number">
+                  <span className="text-(length:--text-caption) text-muted-foreground financial-number">
                     {detailAlert.id}
                   </span>
                 </div>

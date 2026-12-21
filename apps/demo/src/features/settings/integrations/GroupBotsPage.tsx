@@ -12,7 +12,7 @@ import {
   SolarTrashBinTrash,
 } from "@marismoon/ui/icons"
 import { CopyButton } from "@marismoon/ui/shared/CopyButton"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -401,7 +401,11 @@ export function GroupBotsPage() {
                   />
                 </div>
 
-                <div className="bills-selects">
+                <DataTableFilters
+                  active={hasFilters}
+                  clearLabel={tl("清除筛选")}
+                  onClear={handleReset}
+                >
                   <Select
                     value={channelFilter}
                     onValueChange={(value) => {
@@ -455,20 +459,7 @@ export function GroupBotsPage() {
                       <SelectItem value="disabled">{tl("已停用")}</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
-
-                {hasFilters && (
-                  <Button
-                    className="bills-reset"
-                    type="button"
-                    variant="outline"
-                    size="dense"
-                    shape="workspace"
-                    onClick={handleReset}
-                  >
-                    {tl("清除筛选")}
-                  </Button>
-                )}
+                </DataTableFilters>
                 {exportButton}
               </div>
             </div>

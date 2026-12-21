@@ -618,17 +618,17 @@ function SegmentLabel({
   const display = stage.displayValue ?? formatValue(stage.value)
 
   const valueEl = showValues && (
-    <span className="text-sm font-semibold whitespace-nowrap text-foreground">
+    <span className="text-(length:--text-body) font-semibold whitespace-nowrap text-foreground">
       {display}
     </span>
   )
   const pctEl = showPercentage && (
-    <span className="rounded-full border border-border bg-popover/90 px-3 py-1 text-xs font-semibold text-foreground shadow-sm backdrop-blur-sm">
+    <span className="rounded-full border border-border bg-popover/90 px-3 py-1 text-(length:--text-caption) font-semibold text-foreground shadow-sm backdrop-blur-sm">
       {formatPercentage(pct)}
     </span>
   )
   const labelEl = showLabels && (
-    <span className="text-xs font-medium whitespace-nowrap text-muted-foreground">
+    <span className="text-(length:--text-caption) font-medium whitespace-nowrap text-muted-foreground">
       {stage.label}
     </span>
   )

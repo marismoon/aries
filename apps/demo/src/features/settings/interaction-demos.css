@@ -43,7 +43,7 @@
   border-radius: var(--radius-control);
   background: var(--recess);
   color: var(--muted-foreground);
-  font-size: 0.8125rem;
+  font-size: var(--text-control);
   cursor: pointer;
   transition:
     border-color 160ms,

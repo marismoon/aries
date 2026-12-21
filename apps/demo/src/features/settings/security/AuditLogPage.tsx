@@ -7,7 +7,7 @@ import {
   SolarFileSearch,
   SolarSearch,
 } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -349,7 +349,11 @@ export function AuditLogPage() {
                   />
                 </div>
 
-                <div className="bills-selects">
+                <DataTableFilters
+                  active={hasFilters}
+                  clearLabel={tl("清除筛选")}
+                  onClear={handleReset}
+                >
                   <Select
                     value={moduleFilter}
                     onValueChange={(value) => {
@@ -403,20 +407,7 @@ export function AuditLogPage() {
                       <SelectItem value="failed">{tl("失败")}</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
-
-                {hasFilters && (
-                  <Button
-                    className="bills-reset"
-                    type="button"
-                    variant="outline"
-                    size="dense"
-                    shape="workspace"
-                    onClick={handleReset}
-                  >
-                    {tl("清除筛选")}
-                  </Button>
-                )}
+                </DataTableFilters>
                 {exportButton}
               </div>
             </div>
@@ -434,11 +425,6 @@ export function AuditLogPage() {
             <EmptyState
               icon={SolarFileSearch}
               title={tl("没有匹配的操作日志")}
-              action={
-                <Button variant="outline" onClick={handleReset}>
-                  {tl("清除筛选")}
-                </Button>
-              }
             />
           }
         />
@@ -494,7 +480,7 @@ export function AuditLogPage() {
                 </section>
                 <section className="bill-drawer-section">
                   <h3>{tl("变更详情")}</h3>
-                  <p className="rounded-(--radius-control) bg-(--recess) p-3 text-xs leading-relaxed text-foreground">
+                  <p className="rounded-(--radius-control) bg-(--recess) p-3 text-(length:--text-caption) leading-relaxed text-foreground">
                     {selectedLog.detail}
                   </p>
                 </section>

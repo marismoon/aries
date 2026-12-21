@@ -10,7 +10,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
   background: var(--layout-control);
-  font-size: var(--text-label);
+  font-size: var(--text-caption);
 }
 
 .copilot-summary-facts {
@@ -36,7 +36,7 @@
 }
 
 .copilot-summary-facts dd {
-  font-weight: 620;
+  font-weight: 600;
 }
 
 .copilot-summary-chart {
@@ -51,5 +51,5 @@
 }
 
 .copilot-summary-chart figcaption strong {
-  font-weight: 620;
+  font-weight: 600;
 }

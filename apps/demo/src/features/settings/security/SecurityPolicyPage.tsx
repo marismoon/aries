@@ -289,7 +289,7 @@ export function SecurityPolicyPage() {
                 {securityPolicy.ipAllowlist.map((cidr) => (
                   <li
                     key={cidr}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-(--border-subtle) bg-(--recess) px-3 py-1 text-xs text-foreground financial-number"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-(--border-subtle) bg-(--recess) px-3 py-1 text-(length:--text-caption) text-foreground financial-number"
                   >
                     <span>{cidr}</span>
                     <button

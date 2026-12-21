@@ -1560,7 +1560,9 @@ function ItemHeaderExamples() {
     <Example title="ItemHeader">
       <Item>
         <ItemHeader>
-          <span className="text-sm font-medium">Design System</span>
+          <span className="text-(length:--text-body) font-medium">
+            Design System
+          </span>
         </ItemHeader>
         <ItemContent>
           <ItemTitle>Component Library</ItemTitle>
@@ -1572,7 +1574,9 @@ function ItemHeaderExamples() {
       </Item>
       <Item variant="outline">
         <ItemHeader>
-          <span className="text-sm font-medium">Marketing</span>
+          <span className="text-(length:--text-body) font-medium">
+            Marketing
+          </span>
         </ItemHeader>
         <ItemContent>
           <ItemTitle>Campaign Analytics</ItemTitle>
@@ -1584,7 +1588,9 @@ function ItemHeaderExamples() {
       </Item>
       <Item variant="muted">
         <ItemHeader>
-          <span className="text-sm font-medium">Engineering</span>
+          <span className="text-(length:--text-body) font-medium">
+            Engineering
+          </span>
         </ItemHeader>
         <ItemContent>
           <ItemTitle>API Documentation</ItemTitle>
@@ -1610,7 +1616,7 @@ function ItemFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-(length:--text-caption) text-muted-foreground">
             Last updated 2 hours ago
           </span>
         </ItemFooter>
@@ -1624,7 +1630,7 @@ function ItemFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-(length:--text-caption) text-muted-foreground">
             Created by Sarah Chen
           </span>
         </ItemFooter>
@@ -1638,7 +1644,9 @@ function ItemFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-sm text-muted-foreground">12 comments</span>
+          <span className="text-(length:--text-caption) text-muted-foreground">
+            12 comments
+          </span>
         </ItemFooter>
       </Item>
     </Example>
@@ -1650,7 +1658,9 @@ function ItemHeaderAndFooterExamples() {
     <Example title="ItemHeader + ItemFooter">
       <Item>
         <ItemHeader>
-          <span className="text-sm font-medium">Team Project</span>
+          <span className="text-(length:--text-body) font-medium">
+            Team Project
+          </span>
         </ItemHeader>
         <ItemContent>
           <ItemTitle>Website Redesign</ItemTitle>
@@ -1660,14 +1670,16 @@ function ItemHeaderAndFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-(length:--text-caption) text-muted-foreground">
             Updated 5 minutes ago
           </span>
         </ItemFooter>
       </Item>
       <Item variant="outline">
         <ItemHeader>
-          <span className="text-sm font-medium">Client Work</span>
+          <span className="text-(length:--text-body) font-medium">
+            Client Work
+          </span>
         </ItemHeader>
         <ItemContent>
           <ItemTitle>Mobile App Development</ItemTitle>
@@ -1677,14 +1689,16 @@ function ItemHeaderAndFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-(length:--text-caption) text-muted-foreground">
             Status: In Progress
           </span>
         </ItemFooter>
       </Item>
       <Item variant="muted">
         <ItemHeader>
-          <span className="text-sm font-medium">Documentation</span>
+          <span className="text-(length:--text-body) font-medium">
+            Documentation
+          </span>
         </ItemHeader>
         <ItemContent>
           <ItemTitle>API Integration Guide</ItemTitle>
@@ -1694,7 +1708,7 @@ function ItemHeaderAndFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-(length:--text-caption) text-muted-foreground">
             Category: Technical • 3 attachments
           </span>
         </ItemFooter>

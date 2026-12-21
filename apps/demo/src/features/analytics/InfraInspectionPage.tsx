@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react"
 import { AppIcon, SolarSearch } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -170,9 +170,11 @@ export function InfraInspectionPage() {
             {snapshots.map(({ key, label, counts, total }) => (
               <div key={key} className="grid gap-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <strong className="text-sm">{tl(label)}</strong>
+                  <strong className="text-(length:--text-body)">
+                    {tl(label)}
+                  </strong>
                   <span
-                    className="text-xs text-muted-foreground financial-number"
+                    className="text-(length:--text-caption) text-muted-foreground financial-number"
                     aria-label={bands
                       .map((b, i) => b.label + " " + counts[i])
                       .join(", ")}
@@ -207,7 +209,7 @@ export function InfraInspectionPage() {
           renderToolbar={(exportButton) => (
             <div className="bills-toolbar inspection-toolbar">
               <h2 className="bills-toolbar-title">{title}</h2>
-              <div className="bills-toolbar-fields">
+              <div className="bills-toolbar-fields" role="search">
                 <div
                   className="bills-search data-table-search field-surface"
                   data-field-focus="quiet"
@@ -224,25 +226,29 @@ export function InfraInspectionPage() {
                     onChange={(e) => filter(e.currentTarget.value, status)}
                   />
                 </div>
-                <Select value={status} onValueChange={(s) => filter(query, s)}>
-                  <SelectTrigger
-                    className="data-table-filter"
-                    aria-label={tl("状态")}
+                <DataTableFilters
+                  active={query.trim() !== "" || status !== "all"}
+                  clearLabel={tl("清除筛选")}
+                  onClear={() => filter("", "all")}
+                >
+                  <Select
+                    value={status}
+                    onValueChange={(s) => filter(query, s)}
                   >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">{tl("全部状态")}</SelectItem>
-                    <SelectItem value="warning">{tl("水位预警")}</SelectItem>
-                    <SelectItem value="busy">{tl("繁忙")}</SelectItem>
-                    <SelectItem value="healthy">{tl("健康")}</SelectItem>
-                  </SelectContent>
-                </Select>
-                {(query || status !== "all") && (
-                  <Button variant="ghost" onClick={() => filter("", "all")}>
-                    {tl("清除筛选")}
-                  </Button>
-                )}
+                    <SelectTrigger
+                      className="data-table-filter"
+                      aria-label={tl("状态")}
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">{tl("全部状态")}</SelectItem>
+                      <SelectItem value="warning">{tl("水位预警")}</SelectItem>
+                      <SelectItem value="busy">{tl("繁忙")}</SelectItem>
+                      <SelectItem value="healthy">{tl("健康")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </DataTableFilters>
                 {exportButton}
               </div>
             </div>

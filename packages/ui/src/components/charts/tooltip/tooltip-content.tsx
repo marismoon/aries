@@ -30,7 +30,7 @@ export function TooltipHeader({ children, className }: TooltipHeaderProps) {
   return (
     <div
       className={cn(
-        "border-b border-(--border-subtle) px-3 py-1.5 text-left text-xs leading-snug font-semibold tracking-tight text-chart-tooltip-foreground",
+        "border-b border-(--border-subtle) px-3 py-1.5 text-left text-(length:--text-caption) leading-snug font-semibold tracking-tight text-chart-tooltip-foreground",
         className
       )}
     >
@@ -60,11 +60,11 @@ export function TooltipContent({ title, rows, children }: TooltipContentProps) {
                       className="size-2 shrink-0 rounded-full"
                       style={{ backgroundColor: row.color }}
                     />
-                    <span className="truncate text-xs text-chart-tooltip-muted">
+                    <span className="truncate text-(length:--text-caption) text-chart-tooltip-muted">
                       {row.label}
                     </span>
                   </div>
-                  <span className="shrink-0 text-right text-xs font-semibold text-chart-tooltip-foreground tabular-nums financial-number">
+                  <span className="shrink-0 text-right text-(length:--text-caption) font-semibold text-chart-tooltip-foreground tabular-nums financial-number">
                     {typeof row.value === "number"
                       ? intFmt(row.value)
                       : row.value}

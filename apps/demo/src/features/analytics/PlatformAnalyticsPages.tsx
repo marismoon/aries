@@ -5,7 +5,7 @@ import {
   SolarSearch,
   SolarUsersGroupRounded,
 } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -302,6 +302,14 @@ function PlatformTenantsTable() {
                   placeholder={tl("搜索租户名称或版本套餐")}
                 />
               </div>
+              <DataTableFilters
+                active={query.trim() !== ""}
+                clearLabel={tl("清除筛选")}
+                onClear={() => {
+                  setQuery("")
+                  table.firstPage()
+                }}
+              />
               {exportButton}
             </div>
           </div>

@@ -83,14 +83,14 @@ function PressDemo() {
         whileTap={{ scale: 0.94 }}
         whileHover={{ y: -2 }}
         transition={spring}
-        className="rounded-full bg-primary px-4 py-1.5 text-[13px] font-medium text-primary-foreground shadow-(--field-shadow)"
+        className="rounded-full bg-primary px-4 py-1.5 text-(length:--text-control) font-medium text-primary-foreground shadow-(--field-shadow)"
       >
         按压回弹
       </m.button>
       <m.div
         whileHover={{ y: -4, scale: 1.02 }}
         transition={spring}
-        className="surface rounded-(--radius-panel) px-4 py-3 text-[13px]"
+        className="surface rounded-(--radius-panel) px-4 py-3 text-(length:--text-control)"
       >
         悬浮上浮卡片
       </m.div>
@@ -120,7 +120,7 @@ function StaggerDemo() {
               hidden: { opacity: 0, y: 8 },
               show: { opacity: 1, y: 0 },
             }}
-            className="flex items-center justify-between rounded-full bg-(--field-surface) px-3 py-1.5 text-[13px] shadow-(--field-shadow)"
+            className="flex items-center justify-between rounded-full bg-(--field-surface) px-3 py-1.5 text-(length:--text-control) shadow-(--field-shadow)"
           >
             {name}
             <Badge variant="blue">已采集</Badge>
@@ -152,7 +152,7 @@ function CollapseDemo() {
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden"
             >
-              <p className="rounded-(--radius-control) bg-(--recess) p-3 text-[13px]">
+              <p className="rounded-(--radius-control) bg-(--recess) p-3 text-(length:--text-control)">
                 本期共 64 条账单，其中 5 条待人工处理。
               </p>
             </m.div>
@@ -174,7 +174,7 @@ function ToggleDemo() {
           x: on ? 0 : -4,
         }}
         transition={spring}
-        className="text-[13px]"
+        className="text-(length:--text-control)"
       >
         {on ? "已开启" : "已关闭"}
       </m.span>
@@ -210,7 +210,9 @@ function CountDemo() {
       usage="useMotionValue + animate，订阅 change 更新文本"
       onReplay={replay}
     >
-      <span className="text-3xl font-semibold tabular-nums">¥{text}</span>
+      <span className="text-(length:--text-metric) font-semibold tabular-nums">
+        ¥{text}
+      </span>
     </Demo>
   )
 }
@@ -239,7 +241,7 @@ function TabsDemo() {
               key={label}
               type="button"
               onClick={() => setIndex(i)}
-              className="relative z-10 h-7 w-16 rounded-full text-xs font-[620] text-muted-foreground aria-pressed:text-foreground"
+              className="relative z-10 h-7 w-16 rounded-full text-(length:--text-control) font-semibold text-muted-foreground aria-pressed:text-foreground"
               aria-pressed={index === i}
             >
               {label}
@@ -253,7 +255,7 @@ function TabsDemo() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16 }}
-            className="text-[13px]"
+            className="text-(length:--text-control)"
           >
             {tabs[index]}已出账 ¥
             {[128640, 392100, 1097300][index]!.toLocaleString("en-US")}
@@ -291,7 +293,7 @@ function SlideDemo() {
               animate="center"
               exit="exit"
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0 grid place-items-center text-[13px]"
+              className="absolute inset-0 grid place-items-center text-(length:--text-control)"
             >
               第 {page + 1} 步
             </m.div>

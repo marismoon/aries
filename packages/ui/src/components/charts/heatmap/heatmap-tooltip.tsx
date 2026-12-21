@@ -103,11 +103,11 @@ export const HeatmapTooltip = memo(function HeatmapTooltip({
         <>
           <TooltipHeader>
             {formatHeatmapTooltipDate(displayData.date)}
-            <div className="mt-0.5 text-[11px] font-normal text-chart-tooltip-muted">
+            <div className="mt-0.5 text-(length:--text-caption) font-normal text-chart-tooltip-muted">
               {formatHeatmapTooltipWeekday(displayData.date)}
             </div>
           </TooltipHeader>
-          <div className="px-3 py-2 text-left text-xs font-medium text-chart-tooltip-foreground financial-number">
+          <div className="px-3 py-2 text-left text-(length:--text-caption) font-semibold text-chart-tooltip-foreground tabular-nums financial-number">
             {formatLabel(displayData.count, displayData.date)}
           </div>
         </>

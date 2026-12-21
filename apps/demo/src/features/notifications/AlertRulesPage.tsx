@@ -9,7 +9,7 @@ import {
   SolarSearch,
   SolarShieldAlert,
 } from "@marismoon/ui/icons"
-import { DataTable } from "@marismoon/ui/shared/DataTable"
+import { DataTable, DataTableFilters } from "@marismoon/ui/shared/DataTable"
 import { EmptyState } from "@marismoon/ui/shared/EmptyState"
 import { FrostCard } from "@marismoon/ui/shared/FrostCard"
 import { StatusBadge } from "@marismoon/ui/shared/StatusBadge"
@@ -384,7 +384,15 @@ export function AlertRulesPage() {
                   />
                 </div>
 
-                <div className="bills-selects">
+                <DataTableFilters
+                  active={query.trim() !== "" || severityFilter !== "all"}
+                  clearLabel={tl("清除筛选")}
+                  onClear={() => {
+                    setQuery("")
+                    setSeverityFilter("all")
+                    table.firstPage()
+                  }}
+                >
                   <Select
                     value={severityFilter}
                     onValueChange={(value) => {
@@ -410,7 +418,7 @@ export function AlertRulesPage() {
                       <SelectItem value="info">{tl("一般")}</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
+                </DataTableFilters>
                 {exportButton}
               </div>
             </div>
